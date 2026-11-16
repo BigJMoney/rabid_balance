@@ -77,8 +77,6 @@ function boatRecipes(recipeEvent) {
 }
 
 
-// Skipping the Honey Lead (again to test backport mods)
-
 // Rails are easier to craft
 function railRecipe(recipeEvent) {
   recipeEvent.remove({ output: 'minecraft:rail' });
@@ -173,7 +171,7 @@ function leatherHelmetRecipe(recipeEvent) {
       A: 'minecraft:leather',
       B: '#rabidbalance:leather_joinery'
     }
-  ).id('minecraft:leather_helmet');
+  ).group('leather_armor').id('minecraft:leather_helmet');
 }
 
 function leatherChestplateRecipe(recipeEvent) {
@@ -189,7 +187,7 @@ function leatherChestplateRecipe(recipeEvent) {
       A: 'minecraft:leather',
       B: '#rabidbalance:leather_joinery'
     }
-  ).id('minecraft:leather_chestplate');
+  ).group('leather_armor').id('minecraft:leather_chestplate');
 }
 
 function leatherLeggingsRecipe(recipeEvent) {
@@ -205,7 +203,7 @@ function leatherLeggingsRecipe(recipeEvent) {
       A: 'minecraft:leather',
       B: '#rabidbalance:leather_joinery'
     }
-  ).id('minecraft:leather_leggings');
+  ).group('leather_armor').id('minecraft:leather_leggings');
 }
 
 function leatherBootsRecipe(recipeEvent) {
@@ -220,7 +218,7 @@ function leatherBootsRecipe(recipeEvent) {
       A: 'minecraft:leather',
       B: '#rabidbalance:leather_joinery'
     }
-  ).id('minecraft:leather_boots');
+  ).group('leather_armor').id('minecraft:leather_boots');
 }
 
 // Leather armor can be recycled (leather enhancement #1)
@@ -267,7 +265,7 @@ function heavyArmorRecipes(recipeEvent) {
         A: `minecraft:${armor_mat}`,
         B: 'minecraft:leather'
       }
-    ).id(`minecraft:${armor_name}_helmet`);
+    ).group(`${armor_mat}_armor`).id(`minecraft:${armor_name}_helmet`);
 
     recipeEvent.remove({output: `minecraft:${armor_name}_chestplate`});
     recipeEvent.shaped(
@@ -281,7 +279,7 @@ function heavyArmorRecipes(recipeEvent) {
         A: `minecraft:${armor_mat}`,
         B: 'minecraft:leather'
       }
-    ).id(`minecraft:${armor_name}_chestplate`);
+    ).group(`${armor_mat}_armor`).id(`minecraft:${armor_name}_chestplate`);
 
     recipeEvent.remove({output: `minecraft:${armor_name}_leggings`});
     recipeEvent.shaped(
@@ -295,12 +293,13 @@ function heavyArmorRecipes(recipeEvent) {
         A: `minecraft:${armor_mat}`,
         B: 'minecraft:leather'
       }
-    ).id(`minecraft:${armor_name}_leggings`);
+    ).group(`${armor_mat}_armor`).id(`minecraft:${armor_name}_leggings`);
 
     recipeEvent.remove({output: `minecraft:${armor_name}_boots`});
     recipeEvent.shaped(
       Item.of(`minecraft:${armor_name}_boots`, 1),
       [
+        '   ',
         'A A',
         'B B'
       ],
@@ -308,20 +307,137 @@ function heavyArmorRecipes(recipeEvent) {
         A: `minecraft:${armor_mat}`,
         B: 'minecraft:leather'
       }
-    ).id(`minecraft:${armor_name}_boots`);
+    ).group(`${armor_mat}_armor`).id(`minecraft:${armor_name}_boots`);
 
   })
 
 }
 
+// Group vanilla Equipment (reduce recipe spam)
+// Weapons
+function groupWeapons(recipeEvent) {
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: '#minecraft:planks'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:wooden_weapons')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: '#minecraft:stone_tool_materials'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:stone_weapons')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: '#c:ingots/copper'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:copper_weapons')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: '#c:ingots/iron'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:iron_weapons')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: '#c:ingots/gold'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:gold_weapons')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:swords', '#minecraft:axes', '#minecraft:spears'],
+      input: 'minecraft:diamond'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:diamond_weapons')
+    }
+  )
+  // Netherite isn't in the recipe book, and isn't needed here
+}
+
+// Tools
+function groupTools(recipeEvent) {
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: '#minecraft:planks'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:wooden_tools')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: '#minecraft:stone_tool_materials'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:stone_tools')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: '#c:ingots/copper'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:copper_tools')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: '#c:ingots/iron'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:iron_tools')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: '#c:ingots/gold'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:gold_tools')
+    }
+  )
+  recipeEvent.forEachRecipe(
+    {
+      output: ['#minecraft:pickaxes', '#minecraft:shovels', '#minecraft:hoes'],
+      input: 'minecraft:diamond'
+    },
+    function (recipe) {
+      recipe.group('rabidbalance:diamond_tools')
+    }
+  )
+  // Netherite isn't in the recipe book, and isn't needed here
+}
+
+//Armors are handled above where recipe changes have been made
+
 
 
 // Register recipe event callbacks
-//ServerEvents.recipes(lodestoneRecipe);
-
 ServerEvents.recipes(boatRecipes);
-
-//ServerEvents.recipes(honeyLeadRecipe);
 
 ServerEvents.recipes(railRecipe);
 ServerEvents.recipes(poweredRailRecipe);
@@ -334,6 +450,9 @@ ServerEvents.recipes(leatherLeggingsRecipe);
 ServerEvents.recipes(leatherBootsRecipe);
 ServerEvents.recipes(recycledLeatherRecipes);
 ServerEvents.recipes(heavyArmorRecipes);
+
+ServerEvents.recipes(groupWeapons);
+ServerEvents.recipes(groupTools);
 
 // Register tag event callbacks
 ServerEvents.tags("item", addLeatherJoineryTag);

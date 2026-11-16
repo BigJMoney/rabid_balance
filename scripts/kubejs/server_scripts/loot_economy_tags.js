@@ -3,7 +3,7 @@
  *
  */
 
-const DO_LOOT_TAG_IMPORT = false;
+const DO_LOOT_TAG_IMPORT = true;
 const IMPORT_PATH = 'kubejs/export/resolved_loot_v10.json';
 
 /**
