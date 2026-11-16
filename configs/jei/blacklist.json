@@ -1,0 +1,102 @@
+[
+  {"version": 2},
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:copper_axe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:copper_pickaxe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:copper_shovel"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:copper_hoe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:copper_sword"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "betterbeginnings:firestarter"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "minecraft:stone_pickaxe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "minecraft:wooden_axe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "minecraft:wooden_pickaxe"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "minecraft:wooden_shovel"
+      }
+    }
+  },
+  {
+    "hide_mode": "WILDCARD",
+    "ingredient": {
+      "type": "item_stack",
+      "ingredient": {
+        "id": "minecraft:wooden_hoe"
+      }
+    }
+  }
+]
