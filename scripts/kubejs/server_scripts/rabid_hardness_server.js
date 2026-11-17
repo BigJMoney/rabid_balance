@@ -75,6 +75,7 @@
         for (i = 0; i < tags.length; i++) { availableTags[String(tags[i].location())] = true; }
         if (!config || config.version !== 1 || !Array.isArray(config.categories) ||
                 config.generateOnWorldLoad !== undefined && typeof config.generateOnWorldLoad !== "boolean" ||
+                config.enforceMissingBlockFailure !== undefined && typeof config.enforceMissingBlockFailure !== "boolean" ||
                 config.allowProtectedBlocks !== undefined && typeof config.allowProtectedBlocks !== "boolean") { fail("Invalid config"); }
 
         function compile(rule) {

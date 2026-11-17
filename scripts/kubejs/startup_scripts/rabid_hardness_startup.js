@@ -10,6 +10,7 @@
         var javaIds = Block.getTypeList().toArray();
         var baseline = {};
         var categories = Object.create(null);
+        var missing = [];
         var session;
         var config;
         var saved;
@@ -37,6 +38,7 @@
         config = read(folder + ".json");
         if (!config || config.version !== 1 || !Array.isArray(config.categories) ||
                 config.applyGenerated !== undefined && typeof config.applyGenerated !== "boolean" ||
+                config.enforceMissingBlockFailure !== undefined && typeof config.enforceMissingBlockFailure !== "boolean" ||
                 config.allowProtectedBlocks !== undefined && typeof config.allowProtectedBlocks !== "boolean") { fail("Invalid config"); }
         if (config.applyGenerated !== true) {
             console.info("[rabid hardness] Generation-only mode; no blocks or hardness tags changed.");
@@ -53,9 +55,18 @@
         // Check all IDs/categories before applying any values. No classification replay.
         for (i = 0; i < ids.length; i++) {
             category = categories[saved.assignments[ids[i]]];
-            if (!Object.prototype.hasOwnProperty.call(baseline, ids[i]) || typeof saved.assignments[ids[i]] !== "string" || !category ||
-                    (!config.allowProtectedBlocks && baseline[ids[i]].protected)) { fail("Invalid assignment: " + ids[i]); }
+            if (typeof saved.assignments[ids[i]] !== "string" || !category) { fail("Invalid assignment: " + ids[i]); }
+            if (!Object.prototype.hasOwnProperty.call(baseline, ids[i])) {
+                if (config.enforceMissingBlockFailure === true) { fail("Missing block assignment: " + ids[i]); }
+                missing.push(ids[i]);
+                continue;
+            }
+            if (!config.allowProtectedBlocks && baseline[ids[i]].protected) { fail("Invalid assignment: " + ids[i]); }
         }
+        // Filter only this session's copy; retain missing assignments on disk for restored mods.
+        for (i = 0; i < missing.length; i++) { delete saved.assignments[missing[i]]; }
+        if (missing.length) { console.warn("[rabid hardness] Skipped " + missing.length + " missing block assignment(s): " + missing.join(", ")); }
+        ids = Object.keys(saved.assignments);
         for (i = 0; i < ids.length; i++) {
             category = categories[saved.assignments[ids[i]]];
             event.modify(ids[i], function (properties) {
