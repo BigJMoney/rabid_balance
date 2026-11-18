@@ -470,7 +470,7 @@
 		#At this damage, the chance to spawn reinforcements is 100% of the attribute, otherwise is scaled. E.g. with this set to 6 and enhancedai:spawn_reinforcements_chance attribute set to 0.5 the chance to spawn reinforcements is 50% at 6 damage, 25% at 3 damage or 100% at 12 damage. Set to 0 to disable scaling with damage. This is damage before resistances (armor, etc).
 		# Default: 6.0
 		# Range: 0.0 ~ 1.7976931348623157E308
-		"Spawn reinforcements chance damage scaled" = 10.0
+		"Spawn reinforcements chance damage scaled" = 12.0
 		#If true, reinforcements will spawn only if the damage comes from an entity
 		"Entity damage only" = true
 		#How much is enhancedai:spawn_reinforcements_chance reduced by each time a reinforcement is spawned.
@@ -830,10 +830,10 @@
 		[Mobs.Targeting."Follow range override"]
 			# Default: 32.0
 			# Range: 0.0 ~ 128.0
-			Minimum = 20.0
+			Minimum = 16.0
 			# Default: 48.0
 			# Range: 0.0 ~ 128.0
-			Maximum = 20.0
+			Maximum = 0.0
 
 		#How far away can the mobs see targets even through walls. This only works with 'Better Nearby Targeting' enabled. Setting 'Max' to 0 will make mobs not able to see through walls. Use mods like Mobs Properties Randomness to have more control over the attribute; the attribute name is 'enhancedai:xray_follow_range'. Only mobs in the entity type tag `enhancedai:mobs/targeting/apply_xray` will be affected by this override.
 		[Mobs.Targeting."Xray range override"]
