@@ -56,6 +56,10 @@
       "weight": 10
     },
     {
+      "structure": "repurposed_structures:village_ocean",
+      "weight": 10
+    },
+    {
       "structure": "repurposed_structures:outpost_ocean",
       "weight": 10
     },
