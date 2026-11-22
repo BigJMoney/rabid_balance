@@ -27,6 +27,8 @@ Apotheosis loot affix entries added for:
 
 Aquatic Frontiers sponge squid has a very low chance of dropping sponges (but still can)
 
+Dungeons and Taverns: Jungle village added to #minecraft:villages for compatibility
+
 Enhaced AI: More mobs are considered miners
 - All zombies and raiders (including from mods)
 - All kobolds from that mod

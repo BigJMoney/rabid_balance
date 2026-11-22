@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:village_jungle",
+      "required": false
+    }
+  ]
+}
