@@ -43,8 +43,8 @@
   },
   "roadAppearance": {
     "roadsEnabled": true,
-    "allowArtificial": false,
-    "allowNatural": false,
+    "allowArtificial": true,
+    "allowNatural": true,
     "placeWaypoints": true,
     "spawnCabinEnabled": true,
     "averagingRadius": 8,
@@ -89,7 +89,7 @@
     "penetrationWeight": 4.0
   },
   "longDrive": {
-    "enabled": true,
+    "enabled": false,
     "roadWidth": 5,
     "aStarStep": 16,
     "segmentLength": 500,

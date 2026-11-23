@@ -1,0 +1,20 @@
+{
+  "highlightEnabled": false,
+  "glowMinDistance": 4,
+  "glowMaxDistance": 16,
+  "blocklist": [
+    "minecraft:egg",
+    "minecraft:blue_egg",
+    "minecraft:brown_egg",
+    "minecraft:rotten_flesh",
+    "minecraft:leaf_litter",
+    "minecraft:dirt"
+  ],
+  "radarEnabled": true,
+  "radarTracked": [],
+  "radarRange": 8,
+  "radarNearRange": 3,
+  "radarFarOnScreenRange": 6,
+  "radarScale": 1.5,
+  "hasShownOnboarding": true
+}

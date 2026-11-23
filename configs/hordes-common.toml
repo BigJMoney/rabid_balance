@@ -16,9 +16,9 @@
 	#Whether unmounted horses are scared of zombies.
 	zombiesScareHorses = true
 	#Whether zombie piglins are hostile by default
-	zombiePiglinsHostile = true
+	zombiePiglinsHostile = false
 	#Whether piglins kill zombie mobs
-	piglinsHuntZombies = true
+	piglinsHuntZombies = false
 	#Whether piglins use cures they find and keep in their inventory to heal infection.
 	piglinsCureThemself = true
 	#Whether illagers kill zombie mobs
@@ -32,15 +32,15 @@
 	#Set to false to completely disable the horde event and anything relating to it.
 	enableHordeEvent = true
 	#Set to true to disable natural horde spawns (hordes can only be spawned with commands).
-	hordesCommandOnly = false
+	hordesCommandOnly = true
 	#Amount of mobs to spawn per wave.
-	spawnAmount = 4
+	spawnAmount = 1
 	#Multiplier by which the spawn amount increases by each time the event naturally spawns. (Set to 1 to disable scaling.)
 	hordeSpawnMultiplier = 1.0
 	#Time in ticks the event lasts for
-	hordeSpawnDuration = 6001
+	hordeSpawnDuration = 61
 	#Time in ticks between spawns for the horde spawn event.
-	hordeSpawnInterval = 1200
+	hordeSpawnInterval = 20
 	#What time of day does the horde event start? eg 18000 is midnight with default day length.
 	hordeStartTime = 18000
 	#Amount of days between horde spawns.
