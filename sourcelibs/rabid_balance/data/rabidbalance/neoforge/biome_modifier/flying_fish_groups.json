@@ -1,4 +1,11 @@
 {
+    "neoforge:conditions":
+    [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "alexsmobs"
+        }
+    ],
   "type": "neoforge:add_spawns",
   "biomes": "#rabidbalance:alexsmobs/flying_fish_spawns",
   "spawners": {
