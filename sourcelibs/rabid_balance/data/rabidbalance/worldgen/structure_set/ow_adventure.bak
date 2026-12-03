@@ -76,6 +76,22 @@
       "weight": 10
     },
     {
+      "structure": "immersive_pillagers:camp",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:desert_lab",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:lab",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:snow_lab",
+      "weight": 10
+    },
+    {
       "structure": "minecolonies:amazon_camp",
       "weight": 10
     },

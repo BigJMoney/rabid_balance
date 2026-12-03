@@ -40,6 +40,22 @@
       "weight": 10
     },
     {
+      "structure": "immersive_pillagers:camp",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:desert_lab",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:lab",
+      "weight": 10
+    },
+    {
+      "structure": "immersive_pillagers:snow_lab",
+      "weight": 10
+    },
+    {
       "structure": "minecraft:abandoned_camp_bamboo_jungle",
       "weight": 10
     },
