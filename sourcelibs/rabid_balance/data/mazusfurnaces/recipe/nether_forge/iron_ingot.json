@@ -1,0 +1,8 @@
+{
+  "type": "mazusfurnaces:nether_forge",
+  "ingredients": [ { "ingredient": [ { "item": "minecraft:raw_iron" }, { "item": "minecraft:iron_ore" }, { "item": "minecraft:deepslate_iron_ore" } ], "count": 3 } ],
+  "result": { "id": "minecraft:iron_ingot", "count": 4 },
+  "experience": 2.1,
+  "cookingtime": 200,
+  "min_temperature": 1350
+}

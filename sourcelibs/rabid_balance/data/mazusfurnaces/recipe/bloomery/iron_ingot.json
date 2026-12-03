@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions":
+  [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mazusfurnaces"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "primity"
+    }
+  ],
+  "type": "mazusfurnaces:bloomery",
+  "ingredients": [
+    {
+      "ingredient": [ { "item": "primity:cast_iron_block" } ],
+      "count": 1
+    }
+  ],
+  "result": { "id": "minecraft:iron_ingot", "count": 2 },
+  "experience": 2.4,
+  "cookingtime": 400,
+  "min_temperature": 1100
+}

@@ -38,6 +38,15 @@ Immersive Aircraft:
 
 Immersive Enchanting now includes the mending ancient book
 
+Mazu's Furnaces:
+- Added Firewood item from Build Your Campfire and tweaked all fuel stats to make things more interesting (especially dried kelp)
+- Recipes altered for the Primity mod (cast iron) and slight balance tweaks around metal recipes
+- Added a few small food items to the pit kiln
+- The pit kiln is not so OP at making charcoal now, but still twice as good as the clay kiln
+
+Primity: Removed loose flint from everywhere exept #c:is_stony_shores
+  (Finding flint early is meant to be difficult)
+
 Rotten Creatures miner zombies now have the can_be_miner tag used by Enhanced AI
 
 Simply Swords glaive buffed:

@@ -1,0 +1,10 @@
+{
+  "type": "mazusfurnaces:kiln",
+  "category": "misc",
+  "kiln": "clay_kiln",
+  "ingredient": { "tag": "minecraft:logs_that_burn" },
+  "result": { "id": "minecraft:charcoal", "count": 2 },
+  "experience": 0.3,
+  "cookingtime": 400,
+  "min_temperature": 400
+}

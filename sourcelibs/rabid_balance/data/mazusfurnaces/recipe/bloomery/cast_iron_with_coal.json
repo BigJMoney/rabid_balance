@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions":
+  [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mazusfurnaces"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "primity"
+    }
+  ],
+  "type": "mazusfurnaces:bloomery",
+  "ingredients": [
+    {
+      "ingredient": [ { "item": "minecraft:raw_iron" }, { "item": "minecraft:iron_ore" }, { "item": "minecraft:deepslate_iron_ore" } ],
+      "count": 1
+    }
+  ],
+  "fuel": [ { "item": "minecraft:coal" }, { "item": "minecraft:coal_block" } ],
+  "result": { "id": "primity:cast_iron_ingot" },
+  "byproduct": { "id": "mazusfurnaces:sulfur_slag", "count": 1 },
+  "experience": 0.7,
+  "cookingtime": 200,
+  "min_temperature": 1100
+}

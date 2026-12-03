@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    { "id": "minecraft:leaf_litter", "required": false },
+    "minecraft:paper",
+    "minecraft:dried_kelp",
+    "minecraft:orange_wool"
+  ]
+}

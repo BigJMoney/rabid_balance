@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mazusfurnaces"
+    }
+  ],  
+  "values": {
+    "minecraft:paper": { "burn_time": 30, "max_temperature": 300, "heat_rate": 2.00 },
+
+    "minecraft:stick": { "burn_time": 100, "max_temperature": 600, "heat_rate": 0.75 },
+    "minecraft:dried_kelp": { "burn_time": 150, "max_temperature": 600, "heat_rate": 1.00 },
+
+    "better_campfires:firewood": { "burn_time": 300, "max_temperature": 700, "heat_rate": 1.00 },
+    "#minecraft:wooden_slabs": { "burn_time": 150, "max_temperature": 950, "heat_rate": 0.50 },
+    "#minecraft:wooden_stairs": { "burn_time": 225, "max_temperature": 950, "heat_rate": 0.50 },
+    "#minecraft:planks": { "burn_time": 300, "max_temperature": 950, "heat_rate": 0.50 },
+    "#minecraft:logs_that_burn": { "burn_time": 600, "max_temperature": 950, "heat_rate": 0.25 },
+
+    "minecraft:charcoal": { "burn_time": 1400, "max_temperature": 1100, "heat_rate": 0.50 },
+    "minecraft:coal": { "burn_time": 1800, "max_temperature": 1200, "heat_rate": 0.25 },
+    "minecraft:coal_block": { "burn_time": 18000, "max_temperature": 1200, "heat_rate": 0.25 },
+
+    "minecraft:dried_kelp_block": { "burn_time": 4000, "max_temperature": 1100, "heat_rate": 1.00 }
+  }
+}

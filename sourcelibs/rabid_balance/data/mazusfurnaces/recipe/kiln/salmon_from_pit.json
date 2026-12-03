@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mazusfurnaces"
+    }
+  ],
+  "type": "mazusfurnaces:kiln",
+  "category": "misc",
+  "kiln": "pit_kiln",
+  "ingredient": { "item": "minecraft:salmon" },
+  "result": { "id": "minecraft:cooked_salmon", "count": 1 },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "min_temperature": 200
+}

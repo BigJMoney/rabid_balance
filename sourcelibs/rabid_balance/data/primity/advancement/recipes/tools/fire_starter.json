@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria":
+  {
+    "has_stick":
+    {
+      "conditions":
+      {
+        "items":
+        [
+          {
+            "items": "#primity:tinder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe":
+    {
+      "conditions":
+      {
+        "recipe": "primity:fire_starter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements":
+  [
+    [
+      "has_the_recipe",
+      "has_stick"
+    ]
+  ],
+  "rewards":
+  {
+    "recipes":
+    [
+      "primity:fire_starter"
+    ]
+  }
+}
