@@ -1,0 +1,184 @@
+[pit_kiln]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 700
+	# Range: 100 ~ 10000
+	maxTemperature = 600
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.0
+	#°C por tick apagado / °C per tick while out
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 1.0
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 0
+	# Range: 0 ~ 100000
+	minFuelTemperature = 0
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 700
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 600
+
+[clay_kiln]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 1200
+	# Range: 100 ~ 10000
+	maxTemperature = 1200
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.0
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.5
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.5
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 0
+	# Range: 0 ~ 100000
+	minFuelTemperature = 700
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 100000
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 100000
+
+[clay_kiln_lined]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 1800
+	# Range: 100 ~ 10000
+	maxTemperature = 1800
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.0
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.4000000059604645
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.4000000059604645
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 0
+	# Range: 0 ~ 100000
+	minFuelTemperature = 0
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 100000
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 100000
+
+[bloomery]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 1300
+	# Range: 100 ~ 10000
+	maxTemperature = 1300
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.0
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.20000000298023224
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.20000000298023224
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 900
+	# Range: 0 ~ 100000
+	minFuelTemperature = 900
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 1200
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 1200
+	#Fração do burn_time que cada combustível dura aqui / Share of each fuel's burn_time it lasts here
+	# Default: 0.75
+	# Range: 0.05 ~ 10.0
+	fuelBurnFactor = 0.75
+	#°C somados ao max_temperature do combustível (fole) / °C added to the fuel's max_temperature (bellows)
+	# Default: 0
+	# Range: 0 ~ 5000
+	fuelBonus = 0
+
+[iron_furnace]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 1400
+	# Range: 100 ~ 10000
+	maxTemperature = 1400
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.5
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.5
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.4000000059604645
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.4000000059604645
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 900
+	# Range: 0 ~ 100000
+	minFuelTemperature = 900
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 1200
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 1200
+	#Fração do burn_time que cada combustível dura aqui / Share of each fuel's burn_time it lasts here
+	# Default: 0.5
+	# Range: 0.05 ~ 10.0
+	fuelBurnFactor = 0.5
+	#°C somados ao max_temperature do combustível (fole) / °C added to the fuel's max_temperature (bellows)
+	# Default: 200
+	# Range: 0 ~ 5000
+	fuelBonus = 200
+
+[iron_furnace_lined]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 1800
+	# Range: 100 ~ 10000
+	maxTemperature = 1800
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.5
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.5
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.4000000059604645
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.4000000059604645
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 900
+	# Range: 0 ~ 100000
+	minFuelTemperature = 900
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 100000
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 100000
+
+[nether_forge]
+	#Teto da estrutura (°C) / Highest temperature the furnace can reach (°C)
+	# Default: 2000
+	# Range: 100 ~ 10000
+	maxTemperature = 2000
+	#°C por tick enquanto queima, vezes o heat_rate do combustível / °C per tick while lit, times the fuel's heat_rate
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	heatPerTick = 1.0
+	#°C por tick apagado / °C per tick while out
+	# Default: 0.30000001192092896
+	# Range: 0.01 ~ 100.0
+	coolPerTick = 0.30000001192092896
+	#Só aceita combustíveis com max_temperature a partir disso / Only takes fuels with at least this max_temperature
+	# Default: 1500
+	# Range: 0 ~ 100000
+	minFuelTemperature = 1500
+	#Só aceita combustíveis com max_temperature até isso (100000 = sem limite)
+	#Only takes fuels with at most this max_temperature (100000 = no limit)
+	# Default: 100000
+	# Range: 0 ~ 100000
+	maxFuelTemperature = 100000
+	#Fração do burn_time que cada combustível dura aqui / Share of each fuel's burn_time it lasts here
+	# Default: 1.0
+	# Range: 0.05 ~ 10.0
+	fuelBurnFactor = 1.0
+	#°C somados ao max_temperature do combustível (fole) / °C added to the fuel's max_temperature (bellows)
+	# Default: 0
+	# Range: 0 ~ 5000
+	fuelBonus = 0
