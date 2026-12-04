@@ -1,49 +1,50 @@
 classification version: 10
-total items: 4338
-ignored count: 1384
-fallback count: 0
+total items: 4532
+ignored count: 1542
+fallback count: 1
 
 functions:
-  ignore: 1384
-  block_building: 833
-  block_misc_use: 351
-  item_material: 322
-  nonloot: 293
-  block_material: 240
+  ignore: 1542
+  block_building: 856
+  item_material: 375
+  nonloot: 297
+  block_misc_use: 287
+  block_material: 242
   weapon: 188
-  consumable: 163
-  misc_tool: 135
-  wearable: 126
-  block_technical: 107
-  gather_tool: 82
-  block_storage: 49
+  consumable: 166
+  misc_tool: 143
+  wearable: 135
+  block_technical: 108
+  gather_tool: 87
   garden: 41
+  block_storage: 40
   block_crafting: 24
+  unmatched: 1
 
 affinities:
-  sea: 299
-  household: 196
-  village: 165
-  masonry: 144
-  food: 128
-  nether: 121
+  sea: 297
+  household: 197
+  village: 164
+  masonry: 158
+  underground: 131
+  food: 129
   wooden: 121
+  nether: 120
   fortification: 104
   treasure: 103
-  underground: 94
+  smithing: 98
   woolworking: 84
-  smithing: 62
-  desert: 44
+  desert: 45
   swamp: 43
-  jungle: 42
+  jungle: 41
   deep_under: 41
   end: 36
-  leatherworking: 35
+  leatherworking: 33
   archaeology: 25
   clerical: 23
-  plains: 21
   butchery: 20
   forest: 20
+  plains: 20
   farming: 18
   fishing: 11
   fletching: 9
@@ -51,30 +52,30 @@ affinities:
   arctic: 5
   cartography: 1
   ruins: 1
- Total Affinities: 2022
+ Total Affinities: 2104
 
 values:
-  none: 1685
-  uncommon: 1041
-  filler: 597
-  rare: 390
-  common: 224
-  epic: 165
-  legendary: 135
-  junk: 89
+  none: 1848
+  uncommon: 996
+  filler: 620
+  rare: 436
+  common: 228
+  epic: 168
+  legendary: 134
+  junk: 90
   unique: 12
 
 amount_classes:
-  singleton: 2449
-  large: 938
-  small: 871
+  singleton: 2628
+  large: 963
+  small: 846
+  medium: 38
   bulk: 32
   tiny: 25
-  medium: 23
 
 dead rules:
-  fallback
 
 dead affinities:
 
 fallback items:
+  enchanting_overhauled:enchanted_page

@@ -1,4 +1,15 @@
 {
+    "enchanting_overhauled:enchanted_page": {
+        "function": "unmatched",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "fallback",
+        "matched_detail": "no match",
+        "classification_status": "fallback",
+        "is_fallback_match": true,
+        "classification_version": "10"
+    },
     "alexsmobs:ancient_dart": {
         "function": "weapon",
         "affinities": [],
@@ -392,129 +403,6 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "backpacked:acacia_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:backpack": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "*backpack",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:birch_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "village"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:cherry_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:crimson_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "nether"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:dark_oak_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:jungle_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "jungle"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:oak_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "plains",
-            "village"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:spruce_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "village"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "backpacked:warped_backpack_shelf": {
-        "function": "block_storage",
-        "affinities": [
-            "nether"
-        ],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "storage_blocks",
-        "matched_detail": "*_shelf",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
     "better_campfires:firewood": {
         "function": "item_material",
         "affinities": [],
@@ -645,6 +533,177 @@
         "amount_class": "large",
         "matched_rule_id": "material_blocks",
         "matched_detail": "*_bricks",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:chameleon_boots": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:chameleon_chestplate": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:chameleon_helmet": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:chameleon_leggings": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:chameleon_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:goat_fur_boots": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:goat_fur_chestplate": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:goat_fur_helmet": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:goat_fur_leggings": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:hoglin_boots": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:hoglin_chestplate": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:hoglin_helmet": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:hoglin_leggings": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "#c:armors",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:insulated_minecart": {
+        "function": "block_technical",
+        "affinities": [
+            "underground"
+        ],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "technical_blocks",
+        "matched_detail": "*_minecart",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "cold_sweat:soul_sprout": {
+        "function": "consumable",
+        "affinities": [
+            "nether",
+            "household",
+            "food"
+        ],
+        "value": "common",
+        "amount_class": "small",
+        "matched_rule_id": "consumable_items",
+        "matched_detail": "#c:foods",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
@@ -835,6 +894,17 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
+    "curiouschests:sculk_sentinel_chest": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "sculk*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
     "dummmmmmy:target_dummy": {
         "function": "block_misc_use",
         "affinities": [],
@@ -868,6 +938,17 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
+    "enchanting_overhauled:enchanted_book_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
     "enchanting_overhauled:enchanted_tome": {
         "function": "item_material",
         "affinities": [],
@@ -875,6 +956,17 @@
         "amount_class": "small",
         "matched_rule_id": "material_items",
         "matched_detail": "enchanting_overhauled:enchanted_tome",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "enchanting_overhauled:enchanted_tome_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
@@ -1349,714 +1441,6 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "glow_sticks:creative_glow_stick_amber": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_aqua": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_beige": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_black": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_blue": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_brown": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_coral": {
-        "function": "block_misc_use",
-        "affinities": [
-            "sea"
-        ],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_cyan": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_forest": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_ginger": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_gray": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_green": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_indigo": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_light_blue": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_light_gray": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_lime": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_magenta": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_maroon": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_mint": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_navy": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_olive": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_orange": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_pink": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_purple": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_red": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_rose": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_slate": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_tan": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_teal": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_verdant": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_white": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:creative_glow_stick_yellow": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_amber": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_aqua": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_beige": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_black": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_blue": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_brown": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_coral": {
-        "function": "block_misc_use",
-        "affinities": [
-            "sea"
-        ],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_cyan": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_forest": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_ginger": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_gray": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_green": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_indigo": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_light_blue": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_light_gray": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_lime": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_magenta": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_maroon": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_mint": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_navy": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_olive": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_orange": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_pink": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_purple": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_red": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_rose": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_slate": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_tan": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_teal": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_verdant": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_white": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "glow_sticks:glow_stick_yellow": {
-        "function": "block_misc_use",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "small",
-        "matched_rule_id": "misc_use_blocks",
-        "matched_detail": "*glow_stick*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
     "goblins_tyranny:bard_spawn_egg": {
         "function": "nonloot",
         "affinities": [],
@@ -2475,257 +1859,35 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "illagerinvasion:alchemist_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:archivist_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:basher_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:firecaller_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:hallowed_gem": {
-        "function": "item_material",
+    "immersive_pillagers:crude_totem_of_undying": {
+        "function": "consumable",
         "affinities": [],
         "value": "epic",
         "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:hallowed_gem",
+        "matched_rule_id": "consumable_items",
+        "matched_detail": "immersive_pillagers:crude_totem_of_undying",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "illagerinvasion:horn_of_sight": {
+    "immersive_pillagers:raiders_horn": {
         "function": "misc_tool",
         "affinities": [],
-        "value": "epic",
+        "value": "rare",
         "amount_class": "singleton",
         "matched_rule_id": "misc_tools",
-        "matched_detail": "illagerinvasion:horn_of_sight",
+        "matched_detail": "immersive_pillagers:raiders_horn",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "illagerinvasion:illusionary_dust": {
-        "function": "item_material",
+    "immersive_pillagers:rusty_key": {
+        "function": "consumable",
         "affinities": [],
         "value": "rare",
         "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:illusionary_dust",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:illusioner_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:imbuing_table": {
-        "function": "block_crafting",
-        "affinities": [],
-        "value": "legendary",
-        "amount_class": "singleton",
-        "matched_rule_id": "crafting_blocks",
-        "matched_detail": "illagerinvasion:imbuing_table",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:inquisitor_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:invoker_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:lost_candle": {
-        "function": "misc_tool",
-        "affinities": [
-            "underground"
-        ],
-        "value": "epic",
-        "amount_class": "singleton",
-        "matched_rule_id": "misc_tools",
-        "matched_detail": "illagerinvasion:lost_candle",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:magical_fire_charge": {
-        "function": "item_material",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:magical_fire_charge",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:marauder_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:necromancer_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:platinum_chunk": {
-        "function": "item_material",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:platinum_chunk",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:platinum_infused_hatchet": {
-        "function": "weapon",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "singleton",
-        "matched_rule_id": "weapons",
-        "matched_detail": "illagerinvasion:platinum_infused_hatchet",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:platinum_sheet": {
-        "function": "item_material",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:platinum_sheet",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:primal_essence": {
-        "function": "item_material",
-        "affinities": [],
-        "value": "epic",
-        "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:primal_essence",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:provoker_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:sorcerer_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:surrendered_spawn_egg": {
-        "function": "nonloot",
-        "affinities": [],
-        "value": "none",
-        "amount_class": "singleton",
-        "matched_rule_id": "excluded_items",
-        "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "illagerinvasion:unusual_dust": {
-        "function": "item_material",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "small",
-        "matched_rule_id": "material_items",
-        "matched_detail": "illagerinvasion:unusual_dust",
+        "matched_rule_id": "consumable_items",
+        "matched_detail": "immersive_pillagers:rusty_key",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
@@ -7041,9 +6203,7 @@
     },
     "minecraft:copper_nugget": {
         "function": "item_material",
-        "affinities": [
-            "leatherworking"
-        ],
+        "affinities": [],
         "value": "rare",
         "amount_class": "medium",
         "matched_rule_id": "material_items",
@@ -11568,8 +10728,7 @@
     "minecraft:iron_nugget": {
         "function": "item_material",
         "affinities": [
-            "fortification",
-            "leatherworking"
+            "fortification"
         ],
         "value": "uncommon",
         "amount_class": "medium",
@@ -23199,6 +22358,300 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
+    "primity:cast_iron_block": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "material_items",
+        "matched_detail": "primity:cast_iron_block",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:cast_iron_ingot": {
+        "function": "item_material",
+        "affinities": [
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ingots",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:cast_iron_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:cast_iron_sheet": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "primity:cast_iron_sheet",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:fire_starter": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "primity:fire_starter",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_axe": {
+        "function": "gather_tool",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "gathering_tools",
+        "matched_detail": "#minecraft:axes",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_axe_head": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "*_head",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_blade": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "common",
+        "amount_class": "singleton",
+        "matched_rule_id": "material_items",
+        "matched_detail": "primity:flint_blade",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_hoe": {
+        "function": "gather_tool",
+        "affinities": [
+            "village"
+        ],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "gathering_tools",
+        "matched_detail": "#minecraft:hoes",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_hoe_head": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "*_head",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_pickaxe": {
+        "function": "gather_tool",
+        "affinities": [
+            "underground"
+        ],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "gathering_tools",
+        "matched_detail": "#minecraft:pickaxes",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_pickaxe_head": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "*_head",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_shovel": {
+        "function": "gather_tool",
+        "affinities": [
+            "village"
+        ],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "gathering_tools",
+        "matched_detail": "#minecraft:shovels",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_shovel_head": {
+        "function": "wearable",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "wearable_equipment",
+        "matched_detail": "*_head",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "primity:flint_sword": {
+        "function": "weapon",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "weapons",
+        "matched_detail": "#minecraft:swords",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "raidsenhanced:golem_of_last_resort_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "raidsenhanced:raid_blimp_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "raidsenhanced:raid_drill_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "raidsenhanced:zapper_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:bowman_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:crossbowman_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:horseman_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:nomad_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:recruit_shieldman_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:recruit_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "recruits:villager_noble_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
     "ribbits:maraca": {
         "function": "misc_tool",
         "affinities": [],
@@ -23364,6 +22817,17 @@
         "amount_class": "small",
         "matched_rule_id": "misc_use_blocks",
         "matched_detail": "ribbits:swamp_lantern",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "sawmill:sawmill": {
+        "function": "block_crafting",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "crafting_blocks",
+        "matched_detail": "sawmill:sawmill",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
@@ -25150,24 +24614,1138 @@
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "toolbelt:belt": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "common",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "toolbelt:belt",
+    "spelunkery:andesite_coal_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
     },
-    "toolbelt:pouch": {
+    "spelunkery:andesite_copper_ore": {
         "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "common",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_diamond_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_emerald_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_gold_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_iron_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_lapis_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:andesite_redstone_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:calcite_redstone_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:cinnabar_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:copper_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:depth_gauge": {
+        "function": "misc_tool",
         "affinities": [],
         "value": "uncommon",
         "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:depth_gauge",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diamond_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
         "matched_rule_id": "material_items",
-        "matched_detail": "toolbelt:pouch",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_coal_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_copper_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "common",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_diamond_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_emerald_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_gold_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_iron_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_lapis_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:diorite_redstone_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:dust_bunny_spawn_egg": {
+        "function": "nonloot",
+        "affinities": [],
+        "value": "none",
+        "amount_class": "singleton",
+        "matched_rule_id": "excluded_items",
+        "matched_detail": "*_spawn_egg",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:echo_fork": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:echo_fork",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:emerald_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:flint_hammer_and_chisel": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:flint_hammer_and_chisel",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_coal_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_copper_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "common",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_diamond_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_emerald_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_gold_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_iron_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_lapis_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:granite_redstone_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:item_magnet": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:item_magnet",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:lapis_lazuli_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:magnetic_compass": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:magnetic_compass",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:nephrite_slab": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:slabs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:nephrite_stairs": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:stairs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:nephrite_wall": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:walls",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:obsidian_hammer_and_chisel": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "epic",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:obsidian_hammer_and_chisel",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:parachute": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:parachute",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_brick_slab": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_brick_stairs": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_brick_wall": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_bricks": {
+        "function": "block_material",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "material_blocks",
+        "matched_detail": "*_bricks",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_slab": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_stairs": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_nephrite_wall": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_quartz_block": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_rock_salt": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_rock_salt_slab": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_rock_salt_stairs": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:polished_rock_salt_wall": {
+        "function": "block_building",
+        "affinities": [
+            "masonry"
+        ],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "polished_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_bismuth_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_copper_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_gold_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_iron_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_lead_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_magnetite": {
+        "function": "item_material",
+        "affinities": [
+            "underground"
+        ],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_magnetite_block": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "legendary",
+        "amount_class": "singleton",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_magnetite_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_nephrite": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_silver_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_tin_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:raw_zinc_nugget": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "raw_*",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_brick_slab": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:slabs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_brick_stairs": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:stairs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_brick_wall": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:walls",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_bricks": {
+        "function": "block_material",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "material_blocks",
+        "matched_detail": "*_bricks",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_slab": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:slabs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_stairs": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:stairs",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rock_salt_wall": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "filler",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "#minecraft:walls",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rough_cinnabar_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rough_diamond_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rough_emerald_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:rough_lazurite_shard": {
+        "function": "item_material",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "medium",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:nuggets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:sandstone_lapis_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "desert",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:sluice_grate": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "uncommon",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "*_grate",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:smooth_basalt_diamond_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing",
+            "masonry"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:spring_water_bucket": {
+        "function": "gather_tool",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "gathering_tools",
+        "matched_detail": "#c:buckets",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tangle_roots": {
+        "function": "block_building",
+        "affinities": [],
+        "value": "junk",
+        "amount_class": "large",
+        "matched_rule_id": "building_blocks",
+        "matched_detail": "*_roots",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_coal_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_copper_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "common",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_diamond_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_emerald_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_gold_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_iron_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "uncommon",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_lapis_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuff_redstone_ore": {
+        "function": "item_material",
+        "affinities": [
+            "underground",
+            "smithing"
+        ],
+        "value": "rare",
+        "amount_class": "small",
+        "matched_rule_id": "material_items",
+        "matched_detail": "#c:ores",
+        "classification_status": "matched",
+        "is_fallback_match": false,
+        "classification_version": "10"
+    },
+    "spelunkery:tuning_fork": {
+        "function": "misc_tool",
+        "affinities": [],
+        "value": "rare",
+        "amount_class": "singleton",
+        "matched_rule_id": "misc_tools",
+        "matched_detail": "spelunkery:tuning_fork",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"
@@ -35952,61 +36530,6 @@
         "amount_class": "singleton",
         "matched_rule_id": "excluded_items",
         "matched_detail": "*_spawn_egg",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "vc_gliders:paraglider_diamond": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "epic",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "vc_gliders:paraglider_*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "vc_gliders:paraglider_gold": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "rare",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "vc_gliders:paraglider_*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "vc_gliders:paraglider_iron": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "uncommon",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "vc_gliders:paraglider_*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "vc_gliders:paraglider_netherite": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "legendary",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "vc_gliders:paraglider_*",
-        "classification_status": "matched",
-        "is_fallback_match": false,
-        "classification_version": "10"
-    },
-    "vc_gliders:paraglider_wood": {
-        "function": "wearable",
-        "affinities": [],
-        "value": "common",
-        "amount_class": "singleton",
-        "matched_rule_id": "wearable_equipment",
-        "matched_detail": "vc_gliders:paraglider_*",
         "classification_status": "matched",
         "is_fallback_match": false,
         "classification_version": "10"

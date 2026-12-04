@@ -1,4 +1,5 @@
 item_id,function,affinities,value,amount_class,matched_rule_id,matched_detail,amatched_details,classification_status,is_fallback_match,classification_version
+enchanting_overhauled:enchanted_page,unmatched,[],none,singleton,fallback,no match,,fallback,true,10
 alexsmobs:ancient_dart,weapon,[],uncommon,singleton,weapons,alexsmobs:ancient_dart,,matched,false,10
 alexsmobs:banana,consumable,"['household', 'food']",common,small,consumable_items,#c:foods,"['#c:foods', '#c:foods']",matched,false,10
 alexsmobs:banner_pattern_australia_0,item_material,[],rare,singleton,material_items,*banner_pattern*,,matched,false,10
@@ -29,16 +30,6 @@ alexsmobs:raw_catfish,consumable,"['household', 'food']",common,small,consumable
 alexsmobs:sculk_boomer,nonloot,[],none,singleton,excluded_items,sculk*,,matched,false,10
 alexsmobs:shrimp_fried_rice,consumable,"['household', 'food']",common,small,consumable_items,#c:foods,"['#c:foods', '#c:foods']",matched,false,10
 alexsmobs:sopa_de_macaco,consumable,"['household', 'food']",common,small,consumable_items,#c:foods,"['#c:foods', '#c:foods']",matched,false,10
-backpacked:acacia_backpack_shelf,block_storage,[],uncommon,singleton,storage_blocks,*_shelf,,matched,false,10
-backpacked:backpack,wearable,[],uncommon,singleton,wearable_equipment,*backpack,,matched,false,10
-backpacked:birch_backpack_shelf,block_storage,['village'],uncommon,singleton,storage_blocks,*_shelf,['birch_*'],matched,false,10
-backpacked:cherry_backpack_shelf,block_storage,[],uncommon,singleton,storage_blocks,*_shelf,,matched,false,10
-backpacked:crimson_backpack_shelf,block_storage,['nether'],uncommon,singleton,storage_blocks,*_shelf,['crimson_*'],matched,false,10
-backpacked:dark_oak_backpack_shelf,block_storage,[],uncommon,singleton,storage_blocks,*_shelf,,matched,false,10
-backpacked:jungle_backpack_shelf,block_storage,['jungle'],uncommon,singleton,storage_blocks,*_shelf,['jungle_*'],matched,false,10
-backpacked:oak_backpack_shelf,block_storage,"['plains', 'village']",uncommon,singleton,storage_blocks,*_shelf,"['oak_*', 'oak_*']",matched,false,10
-backpacked:spruce_backpack_shelf,block_storage,['village'],uncommon,singleton,storage_blocks,*_shelf,['spruce_*'],matched,false,10
-backpacked:warped_backpack_shelf,block_storage,['nether'],uncommon,singleton,storage_blocks,*_shelf,['warped_*'],matched,false,10
 better_campfires:firewood,item_material,[],filler,small,material_items,better_campfires:firewood,,matched,false,10
 bettertridents:trident_fragment,item_material,[],epic,small,material_items,bettertridents:trident_fragment,,matched,false,10
 bosses_of_mass_destruction:chiseled_stone_altar,block_building,['masonry'],filler,large,building_blocks,chiseled_*,['chiseled_*'],matched,false,10
@@ -51,6 +42,21 @@ burnt:sooty_chiseled_stone_bricks,block_material,[],filler,large,material_blocks
 burnt:sooty_mossy_stone_bricks,block_material,[],filler,large,material_blocks,*_bricks,,matched,false,10
 burnt:sooty_mud_bricks,block_material,[],filler,large,material_blocks,*_bricks,,matched,false,10
 burnt:sooty_stone_bricks,block_material,[],filler,large,material_blocks,*_bricks,,matched,false,10
+cold_sweat:chameleon_boots,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:chameleon_chestplate,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:chameleon_helmet,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:chameleon_leggings,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:chameleon_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+cold_sweat:goat_fur_boots,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:goat_fur_chestplate,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:goat_fur_helmet,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:goat_fur_leggings,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:hoglin_boots,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:hoglin_chestplate,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:hoglin_helmet,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:hoglin_leggings,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
+cold_sweat:insulated_minecart,block_technical,['underground'],rare,singleton,technical_blocks,*_minecart,['*minecart*'],matched,false,10
+cold_sweat:soul_sprout,consumable,"['nether', 'household', 'food']",common,small,consumable_items,#c:foods,"['soul_*', '#c:foods', '#c:foods']",matched,false,10
 creeperoverhaul:badlands_creeper_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 creeperoverhaul:bamboo_creeper_spawn_egg,nonloot,['jungle'],none,singleton,excluded_items,*_spawn_egg,['bamboo_*'],matched,false,10
 creeperoverhaul:beach_creeper_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
@@ -67,10 +73,13 @@ creeperoverhaul:savannah_creeper_spawn_egg,nonloot,[],none,singleton,excluded_it
 creeperoverhaul:snowy_creeper_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 creeperoverhaul:spruce_creeper_spawn_egg,nonloot,['village'],none,singleton,excluded_items,*_spawn_egg,['spruce_*'],matched,false,10
 creeperoverhaul:swamp_creeper_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+curiouschests:sculk_sentinel_chest,nonloot,[],none,singleton,excluded_items,sculk*,,matched,false,10
 dummmmmmy:target_dummy,block_misc_use,[],uncommon,small,misc_use_blocks,dummmmmmy:target_dummy,,matched,false,10
 enchanting_overhauled:deactivated_enchanting_table,block_crafting,[],legendary,singleton,crafting_blocks,enchanting_overhauled:*_enchanting_table,,matched,false,10
 enchanting_overhauled:disturbed_enchanting_table,block_crafting,[],legendary,singleton,crafting_blocks,enchanting_overhauled:*_enchanting_table,,matched,false,10
+enchanting_overhauled:enchanted_book_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 enchanting_overhauled:enchanted_tome,item_material,[],rare,small,material_items,enchanting_overhauled:enchanted_tome,,matched,false,10
+enchanting_overhauled:enchanted_tome_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 endermanoverhaul:ancient_pearl,consumable,['nether'],epic,small,consumable_items,#endermanoverhaul:ender_pearls,['#endermanoverhaul:ender_pearls'],matched,false,10
 endermanoverhaul:badlands_enderman_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 endermanoverhaul:bubble_pearl,consumable,['nether'],epic,small,consumable_items,#endermanoverhaul:ender_pearls,['#endermanoverhaul:ender_pearls'],matched,false,10
@@ -111,70 +120,6 @@ ghosts:haunted_slab,block_building,[],filler,large,building_blocks,#minecraft:sl
 ghosts:haunted_trapdoor,block_misc_use,[],uncommon,small,misc_use_blocks,#minecraft:trapdoors,,matched,false,10
 ghosts:kodama_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 ghosts:small_ghost_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-glow_sticks:creative_glow_stick_amber,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_aqua,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_beige,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_black,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_blue,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_brown,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_coral,block_misc_use,['sea'],uncommon,small,misc_use_blocks,*glow_stick*,['*_coral*'],matched,false,10
-glow_sticks:creative_glow_stick_cyan,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_forest,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_ginger,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_gray,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_green,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_indigo,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_light_blue,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_light_gray,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_lime,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_magenta,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_maroon,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_mint,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_navy,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_olive,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_orange,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_pink,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_purple,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_red,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_rose,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_slate,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_tan,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_teal,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_verdant,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_white,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:creative_glow_stick_yellow,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_amber,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_aqua,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_beige,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_black,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_blue,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_brown,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_coral,block_misc_use,['sea'],uncommon,small,misc_use_blocks,*glow_stick*,['*_coral*'],matched,false,10
-glow_sticks:glow_stick_cyan,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_forest,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_ginger,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_gray,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_green,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_indigo,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_light_blue,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_light_gray,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_lime,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_magenta,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_maroon,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_mint,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_navy,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_olive,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_orange,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_pink,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_purple,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_red,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_rose,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_slate,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_tan,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_teal,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_verdant,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_white,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
-glow_sticks:glow_stick_yellow,block_misc_use,[],uncommon,small,misc_use_blocks,*glow_stick*,,matched,false,10
 goblins_tyranny:bard_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 goblins_tyranny:bards_tale,misc_tool,[],epic,singleton,misc_tools,#minecraft:music_discs,,matched,false,10
 goblins_tyranny:bartender_goblin_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
@@ -213,29 +158,9 @@ gravestone:gravestone,nonloot,[],none,singleton,excluded_items,gravestone:graves
 gravestone:obituary,nonloot,[],none,singleton,excluded_items,gravestone:obituary,,matched,false,10
 guardvillagers:guard_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 guardvillagers:illusioner_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:alchemist_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:archivist_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:basher_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:firecaller_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:hallowed_gem,item_material,[],epic,small,material_items,illagerinvasion:hallowed_gem,,matched,false,10
-illagerinvasion:horn_of_sight,misc_tool,[],epic,singleton,misc_tools,illagerinvasion:horn_of_sight,,matched,false,10
-illagerinvasion:illusionary_dust,item_material,[],rare,small,material_items,illagerinvasion:illusionary_dust,,matched,false,10
-illagerinvasion:illusioner_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:imbuing_table,block_crafting,[],legendary,singleton,crafting_blocks,illagerinvasion:imbuing_table,,matched,false,10
-illagerinvasion:inquisitor_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:invoker_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:lost_candle,misc_tool,['underground'],epic,singleton,misc_tools,illagerinvasion:lost_candle,['illagerinvasion:lost_candle'],matched,false,10
-illagerinvasion:magical_fire_charge,item_material,[],rare,small,material_items,illagerinvasion:magical_fire_charge,,matched,false,10
-illagerinvasion:marauder_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:necromancer_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:platinum_chunk,item_material,[],rare,small,material_items,illagerinvasion:platinum_chunk,,matched,false,10
-illagerinvasion:platinum_infused_hatchet,weapon,[],rare,singleton,weapons,illagerinvasion:platinum_infused_hatchet,,matched,false,10
-illagerinvasion:platinum_sheet,item_material,[],rare,small,material_items,illagerinvasion:platinum_sheet,,matched,false,10
-illagerinvasion:primal_essence,item_material,[],epic,small,material_items,illagerinvasion:primal_essence,,matched,false,10
-illagerinvasion:provoker_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:sorcerer_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:surrendered_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-illagerinvasion:unusual_dust,item_material,[],rare,small,material_items,illagerinvasion:unusual_dust,,matched,false,10
+immersive_pillagers:crude_totem_of_undying,consumable,[],epic,small,consumable_items,immersive_pillagers:crude_totem_of_undying,,matched,false,10
+immersive_pillagers:raiders_horn,misc_tool,[],rare,singleton,misc_tools,immersive_pillagers:raiders_horn,,matched,false,10
+immersive_pillagers:rusty_key,consumable,[],rare,small,consumable_items,immersive_pillagers:rusty_key,,matched,false,10
 incubation:fried_egg,consumable,"['household', 'food']",common,small,consumable_items,#c:foods,"['#c:foods', '#c:foods']",matched,false,10
 incubation:scrambled_eggs,consumable,"['household', 'food']",common,small,consumable_items,#c:foods,"['#c:foods', '#c:foods']",matched,false,10
 kobolds:banner_pattern_kobold,item_material,[],rare,singleton,material_items,*banner_pattern*,,matched,false,10
@@ -586,7 +511,7 @@ minecraft:copper_ingot,item_material,['smithing'],uncommon,small,material_items,
 minecraft:copper_lantern,block_misc_use,[],uncommon,small,misc_use_blocks,#minecraft:lanterns,,matched,false,10
 minecraft:copper_leggings,wearable,[],uncommon,singleton,wearable_equipment,#c:armors,,matched,false,10
 minecraft:copper_nautilus_armor,wearable,[],uncommon,singleton,wearable_equipment,*_nautilus_armor,,matched,false,10
-minecraft:copper_nugget,item_material,['leatherworking'],rare,medium,material_items,#c:nuggets,['#rabidbalance:leather_joinery'],matched,false,10
+minecraft:copper_nugget,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
 minecraft:copper_ore,item_material,"['underground', 'smithing']",common,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
 minecraft:copper_pickaxe,gather_tool,['underground'],uncommon,singleton,gathering_tools,#minecraft:pickaxes,['*_pickaxe'],matched,false,10
 minecraft:copper_shovel,gather_tool,['village'],uncommon,singleton,gathering_tools,#minecraft:shovels,['*_shovel'],matched,false,10
@@ -952,7 +877,7 @@ minecraft:iron_horse_armor,wearable,['fortification'],rare,singleton,wearable_eq
 minecraft:iron_ingot,item_material,"['fortification', 'smithing']",rare,small,material_items,#c:ingots,"['iron_*', '#c:ingots']",matched,false,10
 minecraft:iron_leggings,wearable,['fortification'],rare,singleton,wearable_equipment,#c:armors,['iron_*'],matched,false,10
 minecraft:iron_nautilus_armor,wearable,['fortification'],rare,singleton,wearable_equipment,*_nautilus_armor,['iron_*'],matched,false,10
-minecraft:iron_nugget,item_material,"['fortification', 'leatherworking']",uncommon,medium,material_items,#c:nuggets,"['iron_*', '#rabidbalance:leather_joinery']",matched,false,10
+minecraft:iron_nugget,item_material,['fortification'],uncommon,medium,material_items,#c:nuggets,['iron_*'],matched,false,10
 minecraft:iron_ore,item_material,"['underground', 'fortification', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', 'iron_*', '#c:ores']",matched,false,10
 minecraft:iron_pickaxe,gather_tool,"['underground', 'fortification']",rare,singleton,gathering_tools,#minecraft:pickaxes,"['*_pickaxe', 'iron_*']",matched,false,10
 minecraft:iron_shovel,gather_tool,"['fortification', 'village']",rare,singleton,gathering_tools,#minecraft:shovels,"['iron_*', '*_shovel']",matched,false,10
@@ -1895,6 +1820,32 @@ minecraft:zombie_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,
 minecraft:zombie_villager_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 minecraft:zombified_piglin_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 moonlight:placeable_item,nonloot,[],none,singleton,excluded_items,moonlight:placeable_item,,matched,false,10
+primity:cast_iron_block,item_material,[],rare,singleton,material_items,primity:cast_iron_block,,matched,false,10
+primity:cast_iron_ingot,item_material,['smithing'],rare,small,material_items,#c:ingots,['#c:ingots'],matched,false,10
+primity:cast_iron_nugget,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+primity:cast_iron_sheet,item_material,[],uncommon,small,material_items,primity:cast_iron_sheet,,matched,false,10
+primity:fire_starter,misc_tool,[],uncommon,singleton,misc_tools,primity:fire_starter,,matched,false,10
+primity:flint_axe,gather_tool,[],uncommon,singleton,gathering_tools,#minecraft:axes,,matched,false,10
+primity:flint_axe_head,wearable,[],epic,singleton,wearable_equipment,*_head,,matched,false,10
+primity:flint_blade,item_material,[],common,singleton,material_items,primity:flint_blade,,matched,false,10
+primity:flint_hoe,gather_tool,['village'],uncommon,singleton,gathering_tools,#minecraft:hoes,['*_hoe'],matched,false,10
+primity:flint_hoe_head,wearable,[],epic,singleton,wearable_equipment,*_head,,matched,false,10
+primity:flint_pickaxe,gather_tool,['underground'],uncommon,singleton,gathering_tools,#minecraft:pickaxes,['*_pickaxe'],matched,false,10
+primity:flint_pickaxe_head,wearable,[],epic,singleton,wearable_equipment,*_head,,matched,false,10
+primity:flint_shovel,gather_tool,['village'],uncommon,singleton,gathering_tools,#minecraft:shovels,['*_shovel'],matched,false,10
+primity:flint_shovel_head,wearable,[],epic,singleton,wearable_equipment,*_head,,matched,false,10
+primity:flint_sword,weapon,[],uncommon,singleton,weapons,#minecraft:swords,,matched,false,10
+raidsenhanced:golem_of_last_resort_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+raidsenhanced:raid_blimp_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+raidsenhanced:raid_drill_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+raidsenhanced:zapper_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:bowman_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:crossbowman_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:horseman_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:nomad_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:recruit_shieldman_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:recruit_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+recruits:villager_noble_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 ribbits:maraca,misc_tool,[],rare,singleton,misc_tools,ribbits:maraca,,matched,false,10
 ribbits:mossy_oak_door,block_misc_use,['forest'],uncommon,small,misc_use_blocks,#minecraft:doors,['mossy_*'],matched,false,10
 ribbits:mossy_oak_planks,block_material,['forest'],filler,bulk,material_blocks,#minecraft:planks,['mossy_*'],matched,false,10
@@ -1909,6 +1860,7 @@ ribbits:ribbit_nitwit_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn
 ribbits:ribbit_sorcerer_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 ribbits:swamp_daisy,item_material,['household'],common,small,material_items,#minecraft:flowers,['#minecraft:flowers'],matched,false,10
 ribbits:swamp_lantern,block_misc_use,[],rare,small,misc_use_blocks,ribbits:swamp_lantern,,matched,false,10
+sawmill:sawmill,block_crafting,[],rare,singleton,crafting_blocks,sawmill:sawmill,,matched,false,10
 simplybows:bee_bow/bee_bow,weapon,[],legendary,singleton,weapons,#simplybows:uniques,,matched,false,10
 simplybows:blossom_bow/blossom_bow,weapon,[],legendary,singleton,weapons,#simplybows:uniques,,matched,false,10
 simplybows:bubble_bow/bubble_bow,weapon,[],legendary,singleton,weapons,#simplybows:uniques,,matched,false,10
@@ -2062,8 +2014,97 @@ simplyswords:whisperwind,weapon,[],legendary,singleton,weapons,#simplyswords:uni
 simplyswords:wickpiercer,weapon,[],legendary,singleton,weapons,#simplyswords:uniques,,matched,false,10
 simplyswords:wraithfang,weapon,[],legendary,singleton,weapons,#simplyswords:uniques,,matched,false,10
 simplyswords:wraithmaw,weapon,[],legendary,singleton,weapons,#simplyswords:uniques,,matched,false,10
-toolbelt:belt,wearable,[],common,singleton,wearable_equipment,toolbelt:belt,,matched,false,10
-toolbelt:pouch,item_material,[],uncommon,singleton,material_items,toolbelt:pouch,,matched,false,10
+spelunkery:andesite_coal_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_copper_ore,item_material,"['underground', 'smithing']",common,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_diamond_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_emerald_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_gold_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_iron_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_lapis_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:andesite_redstone_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:calcite_redstone_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:cinnabar_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:copper_nugget,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:depth_gauge,misc_tool,[],uncommon,singleton,misc_tools,spelunkery:depth_gauge,,matched,false,10
+spelunkery:diamond_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:diorite_coal_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_copper_ore,item_material,"['underground', 'smithing']",common,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_diamond_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_emerald_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_gold_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_iron_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_lapis_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:diorite_redstone_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:dust_bunny_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
+spelunkery:echo_fork,misc_tool,[],epic,singleton,misc_tools,spelunkery:echo_fork,,matched,false,10
+spelunkery:emerald_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:flint_hammer_and_chisel,misc_tool,[],uncommon,singleton,misc_tools,spelunkery:flint_hammer_and_chisel,,matched,false,10
+spelunkery:granite_coal_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_copper_ore,item_material,"['underground', 'smithing']",common,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_diamond_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_emerald_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_gold_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_iron_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_lapis_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:granite_redstone_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:item_magnet,misc_tool,[],epic,singleton,misc_tools,spelunkery:item_magnet,,matched,false,10
+spelunkery:lapis_lazuli_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:magnetic_compass,misc_tool,[],rare,singleton,misc_tools,spelunkery:magnetic_compass,,matched,false,10
+spelunkery:nephrite_slab,block_building,[],filler,large,building_blocks,#minecraft:slabs,,matched,false,10
+spelunkery:nephrite_stairs,block_building,[],filler,large,building_blocks,#minecraft:stairs,,matched,false,10
+spelunkery:nephrite_wall,block_building,[],filler,large,building_blocks,#minecraft:walls,,matched,false,10
+spelunkery:obsidian_hammer_and_chisel,misc_tool,[],epic,singleton,misc_tools,spelunkery:obsidian_hammer_and_chisel,,matched,false,10
+spelunkery:parachute,misc_tool,[],uncommon,singleton,misc_tools,spelunkery:parachute,,matched,false,10
+spelunkery:polished_nephrite,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_brick_slab,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_brick_stairs,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_brick_wall,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_bricks,block_material,['masonry'],filler,large,material_blocks,*_bricks,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_slab,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_stairs,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_nephrite_wall,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_quartz_block,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_rock_salt,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_rock_salt_slab,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_rock_salt_stairs,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:polished_rock_salt_wall,block_building,['masonry'],filler,large,building_blocks,polished_*,['polished_*'],matched,false,10
+spelunkery:raw_bismuth_nugget,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:raw_copper_nugget,item_material,[],rare,medium,material_items,raw_*,,matched,false,10
+spelunkery:raw_gold_nugget,item_material,[],rare,medium,material_items,raw_*,,matched,false,10
+spelunkery:raw_iron_nugget,item_material,[],rare,medium,material_items,raw_*,,matched,false,10
+spelunkery:raw_lead_nugget,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:raw_magnetite,item_material,['underground'],rare,medium,material_items,raw_*,['#c:raw_materials'],matched,false,10
+spelunkery:raw_magnetite_block,item_material,[],legendary,singleton,material_items,raw_*,,matched,false,10
+spelunkery:raw_magnetite_nugget,item_material,[],rare,medium,material_items,raw_*,,matched,false,10
+spelunkery:raw_nephrite,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:raw_silver_nugget,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:raw_tin_nugget,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:raw_zinc_nugget,item_material,[],rare,small,material_items,raw_*,,matched,false,10
+spelunkery:rock_salt_brick_slab,block_building,[],filler,large,building_blocks,#minecraft:slabs,,matched,false,10
+spelunkery:rock_salt_brick_stairs,block_building,[],filler,large,building_blocks,#minecraft:stairs,,matched,false,10
+spelunkery:rock_salt_brick_wall,block_building,[],filler,large,building_blocks,#minecraft:walls,,matched,false,10
+spelunkery:rock_salt_bricks,block_material,[],filler,large,material_blocks,*_bricks,,matched,false,10
+spelunkery:rock_salt_slab,block_building,[],filler,large,building_blocks,#minecraft:slabs,,matched,false,10
+spelunkery:rock_salt_stairs,block_building,[],filler,large,building_blocks,#minecraft:stairs,,matched,false,10
+spelunkery:rock_salt_wall,block_building,[],filler,large,building_blocks,#minecraft:walls,,matched,false,10
+spelunkery:rough_cinnabar_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:rough_diamond_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:rough_emerald_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:rough_lazurite_shard,item_material,[],rare,medium,material_items,#c:nuggets,,matched,false,10
+spelunkery:sandstone_lapis_ore,item_material,"['underground', 'desert', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', 'sandstone*', '#c:ores']",matched,false,10
+spelunkery:sluice_grate,block_building,[],uncommon,large,building_blocks,*_grate,,matched,false,10
+spelunkery:smooth_basalt_diamond_ore,item_material,"['underground', 'smithing', 'masonry']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores', 'smooth_*']",matched,false,10
+spelunkery:spring_water_bucket,gather_tool,[],rare,singleton,gathering_tools,#c:buckets,,matched,false,10
+spelunkery:tangle_roots,block_building,[],junk,large,building_blocks,*_roots,,matched,false,10
+spelunkery:tuff_coal_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_copper_ore,item_material,"['underground', 'smithing']",common,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_diamond_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_emerald_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_gold_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_iron_ore,item_material,"['underground', 'smithing']",uncommon,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_lapis_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuff_redstone_ore,item_material,"['underground', 'smithing']",rare,small,material_items,#c:ores,"['#c:ores', '#c:ores']",matched,false,10
+spelunkery:tuning_fork,misc_tool,[],rare,singleton,misc_tools,spelunkery:tuning_fork,,matched,false,10
 twilightforest:alpha_yeti_banner_pattern,item_material,"['fortification', 'woolworking']",rare,singleton,material_items,*banner_pattern*,"['*_banner_pattern', '*_banner_pattern']",matched,false,10
 twilightforest:alpha_yeti_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 twilightforest:arctic_boots,wearable,['leatherworking'],uncommon,singleton,wearable_equipment,#c:armors,['#minecraft:dyeable'],matched,false,10
@@ -2942,11 +2983,6 @@ variantsandventures:gelid_spawn_egg,nonloot,[],none,singleton,excluded_items,*_s
 variantsandventures:murk_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 variantsandventures:thicket_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
 variantsandventures:verdant_spawn_egg,nonloot,[],none,singleton,excluded_items,*_spawn_egg,,matched,false,10
-vc_gliders:paraglider_diamond,wearable,[],epic,singleton,wearable_equipment,vc_gliders:paraglider_*,,matched,false,10
-vc_gliders:paraglider_gold,wearable,[],rare,singleton,wearable_equipment,vc_gliders:paraglider_*,,matched,false,10
-vc_gliders:paraglider_iron,wearable,[],uncommon,singleton,wearable_equipment,vc_gliders:paraglider_*,,matched,false,10
-vc_gliders:paraglider_netherite,wearable,[],legendary,singleton,wearable_equipment,vc_gliders:paraglider_*,,matched,false,10
-vc_gliders:paraglider_wood,wearable,[],common,singleton,wearable_equipment,vc_gliders:paraglider_*,,matched,false,10
 waystones:blank_scroll,consumable,[],legendary,small,consumable_items,#waystones:scrolls,,matched,false,10
 waystones:bound_scroll,consumable,[],legendary,small,consumable_items,#waystones:scrolls,,matched,false,10
 waystones:crumbling_attuned_shard,consumable,[],legendary,small,consumable_items,#waystones:single_use_warp_shards,,matched,false,10

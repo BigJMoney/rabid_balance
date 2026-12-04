@@ -59,21 +59,33 @@ loot_classification_by_trait:
     - bosses_of_mass_destruction:*
     - burnt:*
     - citadel:*
+    - cold_sweat:*
+    - curiouschests:*
     - endermanoverhaul:*
+    - fdlib:*
+    - flimsytorches:*
     - ghosts:*
     - goblins_tyranny:*
     - hybrid-aquatic:*
     - hominid:*
     - immersive_aircraft:*
+    - immersive_melodies:*
+    - immersive_pillagers:*
     - justdirethings:*
     - man_of_many_planes:*
+    - merchant_orders:*
     - modopedia:*
+    - moonlight:*
+    - primity:*
+    - raidsenhanced:*
     - reanimal:*
+    - recruits:*
     - ribbits:*
     - rottencreatures:*
     - simplybows:*
     - simply_traps:*
     - smallships:*
+    - spelunkery:*
     - twilightforest:*
     - undergarden:*
     - upgrade_aquatic:*
@@ -193,6 +205,8 @@ loot_classification_by_trait:
         - goblins_tyranny:deadly_barrel
         - goblins_tyranny:deadly_liquor_item
         - goblins_tyranny:decoy
+        - immersive_pillagers:crude_totem_of_undying
+        - immersive_pillagers:rusty_key
         - "goblins_tyranny:*bomb*"
         - "#c:potions"                  # specific rules needed for generated instances? (lots of other places like this)
         - "#c:foods"
@@ -217,6 +231,7 @@ loot_classification_by_trait:
             - minecraft:enchanted_golden_apple
             - minecraft:firework_star
             - minecraft:trial_key
+            - immersive_pillagers:crude_totem_of_undying
             - "#endermanoverhaul:ender_pearls"
           rare:
             - minecraft:golden_carrot
@@ -228,6 +243,7 @@ loot_classification_by_trait:
             - minecraft:firework_rocket
             - minecraft:name_tag
             - minecraft:chorus_fruit
+            - immersive_pillagers:rusty_key
             - goblins_tyranny:deadly_barrel
             - goblins_tyranny:deadly_liquor_item
             - goblins_tyranny:decoy
@@ -462,8 +478,18 @@ loot_classification_by_trait:
         - minecraft:recovery_compass
         - illagerinvasion:lost_candle
         - illagerinvasion:horn_of_sight
+        - immersive_pillagers:raiders_horn
         - map_atlases:atlas
+        - primity:fire_starter
         - ribbits:maraca
+        - spelunkery:echo_fork
+        - spelunkery:flint_hammer_and_chisel
+        - spelunkery:depth_gauge
+        - spelunkery:item_magnet
+        - spelunkery:magnetic_compass
+        - spelunkery:obsidian_hammer_and_chisel
+        - spelunkery:parachute
+        - spelunkery:tuning_fork
         - kobolds:music_disc_kobblestone
         - "*_jelly_torch"
         - "#minecraft:boats"
@@ -483,6 +509,9 @@ loot_classification_by_trait:
             - illagerinvasion:lost_candle
             - illagerinvasion:horn_of_sight
             - kobolds:music_disc_kobblestone
+            - spelunkery:echo_fork
+            - spelunkery:item_magnet
+            - spelunkery:obsidian_hammer_and_chisel
             - "#c:music_discs"
             - "#minecraft:music_discs"
           rare:
@@ -493,7 +522,10 @@ loot_classification_by_trait:
             - minecraft:carrot_on_a_stick
             - minecraft:warped_fungus_on_a_stick
             - minecraft:writable_book
+            - immersive_pillagers:raiders_horn
             - ribbits:maraca
+            - spelunkery:magnetic_compass
+            - spelunkery:tuning_fork
           common:
             - minecraft:bowl
         amount_class:
@@ -848,6 +880,7 @@ loot_classification_by_trait:
         - minecraft:bee_nest
         - minecraft:beehive
         - illagerinvasion:imbuing_table
+        - sawmill:sawmill
         - simplyswords:runic_forge
         - "enchanting_overhauled:*_enchanting_table"
       assign:
