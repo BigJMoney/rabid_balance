@@ -53,15 +53,6 @@
       "resource_count": 57
     },
     {
-      "pack_id": "enchanting_overhauled",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6",
-      "resource_count": 178
-    },
-    {
       "pack_id": "goblins_tyranny",
       "role": "mod",
       "kind": "directory",
@@ -89,6 +80,24 @@
       "resource_count": 50
     },
     {
+      "pack_id": "immersive_pillagers",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5",
+      "resource_count": 70
+    },
+    {
+      "pack_id": "immersiveenchanting",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1",
+      "resource_count": 91
+    },
+    {
       "pack_id": "kobolds",
       "role": "mod",
       "kind": "directory",
@@ -107,22 +116,31 @@
       "resource_count": 312
     },
     {
-      "pack_id": "primity",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4",
-      "resource_count": 107
-    },
-    {
       "pack_id": "rabid_balance",
       "role": "mod",
       "kind": "directory",
       "explicit": false,
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance",
-      "resource_count": 756
+      "resource_count": 887
+    },
+    {
+      "pack_id": "repurposed_structures",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22",
+      "resource_count": 5574
+    },
+    {
+      "pack_id": "repurposed_structures_incubation_v3",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\Repurposed_Structures-Incubation_v3.rabid",
+      "resource_count": 33
     },
     {
       "pack_id": "ribbits",
@@ -150,15 +168,6 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2",
       "resource_count": 1647
-    },
-    {
-      "pack_id": "smallships",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\smallships-neoforge-1.21.1-2.0.0-b2.1",
-      "resource_count": 82
     },
     {
       "pack_id": "sophisticatedbackpacks",
@@ -195,15 +204,6 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2",
       "resource_count": 1699
-    },
-    {
-      "pack_id": "waystones",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46",
-      "resource_count": 247
     }
   ],
   "selected_packs": [
@@ -248,16 +248,6 @@
       "order_index": 3
     },
     {
-      "pack_id": "enchanting_overhauled",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6",
-      "resource_count": 178,
-      "order_index": 4
-    },
-    {
       "pack_id": "goblins_tyranny",
       "role": "mod",
       "kind": "directory",
@@ -265,7 +255,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\goblins_tyranny-1.2.4",
       "resource_count": 206,
-      "order_index": 5
+      "order_index": 4
     },
     {
       "pack_id": "illagerinvasion",
@@ -275,7 +265,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\IllagerInvasion-v21.1.6-NeoForge",
       "resource_count": 145,
-      "order_index": 6
+      "order_index": 5
     },
     {
       "pack_id": "immersive_aircraft",
@@ -285,7 +275,27 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_aircraft-1.4.3-neoforge",
       "resource_count": 50,
+      "order_index": 6
+    },
+    {
+      "pack_id": "immersive_pillagers",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5",
+      "resource_count": 70,
       "order_index": 7
+    },
+    {
+      "pack_id": "immersiveenchanting",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1",
+      "resource_count": 91,
+      "order_index": 8
     },
     {
       "pack_id": "kobolds",
@@ -295,7 +305,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42",
       "resource_count": 125,
-      "order_index": 8
+      "order_index": 9
     },
     {
       "pack_id": "nice_villagers_remastered_1",
@@ -305,17 +315,27 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\nice-villagers-remastered-1.0",
       "resource_count": 312,
-      "order_index": 9
+      "order_index": 10
     },
     {
-      "pack_id": "primity",
+      "pack_id": "repurposed_structures",
       "role": "mod",
       "kind": "directory",
       "explicit": false,
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4",
-      "resource_count": 107,
-      "order_index": 10
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22",
+      "resource_count": 5574,
+      "order_index": 11
+    },
+    {
+      "pack_id": "repurposed_structures_incubation_v3",
+      "role": "mod",
+      "kind": "directory",
+      "explicit": false,
+      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs",
+      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\Repurposed_Structures-Incubation_v3.rabid",
+      "resource_count": 33,
+      "order_index": 12
     },
     {
       "pack_id": "ribbits",
@@ -325,7 +345,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Ribbits-NeoForge-4.1.6",
       "resource_count": 110,
-      "order_index": 11
+      "order_index": 13
     },
     {
       "pack_id": "simplybows",
@@ -335,7 +355,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\SimplyBows-0.1.4",
       "resource_count": 6,
-      "order_index": 12
+      "order_index": 14
     },
     {
       "pack_id": "simplyswords",
@@ -345,17 +365,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2",
       "resource_count": 1647,
-      "order_index": 13
-    },
-    {
-      "pack_id": "smallships",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\smallships-neoforge-1.21.1-2.0.0-b2.1",
-      "resource_count": 82,
-      "order_index": 14
+      "order_index": 15
     },
     {
       "pack_id": "sophisticatedbackpacks",
@@ -365,7 +375,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\sophisticatedbackpacks-3.25.34.1581",
       "resource_count": 220,
-      "order_index": 15
+      "order_index": 16
     },
     {
       "pack_id": "twilightforest",
@@ -375,7 +385,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal",
       "resource_count": 3159,
-      "order_index": 16
+      "order_index": 17
     },
     {
       "pack_id": "undergarden",
@@ -385,7 +395,7 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6",
       "resource_count": 1589,
-      "order_index": 17
+      "order_index": 18
     },
     {
       "pack_id": "vanillabackport",
@@ -395,16 +405,6 @@
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2",
       "resource_count": 1699,
-      "order_index": 18
-    },
-    {
-      "pack_id": "waystones",
-      "role": "mod",
-      "kind": "directory",
-      "explicit": false,
-      "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\libs",
-      "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46",
-      "resource_count": 247,
       "order_index": 19
     },
     {
@@ -414,7 +414,7 @@
       "explicit": false,
       "discovery_source": "auto_dir:D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs",
       "path": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance",
-      "resource_count": 756,
+      "resource_count": 887,
       "order_index": 20
     }
   ],
@@ -423,22 +423,22 @@
     "alexsmobs",
     "allurement",
     "bosses_of_mass_destruction",
-    "enchanting_overhauled",
     "goblins_tyranny",
     "illagerinvasion",
     "immersive_aircraft",
+    "immersive_pillagers",
+    "immersiveenchanting",
     "kobolds",
     "nice_villagers_remastered_1",
-    "primity",
+    "repurposed_structures",
+    "repurposed_structures_incubation_v3",
     "ribbits",
     "simplybows",
     "simplyswords",
-    "smallships",
     "sophisticatedbackpacks",
     "twilightforest",
     "undergarden",
     "vanillabackport",
-    "waystones",
     "rabid_balance"
   ],
   "duplicate_source_issues": [],
@@ -546,25 +546,12 @@
       }
     },
     {
-      "resource_path": "c/tags/block/relocation_not_supported.json",
-      "pack_ids": [
-        "twilightforest",
-        "waystones"
-      ],
-      "source_paths": {
-        "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\block\\relocation_not_supported.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\c\\tags\\block\\relocation_not_supported.json"
-      }
-    },
-    {
       "resource_path": "c/tags/block/storage_blocks.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\block\\storage_blocks.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\block\\storage_blocks.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\block\\storage_blocks.json"
       }
@@ -692,12 +679,10 @@
     {
       "resource_path": "c/tags/item/ingots.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\ingots.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\ingots.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\ingots.json"
       }
@@ -729,13 +714,11 @@
     {
       "resource_path": "c/tags/item/nuggets.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\nuggets.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\nuggets.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\nuggets.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\c\\tags\\item\\nuggets.json"
@@ -777,12 +760,10 @@
     {
       "resource_path": "c/tags/item/storage_blocks.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\storage_blocks.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\storage_blocks.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\storage_blocks.json"
       }
@@ -831,28 +812,6 @@
       "source_paths": {
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\tools\\shield.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\tools\\shield.json"
-      }
-    },
-    {
-      "resource_path": "enchanting_overhauled/recipe/deactivated_enchanting_table.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\enchanting_overhauled\\recipe\\deactivated_enchanting_table.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\enchanting_overhauled\\recipe\\deactivated_enchanting_table.json"
-      }
-    },
-    {
-      "resource_path": "enchanting_overhauled/worldgen/structure_set/library_ruins.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\enchanting_overhauled\\worldgen\\structure_set\\library_ruins.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\enchanting_overhauled\\worldgen\\structure_set\\library_ruins.json"
       }
     },
     {
@@ -988,6 +947,149 @@
       }
     },
     {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/camp.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\camp.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\camp.json"
+      }
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/desert_lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\desert_lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\desert_lab.json"
+      }
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\lab.json"
+      }
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/remains.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\remains.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\remains.json"
+      }
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/remains_desert.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\remains_desert.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\remains_desert.json"
+      }
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/snow_lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\snow_lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\snow_lab.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/enchantment_costs/minecraft/mending.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\enchantment_costs\\minecraft\\mending.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\enchantment_costs\\minecraft\\mending.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/abandoned_mineshaft_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\abandoned_mineshaft_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\abandoned_mineshaft_ancient_books.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/simple_dungeon_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\simple_dungeon_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\simple_dungeon_ancient_books.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/trial_chambers_reward_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\trial_chambers_reward_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\trial_chambers_reward_ancient_books.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_desert.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_desert.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_desert.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_end.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_end.json"
+      }
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_jungle.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_jungle.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_jungle.json"
+      }
+    },
+    {
       "resource_path": "kobolds/worldgen/structure_set/kobold_den.json",
       "pack_ids": [
         "kobolds",
@@ -1007,17 +1109,6 @@
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\kobolds\\worldgen\\structure_set\\kobold_den_pirate.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\kobolds\\worldgen\\structure_set\\kobold_den_pirate.json"
-      }
-    },
-    {
-      "resource_path": "minecraft/advancement/story/enchant_item.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\advancement\\story\\enchant_item.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\minecraft\\advancement\\story\\enchant_item.json"
       }
     },
     {
@@ -1231,26 +1322,22 @@
       "pack_ids": [
         "alexsmobs",
         "bosses_of_mass_destruction",
-        "enchanting_overhauled",
         "goblins_tyranny",
         "ribbits",
         "simplyswords",
         "twilightforest",
         "undergarden",
-        "vanillabackport",
-        "waystones"
+        "vanillabackport"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "bosses_of_mass_destruction": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\BOMD-NeoForge-1.3.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "goblins_tyranny": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\goblins_tyranny-1.2.4\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "ribbits": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Ribbits-NeoForge-4.1.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json"
+        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json"
       }
     },
     {
@@ -1284,13 +1371,11 @@
       "pack_ids": [
         "alexsmobs",
         "bosses_of_mass_destruction",
-        "enchanting_overhauled",
         "twilightforest"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
         "bosses_of_mass_destruction": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\BOMD-NeoForge-1.3.2\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\block\\needs_diamond_tool.json"
       }
     },
@@ -1844,14 +1929,12 @@
       "resource_path": "minecraft/tags/item/axes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\axes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\axes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\axes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\axes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\axes.json"
@@ -1963,8 +2046,7 @@
         "simplybows",
         "simplyswords",
         "twilightforest",
-        "vanillabackport",
-        "waystones"
+        "vanillabackport"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
@@ -1972,8 +2054,7 @@
         "simplybows": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\SimplyBows-0.1.4\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
-        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\minecraft\\tags\\item\\enchantable\\durability.json"
+        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json"
       }
     },
     {
@@ -2173,14 +2254,12 @@
       "resource_path": "minecraft/tags/item/hoes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\hoes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\hoes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\hoes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\hoes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\hoes.json"
@@ -2251,14 +2330,12 @@
       "resource_path": "minecraft/tags/item/pickaxes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\pickaxes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\pickaxes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\pickaxes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\pickaxes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\pickaxes.json"
@@ -2296,14 +2373,12 @@
       "resource_path": "minecraft/tags/item/shovels.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\shovels.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\shovels.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\shovels.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\shovels.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\shovels.json"
@@ -2374,14 +2449,12 @@
       "resource_path": "minecraft/tags/item/swords.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\swords.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\swords.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\swords.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\swords.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\swords.json"
@@ -2557,6 +2630,17 @@
       }
     },
     {
+      "resource_path": "minecraft/tags/worldgen/structure/village.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\minecraft\\tags\\worldgen\\structure\\village.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\minecraft\\tags\\worldgen\\structure\\village.json"
+      }
+    },
+    {
       "resource_path": "neoforge/data_maps/item/compostables.json",
       "pack_ids": [
         "twilightforest",
@@ -2583,7 +2667,8 @@
       "pack_ids": [
         "alexsmobs",
         "allurement",
-        "enchanting_overhauled",
+        "immersiveenchanting",
+        "repurposed_structures",
         "sophisticatedbackpacks",
         "twilightforest",
         "rabid_balance"
@@ -2591,7 +2676,8 @@
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "allurement": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\allurement-1.21.1-5.0.1.jar\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "sophisticatedbackpacks": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\sophisticatedbackpacks-3.25.34.1581\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json"
@@ -2675,6 +2761,413 @@
       }
     },
     {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/bastions_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\bastions_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\bastions_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/cities_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\cities_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\cities_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/cities_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\cities_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\cities_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/fortresses_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\fortresses_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\fortresses_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/igloos_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\igloos_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\igloos_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mansions_mangrove.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_mangrove.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_mangrove.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mansions_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_ocean.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_ocean.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_ocean.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/monuments_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/monuments_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_ocean.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_ocean.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_ocean.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_mushroom.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_mushroom.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_mushroom.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruined_portals_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruined_portals_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruined_portals_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruins_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruins_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/shipwrecks_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/shipwrecks_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/strongholds_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_end.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/strongholds_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/temples_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\temples_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\temples_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/temples_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\temples_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\temples_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_mushroom.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_mushroom.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_mushroom.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_nether.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_overworld.json"
+      }
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/witch_huts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\witch_huts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\witch_huts_overworld.json"
+      }
+    },
+    {
       "resource_path": "ribbits/worldgen/structure_set/ribbit_village.json",
       "pack_ids": [
         "ribbits",
@@ -2727,17 +3220,6 @@
       "source_paths": {
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\simplyswords\\weapon_attributes\\netherite_glaive.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\simplyswords\\weapon_attributes\\netherite_glaive.json"
-      }
-    },
-    {
-      "resource_path": "smallships/advancement/recipes/combat/cannon.json",
-      "pack_ids": [
-        "smallships",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "smallships": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\smallships-neoforge-1.21.1-2.0.0-b2.1\\data\\smallships\\advancement\\recipes\\combat\\cannon.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\smallships\\advancement\\recipes\\combat\\cannon.json"
       }
     },
     {
@@ -3021,28 +3503,12 @@
       "resource_family": "tags"
     },
     {
-      "resource_path": "c/tags/block/relocation_not_supported.json",
-      "pack_ids": [
-        "twilightforest",
-        "waystones"
-      ],
-      "source_paths": {
-        "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\block\\relocation_not_supported.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\c\\tags\\block\\relocation_not_supported.json"
-      },
-      "winner_pack_id": "waystones",
-      "resolution_mode": "nonfatal_exempt_family",
-      "resource_family": "tags"
-    },
-    {
       "resource_path": "c/tags/block/storage_blocks.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\block\\storage_blocks.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\block\\storage_blocks.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\block\\storage_blocks.json"
       },
@@ -3203,12 +3669,10 @@
     {
       "resource_path": "c/tags/item/ingots.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\ingots.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\ingots.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\ingots.json"
       },
@@ -3249,13 +3713,11 @@
     {
       "resource_path": "c/tags/item/nuggets.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\nuggets.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\nuggets.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\nuggets.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\c\\tags\\item\\nuggets.json"
@@ -3309,12 +3771,10 @@
     {
       "resource_path": "c/tags/item/storage_blocks.json",
       "pack_ids": [
-        "primity",
         "twilightforest",
         "undergarden"
       ],
       "source_paths": {
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\c\\tags\\item\\storage_blocks.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\c\\tags\\item\\storage_blocks.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\c\\tags\\item\\storage_blocks.json"
       },
@@ -3379,32 +3839,6 @@
       "winner_pack_id": "undergarden",
       "resolution_mode": "nonfatal_exempt_family",
       "resource_family": "tags"
-    },
-    {
-      "resource_path": "enchanting_overhauled/recipe/deactivated_enchanting_table.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\enchanting_overhauled\\recipe\\deactivated_enchanting_table.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\enchanting_overhauled\\recipe\\deactivated_enchanting_table.json"
-      },
-      "winner_pack_id": "rabid_balance",
-      "resolution_mode": "last_mod"
-    },
-    {
-      "resource_path": "enchanting_overhauled/worldgen/structure_set/library_ruins.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\enchanting_overhauled\\worldgen\\structure_set\\library_ruins.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\enchanting_overhauled\\worldgen\\structure_set\\library_ruins.json"
-      },
-      "winner_pack_id": "rabid_balance",
-      "resolution_mode": "last_mod"
     },
     {
       "resource_path": "illagerinvasion/worldgen/structure_set/firecaller_hut.json",
@@ -3563,6 +3997,175 @@
       "resolution_mode": "last_mod"
     },
     {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/camp.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\camp.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\camp.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/desert_lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\desert_lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\desert_lab.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\lab.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/remains.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\remains.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\remains.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/remains_desert.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\remains_desert.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\remains_desert.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersive_pillagers/worldgen/structure_set/snow_lab.json",
+      "pack_ids": [
+        "immersive_pillagers",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersive_pillagers": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersive_pillagers-0.1.5\\data\\immersive_pillagers\\worldgen\\structure_set\\snow_lab.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersive_pillagers\\worldgen\\structure_set\\snow_lab.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/enchantment_costs/minecraft/mending.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\enchantment_costs\\minecraft\\mending.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\enchantment_costs\\minecraft\\mending.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/abandoned_mineshaft_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\abandoned_mineshaft_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\abandoned_mineshaft_ancient_books.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/simple_dungeon_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\simple_dungeon_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\simple_dungeon_ancient_books.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/loot_modifiers/trial_chambers_reward_ancient_books.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\loot_modifiers\\trial_chambers_reward_ancient_books.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\loot_modifiers\\trial_chambers_reward_ancient_books.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_desert.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_desert.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_desert.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_end.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "immersiveenchanting/worldgen/structure_set/ancient_library_jungle.json",
+      "pack_ids": [
+        "immersiveenchanting",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_jungle.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\immersiveenchanting\\worldgen\\structure_set\\ancient_library_jungle.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
       "resource_path": "kobolds/worldgen/structure_set/kobold_den.json",
       "pack_ids": [
         "kobolds",
@@ -3584,19 +4187,6 @@
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\kobolds\\worldgen\\structure_set\\kobold_den_pirate.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\kobolds\\worldgen\\structure_set\\kobold_den_pirate.json"
-      },
-      "winner_pack_id": "rabid_balance",
-      "resolution_mode": "last_mod"
-    },
-    {
-      "resource_path": "minecraft/advancement/story/enchant_item.json",
-      "pack_ids": [
-        "enchanting_overhauled",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\advancement\\story\\enchant_item.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\minecraft\\advancement\\story\\enchant_item.json"
       },
       "winner_pack_id": "rabid_balance",
       "resolution_mode": "last_mod"
@@ -3860,28 +4450,24 @@
       "pack_ids": [
         "alexsmobs",
         "bosses_of_mass_destruction",
-        "enchanting_overhauled",
         "goblins_tyranny",
         "ribbits",
         "simplyswords",
         "twilightforest",
         "undergarden",
-        "vanillabackport",
-        "waystones"
+        "vanillabackport"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "bosses_of_mass_destruction": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\BOMD-NeoForge-1.3.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "goblins_tyranny": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\goblins_tyranny-1.2.4\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "ribbits": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Ribbits-NeoForge-4.1.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json"
+        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\block\\mineable\\pickaxe.json"
       },
-      "winner_pack_id": "waystones",
+      "winner_pack_id": "vanillabackport",
       "resolution_mode": "nonfatal_exempt_family",
       "resource_family": "tags"
     },
@@ -3922,13 +4508,11 @@
       "pack_ids": [
         "alexsmobs",
         "bosses_of_mass_destruction",
-        "enchanting_overhauled",
         "twilightforest"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
         "bosses_of_mass_destruction": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\BOMD-NeoForge-1.3.2\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\minecraft\\tags\\block\\needs_diamond_tool.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\block\\needs_diamond_tool.json"
       },
       "winner_pack_id": "twilightforest",
@@ -4616,14 +5200,12 @@
       "resource_path": "minecraft/tags/item/axes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\axes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\axes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\axes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\axes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\axes.json"
@@ -4762,8 +5344,7 @@
         "simplybows",
         "simplyswords",
         "twilightforest",
-        "vanillabackport",
-        "waystones"
+        "vanillabackport"
       ],
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
@@ -4771,10 +5352,9 @@
         "simplybows": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\SimplyBows-0.1.4\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
-        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json",
-        "waystones": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\waystones--21.1.46\\data\\minecraft\\tags\\item\\enchantable\\durability.json"
+        "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\enchantable\\durability.json"
       },
-      "winner_pack_id": "waystones",
+      "winner_pack_id": "vanillabackport",
       "resolution_mode": "nonfatal_exempt_family",
       "resource_family": "tags"
     },
@@ -5020,14 +5600,12 @@
       "resource_path": "minecraft/tags/item/hoes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\hoes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\hoes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\hoes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\hoes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\hoes.json"
@@ -5116,14 +5694,12 @@
       "resource_path": "minecraft/tags/item/pickaxes.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\pickaxes.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\pickaxes.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\pickaxes.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\pickaxes.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\pickaxes.json"
@@ -5170,14 +5746,12 @@
       "resource_path": "minecraft/tags/item/shovels.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\shovels.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\shovels.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\shovels.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\shovels.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\shovels.json"
@@ -5266,14 +5840,12 @@
       "resource_path": "minecraft/tags/item/swords.json",
       "pack_ids": [
         "kobolds",
-        "primity",
         "twilightforest",
         "undergarden",
         "vanillabackport"
       ],
       "source_paths": {
         "kobolds": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\Kobolds-3.0.42\\data\\minecraft\\tags\\item\\swords.json",
-        "primity": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\primity-neoforge-0.1.4\\data\\minecraft\\tags\\item\\swords.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\minecraft\\tags\\item\\swords.json",
         "undergarden": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\The_Undergarden-0.9.6\\data\\minecraft\\tags\\item\\swords.json",
         "vanillabackport": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\VanillaBackport-1.2.2\\data\\minecraft\\tags\\item\\swords.json"
@@ -5491,6 +6063,19 @@
       "resource_family": "tags"
     },
     {
+      "resource_path": "minecraft/tags/worldgen/structure/village.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\minecraft\\tags\\worldgen\\structure\\village.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\minecraft\\tags\\worldgen\\structure\\village.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
       "resource_path": "neoforge/data_maps/item/compostables.json",
       "pack_ids": [
         "twilightforest",
@@ -5523,7 +6108,8 @@
       "pack_ids": [
         "alexsmobs",
         "allurement",
-        "enchanting_overhauled",
+        "immersiveenchanting",
+        "repurposed_structures",
         "sophisticatedbackpacks",
         "twilightforest",
         "rabid_balance"
@@ -5531,7 +6117,8 @@
       "source_paths": {
         "alexsmobs": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\alexsmobs-1.22.17\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "allurement": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\allurement-1.21.1-5.0.1.jar\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
-        "enchanting_overhauled": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\enchanting_overhauled-2.1.6\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
+        "immersiveenchanting": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\immersiveenchanting-6.0.1\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "sophisticatedbackpacks": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\sophisticatedbackpacks-3.25.34.1581\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "twilightforest": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\twilightforest-4.8.3287-universal\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\neoforge\\loot_modifiers\\global_loot_modifiers.json"
@@ -5631,6 +6218,487 @@
       "resolution_mode": "last_mod"
     },
     {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ancient_cities_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ancient_cities_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/bastions_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\bastions_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\bastions_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/cities_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\cities_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\cities_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/cities_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\cities_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\cities_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/fortresses_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\fortresses_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\fortresses_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/igloos_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\igloos_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\igloos_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mansions_mangrove.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_mangrove.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_mangrove.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mansions_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mansions_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_ocean.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_ocean.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_ocean.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/mineshafts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\mineshafts_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/monuments_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/monuments_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\monuments_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_ocean.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_ocean.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_ocean.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/outposts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\outposts_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_mushroom.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_mushroom.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_mushroom.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/pyramids_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\pyramids_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruined_portals_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruined_portals_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruined_portals_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruins_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/ruins_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\ruins_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/shipwrecks_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/shipwrecks_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\shipwrecks_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/strongholds_end.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_end.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_end.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/strongholds_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\strongholds_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/temples_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\temples_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\temples_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/temples_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\temples_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\temples_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_mushroom.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_mushroom.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_mushroom.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_nether.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_nether.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_nether.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/villages_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\villages_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\villages_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
+      "resource_path": "repurposed_structures/worldgen/structure_set/witch_huts_overworld.json",
+      "pack_ids": [
+        "repurposed_structures",
+        "rabid_balance"
+      ],
+      "source_paths": {
+        "repurposed_structures": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\repurposed_structures-7.5.22\\data\\repurposed_structures\\worldgen\\structure_set\\witch_huts_overworld.json",
+        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\repurposed_structures\\worldgen\\structure_set\\witch_huts_overworld.json"
+      },
+      "winner_pack_id": "rabid_balance",
+      "resolution_mode": "last_mod"
+    },
+    {
       "resource_path": "ribbits/worldgen/structure_set/ribbit_village.json",
       "pack_ids": [
         "ribbits",
@@ -5691,19 +6759,6 @@
       "source_paths": {
         "simplyswords": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\simplyswords-1.70.2\\data\\simplyswords\\weapon_attributes\\netherite_glaive.json",
         "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\simplyswords\\weapon_attributes\\netherite_glaive.json"
-      },
-      "winner_pack_id": "rabid_balance",
-      "resolution_mode": "last_mod"
-    },
-    {
-      "resource_path": "smallships/advancement/recipes/combat/cannon.json",
-      "pack_ids": [
-        "smallships",
-        "rabid_balance"
-      ],
-      "source_paths": {
-        "smallships": "D:\\keep\\mods\\Minecraft\\rabid_balance\\libs\\smallships-neoforge-1.21.1-2.0.0-b2.1\\data\\smallships\\advancement\\recipes\\combat\\cannon.json",
-        "rabid_balance": "D:\\keep\\mods\\Minecraft\\rabid_balance\\sourcelibs\\rabid_balance\\data\\smallships\\advancement\\recipes\\combat\\cannon.json"
       },
       "winner_pack_id": "rabid_balance",
       "resolution_mode": "last_mod"

@@ -49,6 +49,123 @@ entries:
     match_mode: underscore_prefix
   autoresolve: false
   notes: ''
+- loot_table_id: immersive_pillagers:chests/camp_barrel
+  structure_id: twilightforest:camp
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: camp
+    matched_value: camp
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/camp_chest
+  structure_id: twilightforest:camp
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: camp
+    matched_value: camp
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/camp_reinforced
+  structure_id: twilightforest:camp
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: camp
+    matched_value: camp
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_barrel
+  structure_id: minecraft:desert_pyramid
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_barrel
+  structure_id: nvr:villager_outpost/desert
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_chest
+  structure_id: minecraft:desert_pyramid
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_chest
+  structure_id: nvr:villager_outpost/desert
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_reinforced
+  structure_id: minecraft:desert_pyramid
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/desert_lab_reinforced
+  structure_id: nvr:villager_outpost/desert
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/remains_container
+  structure_id: immersive_pillagers:remains_desert
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: remains
+    matched_value: remains
+    match_mode: underscore_prefix
+  autoresolve: true
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/snow_lab_barrel
+  structure_id: nvr:villager_outpost/snow
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: snow
+    matched_value: snow
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/snow_lab_chest
+  structure_id: nvr:villager_outpost/snow
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: snow
+    matched_value: snow
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: immersive_pillagers:chests/snow_lab_reinforced
+  structure_id: nvr:villager_outpost/snow
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: snow
+    matched_value: snow
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
 - loot_table_id: minecraft:chests/ancient_city
   structure_id: immersiveenchanting:ancient_library_desert
   match_rule: ambiguous_structure_id_submatch
@@ -114,6 +231,15 @@ entries:
   notes: ''
 - loot_table_id: minecraft:chests/desert_pyramid
   structure_id: cataclysm:desert_occupied_village
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: desert
+    matched_value: desert
+    match_mode: underscore_prefix
+  autoresolve: false
+  notes: ''
+- loot_table_id: minecraft:chests/desert_pyramid
+  structure_id: immersive_pillagers:desert_lab
   match_rule: ambiguous_structure_id_submatch
   evidence_data:
     structure_id_submatch: desert
@@ -921,4 +1047,778 @@ entries:
     matched_value: trial_chambers
     match_mode: first_segment_plural
   autoresolve: true
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/end
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/end_spawner_box
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/nether
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/nether_magma_box
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/ocean
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ancient_cities/ocean_ice_box
+  structure_id: minecraft:ancient_city
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ancient_city
+    matched_value: ancient_city
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/fortresses/jungle_center
+  structure_id: minecraft:fortress
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: fortress
+    matched_value: fortress
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/fortresses/jungle_hallway
+  structure_id: minecraft:fortress
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: fortress
+    matched_value: fortress
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/fortresses/jungle_shrine
+  structure_id: minecraft:fortress
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: fortress
+    matched_value: fortress
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/igloos/grassy
+  structure_id: minecraft:igloo
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: igloo
+    matched_value: igloo
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/igloos/mangrove
+  structure_id: minecraft:igloo
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: igloo
+    matched_value: igloo
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/igloos/mushroom
+  structure_id: minecraft:igloo
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: igloo
+    matched_value: igloo
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/igloos/stone
+  structure_id: minecraft:igloo
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: igloo
+    matched_value: igloo
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/birch
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/birch_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/desert
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/desert_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/jungle
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/jungle_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/mangrove
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/mangrove_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/oak
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/oak_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/savanna
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/savanna_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/snowy
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/snowy_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/taiga
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mansions/taiga_storage
+  structure_id: minecraft:mansion
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: mansion
+    matched_value: mansion
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/basalt
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/birch
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/crimson
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/dark_forest
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/desert
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/end
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/icy
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/jungle
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/nether
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/ocean
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/savanna
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/soul
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/stone
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/swamp
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/taiga
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/mineshafts/warped
+  structure_id: minecraft:mineshaft_mesa
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: mineshaft
+    matched_value: mineshaft
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/monuments/desert
+  structure_id: minecraft:monument
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: monument
+    matched_value: monument
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/monuments/icy
+  structure_id: minecraft:monument
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: monument
+    matched_value: monument
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/monuments/jungle
+  structure_id: minecraft:monument
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: monument
+    matched_value: monument
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/monuments/nether
+  structure_id: minecraft:monument
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: monument
+    matched_value: monument
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_desert
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_jungle
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_mountain
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_nether
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_ocean
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/large_portal
+  structure_id: minecraft:ruined_portal_swamp
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_desert
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_jungle
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_mountain
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_nether
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_ocean
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/ruined_portals/end/small_portal
+  structure_id: minecraft:ruined_portal_swamp
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: ruined_portal
+    matched_value: ruined_portal
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/map
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/map
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/supply
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/supply
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/treasure
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/crimson/treasure
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/map
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/map
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/supply
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/supply
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/treasure
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/end/treasure
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/nether_bricks/treasure
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/nether_bricks/treasure
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/map
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/map
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/supply
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/supply
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/treasure
+  structure_id: minecraft:shipwreck
+  match_rule: ambiguous_structure_root_match
+  evidence_data:
+    structure_root: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/shipwrecks/warped/treasure
+  structure_id: minecraft:shipwreck_beached
+  match_rule: ambiguous_structure_id_submatch
+  evidence_data:
+    structure_id_submatch: shipwreck
+    matched_value: shipwreck
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/strongholds/nether_hallway
+  structure_id: minecraft:stronghold
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: stronghold
+    matched_value: stronghold
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/strongholds/nether_library
+  structure_id: minecraft:stronghold
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: stronghold
+    matched_value: stronghold
+    match_mode: first_segment_plural
+  autoresolve: false
+  notes: ''
+- loot_table_id: repurposed_structures:chests/strongholds/nether_storage_room
+  structure_id: minecraft:stronghold
+  match_rule: ambiguous_structure_id_match
+  evidence_data:
+    structure_id_stem: stronghold
+    matched_value: stronghold
+    match_mode: first_segment_plural
+  autoresolve: false
   notes: ''

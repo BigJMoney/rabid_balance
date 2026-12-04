@@ -13,26 +13,26 @@ Effective layered Stage 1 loot-table export built from the implicit vanilla base
 - Selected pack count: 21
 - Classification source: `D:\keep\mods\Minecraft\rabid_balance\docs\loot_docs\resolved_loot_v10.csv`
 - Classification version: `10`
-- Named table rows: 107
+- Named table rows: 265
 - Inline table rows: 4
-- Pool rows: 274
-- Entry rows: 1223
-- Leaf candidate rows: 1474
-- Root table item summary rows: 1251
-- Table role rows: 107
-- Table role evidence rows: 515
-- GLM chain rows: 19
+- Pool rows: 943
+- Entry rows: 4933
+- Leaf candidate rows: 10277
+- Root table item summary rows: 5899
+- Table role rows: 265
+- Table role evidence rows: 1223
+- GLM chain rows: 41
 - Modifier-added leaf rows: 38
-- Target table modifier summary rows: 13
+- Target table modifier summary rows: 26
 - Target table added item summary rows: 29
-- Item classification rows: 2954
-- Item affinity rows: 2022
-- Classification coverage rows: 340
-- Structure rows: 109
-- Structure loot-link rows: 172
-- Structure loot-link audit rows: 264
-- Classified loot items: 313
-- Missing loot items: 27
+- Item classification rows: 2990
+- Item affinity rows: 2104
+- Classification coverage rows: 505
+- Structure rows: 105
+- Structure loot-link rows: 185
+- Structure loot-link audit rows: 458
+- Classified loot items: 474
+- Missing loot items: 31
 
 ## Selected Packs
 
@@ -40,22 +40,22 @@ Effective layered Stage 1 loot-table export built from the implicit vanilla base
 - `alexsmobs` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\alexsmobs-1.22.17`
 - `allurement` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\allurement-1.21.1-5.0.1.jar`
 - `bosses_of_mass_destruction` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\BOMD-NeoForge-1.3.2`
-- `enchanting_overhauled` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\enchanting_overhauled-2.1.6`
 - `goblins_tyranny` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\goblins_tyranny-1.2.4`
 - `illagerinvasion` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\IllagerInvasion-v21.1.6-NeoForge`
 - `immersive_aircraft` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\immersive_aircraft-1.4.3-neoforge`
+- `immersive_pillagers` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\immersive_pillagers-0.1.5`
+- `immersiveenchanting` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\immersiveenchanting-6.0.1`
 - `kobolds` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\Kobolds-3.0.42`
 - `nice_villagers_remastered_1` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\nice-villagers-remastered-1.0`
-- `primity` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\primity-neoforge-0.1.4`
+- `repurposed_structures` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\repurposed_structures-7.5.22`
+- `repurposed_structures_incubation_v3` (directory) from `D:\keep\mods\Minecraft\rabid_balance\sourcelibs\Repurposed_Structures-Incubation_v3.rabid`
 - `ribbits` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\Ribbits-NeoForge-4.1.6`
 - `simplybows` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\SimplyBows-0.1.4`
 - `simplyswords` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\simplyswords-1.70.2`
-- `smallships` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\smallships-neoforge-1.21.1-2.0.0-b2.1`
 - `sophisticatedbackpacks` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\sophisticatedbackpacks-3.25.34.1581`
 - `twilightforest` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\twilightforest-4.8.3287-universal`
 - `undergarden` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\The_Undergarden-0.9.6`
 - `vanillabackport` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\VanillaBackport-1.2.2`
-- `waystones` (directory) from `D:\keep\mods\Minecraft\rabid_balance\libs\waystones--21.1.46`
 - `rabid_balance` (directory) from `D:\keep\mods\Minecraft\rabid_balance\sourcelibs\rabid_balance`
 
 ## Files
@@ -102,7 +102,7 @@ Effective layered Stage 1 loot-table export built from the implicit vanilla base
 
 ## Allowed Folders
 
-- `chests`: 96 effective loot-table resources
+- `chests`: 254 effective loot-table resources
 - `equipment`: 3 effective loot-table resources
 - `pots`: 2 effective loot-table resources
 - `spawners`: 5 effective loot-table resources
@@ -113,15 +113,17 @@ Effective layered Stage 1 loot-table export built from the implicit vanilla base
 
 ## Excluded Folders
 
-- `archaeology`: 7 effective loot-table resources
+- `archaeology`: 23 effective loot-table resources
 - `barrels`: 1 effective loot-table resources
-- `blocks`: 2089 effective loot-table resources
-- `dispensers`: 3 effective loot-table resources
-- `entities`: 357 effective loot-table resources
+- `blocks`: 2045 effective loot-table resources
+- `dispensers`: 11 effective loot-table resources
+- `entities`: 360 effective loot-table resources
 - `gameplay`: 37 effective loot-table resources
 - `items`: 1 effective loot-table resources
 - `minecraft`: 10 effective loot-table resources
 - `shearing`: 1 effective loot-table resources
+- `shulker_boxes`: 5 effective loot-table resources
+- `trapped_chests`: 5 effective loot-table resources
 
 ## Deferred Stage 2 Folders
 
@@ -132,6 +134,8 @@ Effective layered Stage 1 loot-table export built from the implicit vanilla base
 - `barrels` introduced by vanillabackport
 - `items` introduced by twilightforest
 - `minecraft` introduced by rabid_balance
+- `shulker_boxes` introduced by repurposed_structures
+- `trapped_chests` introduced by repurposed_structures
 
 ## Notes
 
