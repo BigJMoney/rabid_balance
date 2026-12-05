@@ -15,6 +15,7 @@
 "Enable Villagers" = true
 "Enable Warden" = false
 "Enable Witches" = true
+"Enable Phantoms" = true
 
 [Animals]
 	#Make animals fight back or be scared by players. Use the entity type tag enhancedai:animal/scared_attack/can_be_neutral, enhancedai:animal/scared_attack/can_be_hostile, and enhancedai:animal/scared_attack/can_be_scared_by_players to add/remove animals.
@@ -23,6 +24,10 @@
 	"Enable Animals panic" = true
 	#Makes animals not tempted by food. Use the entity type tag enhancedai:animal/can_ignore_food_temptation to change animals. Please note that re-adding the tempt goal to the mob can't be done at runtime by updating the data with the /enhancedai command.
 	"Enable Not tempted animals" = true
+	#Makes bees less prone to wander away from their hive and get lost.
+	"Enable Bee hive navigation" = true
+	#Tamed horses, donkeys, mules and similar don't wander too far away from where the player dismounted them. Only entity types in `enhancedai:animal/stay_near_dismount` tag are affected by this feature.
+	"Enable Stay near dismount" = true
 
 	#Make animals fight back or be scared by players. Use the entity type tag enhancedai:animal/scared_attack/can_be_neutral, enhancedai:animal/scared_attack/can_be_hostile, and enhancedai:animal/scared_attack/can_be_scared_by_players to add/remove animals.
 	[Animals."Animal scared attack"]
@@ -82,6 +87,24 @@
 		# Default: 0.5
 		# Range: 0.0 ~ 1.0
 		"Not tempted chance" = 0.5
+
+	#Makes bees less prone to wander away from their hive and get lost.
+	[Animals."Bee hive navigation"]
+		#When wandering, bees farther than this distance from their hive will wander towards it. Vanilla is 22. Lower values keep bees closer to their hive. Should be lower than 'Hive Forget Distance'.
+		# Default: 12
+		# Range: 1 ~ 64
+		"Wander home distance" = 12
+		#Bees farther than this distance from their hive forget about it. Vanilla is 32. Bees also forget about their hive if its chunk is not loaded. Higher values might load more chunks.
+		# Default: 48
+		# Range: 16 ~ 64
+		"Hive forget distance" = 48
+
+	#Tamed horses, donkeys, mules and similar don't wander too far away from where the player dismounted them. Only entity types in `enhancedai:animal/stay_near_dismount` tag are affected by this feature.
+	[Animals."Stay near dismount"]
+		#Max distance a horse wanders away from where the player dismounted it.
+		# Default: 10
+		# Range: 1 ~ 64
+		Range = 10
 
 [Blazes]
 	#Make blazes fire faster/more fireballs. Only mobs in enhancedai:blaze_attack/change_attack entity type tag are affected by this feature.
@@ -226,8 +249,8 @@
 		#Makes creepers blow up on death like when they were added back in 0.30
 		#Allowed Values: NO, CHARGED_ONLY, YES
 		"Blow up on death" = "CHARGED_ONLY"
-		#If Insane's Survival Overhaul is installed and Explosion Overhaul feature is enabled, Angry creeper will deal more knockback and break more blocks, breaching creepers will break more blocks
-		"Insane survival overhaul integration" = false
+		#If Explosion Tweaks is installed, Angry creeper will deal more knockback and break more blocks, breaching creepers will break more blocks
+		"Explosion tweaks integration" = true
 
 		[Creepers."Creeper swell"."Walking fuse"]
 			#Percentage chance for a Creeper to keep walking while exploding. This is overwritten if the creeper has the beta property.
@@ -306,7 +329,7 @@
 	#Make mobs flee from the target. Use the enhancedai:mobs/can_flee entity type tag to add/remove entities that are affected by this feature. Mobs like animals have they're own feature for fleeing the target due to having different conditions.
 	"Enable Flee target" = false
 	#Mobs are healed when hit by snowballs. Only entity types in enhancedai:mobs/healed_by_snowballs tag are affected by this feature.
-	"Enable Healed by snowballs" = true
+	"Enable Healed by snowballs" = false
 	#Endermen will make the player's item fall from his hands. Add/remove mobs via the enhancedai:mobs/can_disrupt_item entity type tag
 	"Enable Item disruption" = false
 	#Makes mobs be able to jump in place when their target is a few blocks above them. Only entity types in the `enhancedai:mobs/can_jump_in_place` tag can jump
@@ -366,6 +389,10 @@
 	"Enable Teleport to target" = false
 	#Makes mobs throw a web at a player, slowing them. Only entity types in the `enhancedai:mobs/throwing_web/can_throw_webs` tag will be affected. Entity types in `enhancedai:mobs/throwing_web/poisonous_webs` will throw poisonous webs and apply poison the same way as when a cave spider attacks an entity.
 	"Enable Web thrower" = true
+	#Makes mobs wet the entities they hit, both in melee and with projectiles. How long entities stay wet can be changed in InsaneLib's config. Being wet does nothing on its own, but other mods and data packs can use it (e.g. Insane's Survival Overhaul). Only entity types in the enhancedai:mobs/wetting_attacks tag are affected by this feature.
+	"Enable Wetting attacks" = false
+	#Melee mobs stop for a moment and then lunge at their target when in range. Only entity types in `enhancedai:mobs/can_lunge` tag are affected by this feature, and only while they're attacking in melee.
+	"Enable Lunge at target" = true
 
 	#Only entity types in the enhancedai:mobs/air_stealer tag are affected by this feature.
 	[Mobs."Air steal"]
@@ -521,8 +548,10 @@
 		#If true, mobs will try to pathfind to the standing position of the player, not the current position. Fixes mobs unable to pathfind to players that have no blocks below them (e.g. when crouching over an edge)
 		"Pathfind to standing position" = true
 		"Fix walking over open trapdoors" = true
-		#If true, mobs can freely pathfind over rails even when not already walking on one (by default only mobs already standing on a rail can walk over other rails)
+		#If true, mobs with a target can freely pathfind over rails even when not already walking on one (by default only mobs already standing on a rail can walk over other rails). Mobs without a target still avoid rails
 		"Mobs can walk on rails" = true
+		#If true, mobs no longer try to walk through pointed dripstone (and other non-pathfindable blocks that are marked as cautious), getting stuck in them. They can still jump on top of them
+		"Prevent walking through pointed dripstone" = true
 
 	#Only entity types in `enhancedai:mobs/random_stroll` tag are affected by this feature.
 	[Mobs."Random stroll"]
@@ -600,6 +629,10 @@
 		# Default: 1.0
 		# Range: 0.0 ~ 1.0
 		"Ladder climb chance" = 1.0
+		#Horizontal radius in which mobs look for a ladder or similar block to reach a target that's higher up and can't be reached.
+		# Default: 8
+		# Range: 1 ~ 16
+		"Climbable search radius" = 8
 
 	#Mobs will jump off the ground to emit a shockwave when falling damaging nearby entities. Only entity types in enhancedai:mobs/shockwave/can_use tag are affected by this feature and entity types in the enhancedai:mobs/shockwave/damage_invulnerable tag will not be damaged by the shockwave.
 	[Mobs."Falling shockwave"]
@@ -969,6 +1002,45 @@
 			# Range: 0 ~ 128
 			"Max slowness amplifier" = 2
 
+	#Melee mobs stop for a moment and then lunge at their target when in range. Only entity types in `enhancedai:mobs/can_lunge` tag are affected by this feature, and only while they're attacking in melee.
+	[Mobs."Lunge at target"]
+		#Chance for a mob to be able to lunge. Rolled when the mob spawns.
+		# Default: 0.3
+		# Range: 0.0 ~ 1.0
+		Chance = 0.2
+		#Minimum distance from the target to lunge
+		# Default: 3.0
+		# Range: 0.0 ~ 32.0
+		"Min distance" = 3.0
+		#Maximum distance from the target to lunge
+		# Default: 5.0
+		# Range: 0.0 ~ 32.0
+		"Max distance" = 5.0
+		#Ticks the mob stands still before lunging. Set to 0 to lunge immediately.
+		# Default: 6
+		# Range: 0 ~ 100
+		"Wind up ticks" = 6
+		#Horizontal strength is calculated so that the mob lands in front of the target, then multiplied by this value.
+		# Default: 2.0
+		# Range: 0.0 ~ 10.0
+		"Horizontal strength multiplier" = 2.0
+		#Vertical speed of the lunge
+		# Default: 0.35
+		# Range: 0.0 ~ 4.0
+		"Vertical strength" = 0.35
+
+		#Ticks after landing before the mob can lunge again. Set when the mob spawns, based on the difficulty.
+		[Mobs."Lunge at target".Cooldown]
+			# Default: 160.0
+			# Range: 0.0 ~ 6000.0
+			"Easy/Peaceful" = 160.0
+			# Default: 100.0
+			# Range: 0.0 ~ 6000.0
+			Normal = 100.0
+			# Default: 80.0
+			# Range: 0.0 ~ 6000.0
+			Hard = 80.0
+
 [Endermen]
 	#Changes the angular size of the enderman's 'face' that angers them when looked at. Higher values make endermen anger from a wider viewing angle.
 	"Enable Look anger cone" = true
@@ -1215,10 +1287,10 @@
 	[Slimes."Slime jump delay"]
 
 		[Slimes."Slime jump delay"."Jump delay"]
-			# Default: 5.0
+			# Default: 10.0
 			# Range: -1.7976931348623157E308 ~ 1.7976931348623157E308
 			Minimum = 5.0
-			# Default: 15.0
+			# Default: 20.0
 			# Range: -1.7976931348623157E308 ~ 1.7976931348623157E308
 			Maximum = 15.0
 
@@ -1263,6 +1335,10 @@
 	"Enable Villager alert protectors" = true
 	#Make villagers fight back. Use the enhancedai:villager/can_attack type tag to add more villagers, only works with entities that extend vanilla Villagers. Attack damage can't be changed via config due to limitation so use mods like Mobs Properties Randomness to change the damage. Base damage is 4.
 	"Enable Villager attacking" = false
+	#Wounded villagers eat food from their inventory to heal when they are not in danger. Use the enhancedai:villager/eats_to_heal entity type tag to add more villagers, only works with entities that extend vanilla Villagers. Use the enhancedai:villager/healing_food item tag to change the food they can eat.
+	"Enable Villager eat to heal" = true
+	#Smiths walk to nearby damaged iron golems and repair them when no enemy is around, and badly damaged golems walk to the closest smith. Use the enhancedai:can_repair_golems villager profession tag to change which professions repair, the enhancedai:villager/can_repair_golems entity type tag to add more villagers (only works with entities that extend vanilla Villagers) and the enhancedai:villager/repairable_golems entity type tag to add more golems.
+	"Enable Villager golem repair" = true
 
 	#Villagers will alert Iron Golems and Village Guards when panicking
 	[Villagers."Villager alert protectors"]
@@ -1282,6 +1358,70 @@
 		# Default: 0.4
 		# Range: 0.0 ~ 4.0
 		"Speed multiplier" = 0.4
+
+	#Wounded villagers eat food from their inventory to heal when they are not in danger. Use the enhancedai:villager/eats_to_heal entity type tag to add more villagers, only works with entities that extend vanilla Villagers. Use the enhancedai:villager/healing_food item tag to change the food they can eat.
+	[Villagers."Villager eat to heal"]
+		#Villagers eat only when their health is below this percentage of max health
+		# Default: 0.75
+		# Range: 0.0 ~ 1.0
+		"Health threshold" = 0.75
+		#Health healed by a meal is the food's nutrition multiplied by this value
+		# Default: 1.0
+		# Range: 0.0 ~ 1.7976931348623157E308
+		"Heal multiplier" = 1.0
+		#Ticks between two meals of the same villager
+		# Default: 600
+		# Range: > 0
+		"Meal cooldown" = 600
+		#Villagers won't eat if that would bring the food points in their inventory below this value. Food points are what villagers use to breed (bread is worth 4, carrots, potatoes and beetroots 1).
+		# Default: 0
+		# Range: > 0
+		"Min food points to keep" = 0
+
+	#Smiths walk to nearby damaged iron golems and repair them when no enemy is around, and badly damaged golems walk to the closest smith. Use the enhancedai:can_repair_golems villager profession tag to change which professions repair, the enhancedai:villager/can_repair_golems entity type tag to add more villagers (only works with entities that extend vanilla Villagers) and the enhancedai:villager/repairable_golems entity type tag to add more golems.
+	[Villagers."Villager golem repair"]
+		#Golems are repaired only when their health is below this percentage of max health
+		# Default: 0.75
+		# Range: 0.0 ~ 1.0
+		"Health threshold" = 0.75
+		#Health restored by a repair
+		# Default: 25.0
+		# Range: 0.0 ~ 1.7976931348623157E308
+		"Repair amount" = 25.0
+		#Ticks between two repairs of the same villager
+		# Default: 40
+		# Range: > 0
+		"Repair cooldown" = 40
+		#How many blocks away villagers look for golems to repair. Can't go over 16, the range at which villagers see other entities.
+		# Default: 16
+		# Range: 1 ~ 16
+		"Repair radius" = 16
+		#Golems are not repaired if an enemy is within this many blocks of the villager or of the golem, even if not visible. Can't go over 13, otherwise enemies near the golem would be out of the villager's sensing range when it's repairing.
+		# Default: 10
+		# Range: 0 ~ 13
+		"Enemy check radius" = 10
+		#Villagers repair golems only while doing one of these activities. Adding activities like panic or rest makes them repair in situations this feature is meant to exclude.
+		"Repair activities" = ["minecraft:work", "minecraft:idle", "minecraft:meet"]
+		#If true, golems built by players are repaired too
+		"Repair player created golems" = true
+		#If true, badly damaged golems that aren't fighting walk to the closest villager able to repair them and wait there
+		"Golems seek repair" = true
+		#Golems look for a villager to repair them only when their health is below this percentage of max health
+		# Default: 0.5
+		# Range: 0.0 ~ 1.0
+		"Seek health threshold" = 0.5
+		#How many blocks away golems look for a villager able to repair them
+		# Default: 24
+		# Range: > 1
+		"Seek radius" = 24
+		#Movement speed multiplier of golems walking to a villager
+		# Default: 0.8
+		# Range: 0.0 ~ 1.7976931348623157E308
+		"Seek speed" = 0.8
+		#Ticks a golem waits before looking for a villager again after giving up
+		# Default: 600
+		# Range: > 0
+		"Seek retry cooldown" = 600
 
 [Warden]
 	#Change the distance at which the darkness effect is applied.
@@ -1413,3 +1553,20 @@
 			# Default: 24.0
 			# Range: 8.0 ~ 64.0
 			Maximum = 20.0
+
+[Phantoms]
+	#Phantoms grab the entities they hit and carry them in the air until the grabbed entity hits them back. Only phantoms in the enhancedai:phantom/grab_targets entity type tag are affected by this feature.
+	"Enable Grabbing phantoms" = true
+
+	#Phantoms grab the entities they hit and carry them in the air until the grabbed entity hits them back. Only phantoms in the enhancedai:phantom/grab_targets entity type tag are affected by this feature.
+	[Phantoms."Grabbing phantoms"]
+		#Chance for a phantom to be able to grab targets. Rolled when the phantom spawns.
+		# Default: 0.75
+		# Range: 0.0 ~ 1.0
+		Chance = 0.50
+		#Ticks of Slow Falling given to the entities hit and released by the phantom. Set to 0 to disable.
+		# Default: 200
+		# Range: 0 ~ 6000
+		"Slow falling duration" = 0
+		#If true, grabbed entities will hang from below the phantom instead of sitting on top
+		"Hang from below" = true
