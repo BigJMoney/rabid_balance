@@ -7,7 +7,7 @@
 
 // Engine requires a minor Nether item
 function engineRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'immersive_aircraft:engine' });
+  recipeEvent.remove({ id: 'immersive_aircraft:engine' });
   recipeEvent.shaped(
     Item.of('immersive_aircraft:engine', 1),
     [
@@ -26,7 +26,7 @@ function engineRecipe(recipeEvent) {
 
 // Hull requires more iron
 function hullRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'immersive_aircraft:hull' });
+  recipeEvent.remove({ id: 'immersive_aircraft:hull' });
   recipeEvent.shaped(
     Item.of('immersive_aircraft:hull', 1),
     [
@@ -43,7 +43,7 @@ function hullRecipe(recipeEvent) {
 
 // Replace the sail's name with "Sailcloth" (to distinguish from small ships mod)
 function sailclothRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'immersive_aircraft:sail' });
+  recipeEvent.remove({ id: 'immersive_aircraft:sail' });
   recipeEvent.shaped(
     Item.of('immersive_aircraft:sail', 1).withCustomName(Text.of('Sailcloth')),
     [

@@ -12,7 +12,7 @@ const AETHER_WOODS = [
 function aetherBoatRecipes(recipeEvent) {
 
   AETHER_WOODS.forEach(wood => {
-    recipeEvent.remove({output: `aether:${wood}_boat`});
+    recipeEvent.remove({id: `aether:${wood}_boat`});
     recipeEvent.shaped(
       Item.of(`aether:${wood}_boat`, 1),
       [

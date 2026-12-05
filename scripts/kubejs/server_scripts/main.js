@@ -1,6 +1,19 @@
 // Visit the wiki for more info - https://kubejs.com/
 
-// To write a Json export of all game item ids or not
+
+// Collect ids of all blocks with the 'dirt' tag for startup script availability (see startup vanilla.js)
+ServerEvents.loaded(event => {
+    const blocks = []
+
+    Block.getTaggedIds('minecraft:dirt').forEach(id => {
+        blocks.push(id.toString())
+    })
+
+    JsonIO.write('kubejs/config/dirt.json', { blocks: blocks })
+})
+
+
+// Whether to write a Json export of all game item ids or not
 const DO_EXPORT = false;
 
 const ROPES = '#c:ropes'

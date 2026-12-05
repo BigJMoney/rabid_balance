@@ -13,7 +13,7 @@ const SHIPWOODS = ['spruce', 'cherry', 'mangrove', 'oak', 'dark_oak', 'birch', '
 
 // Sails require supplementaries (or twilight_forest) rope and immersive aircraft sailcloth
 function sailRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'smallships:sail' });
+  recipeEvent.remove({ id: 'smallships:sail' });
   recipeEvent.shaped(
     Item.of('smallships:sail', 1),
     [
@@ -31,7 +31,7 @@ function sailRecipe(recipeEvent) {
 
 // Cannon and cannonball require primity's cast iron
 function cannonRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'smallships:cannon' });
+  recipeEvent.remove({ id: 'smallships:cannon' });
   recipeEvent.shaped(
     Item.of('smallships:cannon', 1),
     [
@@ -48,7 +48,7 @@ function cannonRecipe(recipeEvent) {
 }
 
 function cannonBallRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'smallships:cannon_ball' });
+  recipeEvent.remove({ id: 'smallships:cannon_ball' });
   recipeEvent.shaped(
     Item.of('smallships:cannon_ball', 1),
     [
@@ -69,7 +69,7 @@ function cannonBallRecipe(recipeEvent) {
 function cogRecipes(recipeEvent) {
 
   SHIPWOODS.forEach(wood => {
-    recipeEvent.remove({ output: `smallships:${wood}_cog` });
+    recipeEvent.remove({ id: `smallships:${wood}_cog` });
     recipeEvent.shaped(
       Item.of(`smallships:${wood}_cog`, 1),
       [
@@ -93,7 +93,7 @@ function cogRecipes(recipeEvent) {
 function galleyRecipes(recipeEvent) {
 
   SHIPWOODS.forEach(wood => {
-    recipeEvent.remove({ output: `smallships:${wood}_galley` });
+    recipeEvent.remove({ id: `smallships:${wood}_galley` });
     recipeEvent.shaped(
       Item.of(`smallships:${wood}_galley`, 1),
       [
@@ -117,7 +117,7 @@ function galleyRecipes(recipeEvent) {
 function drakkarRecipes(recipeEvent) {
 
   SHIPWOODS.forEach(wood => {
-    recipeEvent.remove({ output: `smallships:${wood}_drakkar` });
+    recipeEvent.remove({ id: `smallships:${wood}_drakkar` });
     recipeEvent.shaped(
       Item.of(`smallships:${wood}_drakkar`, 1),
       [
@@ -141,7 +141,7 @@ function drakkarRecipes(recipeEvent) {
 function briggRecipes(recipeEvent) {
 
   SHIPWOODS.forEach(wood => {
-    recipeEvent.remove({ output: `smallships:${wood}_brigg` });
+    recipeEvent.remove({ id: `smallships:${wood}_brigg` });
     recipeEvent.shaped(
       Item.of(`smallships:${wood}_brigg`, 1),
       [
@@ -162,21 +162,25 @@ function briggRecipes(recipeEvent) {
 }
 
 
-// Conditionally register mod recipe event callbacks
+// todo: re-enable these after testing latest version and updating them
+// // Conditionally register mod recipe event callbacks
+// if (
+//   Platform.isLoaded('smallships') &&
+//   Platform.isLoaded('immersive_aircraft') &&
+//   Platform.isLoaded('twilightforest')
+// ) {
+//   ServerEvents.recipes(sailRecipe);
+//
+//   ServerEvents.recipes(cogRecipes);
+//   ServerEvents.recipes(galleyRecipes);
+//   ServerEvents.recipes(drakkarRecipes);
+//   ServerEvents.recipes(briggRecipes);
+// }
+
 if (
   Platform.isLoaded('smallships') &&
-  Platform.isLoaded('immersive_aircraft') &&
-  Platform.isLoaded('twilightforest')
+  Platform.isLoaded('primity')
 ) {
-  ServerEvents.recipes(sailRecipe);
-
-  ServerEvents.recipes(cogRecipes);
-  ServerEvents.recipes(galleyRecipes);
-  ServerEvents.recipes(drakkarRecipes);
-  ServerEvents.recipes(briggRecipes);
-}
-
-if (Platform.isLoaded('primity')) {
   ServerEvents.recipes(cannonRecipe);
   ServerEvents.recipes(cannonBallRecipe);
 }

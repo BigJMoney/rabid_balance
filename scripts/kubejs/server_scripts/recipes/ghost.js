@@ -12,7 +12,7 @@ const GHOST_WOODS = [
 function ghostBoatRecipes(recipeEvent) {
 
   GHOST_WOODS.forEach(wood => {
-    recipeEvent.remove({output: `ghosts:${wood}_boat`});
+    recipeEvent.remove({id: `ghosts:${wood}_boat`});
     recipeEvent.shaped(
       Item.of(`ghosts:${wood}_boat`, 1),
       [

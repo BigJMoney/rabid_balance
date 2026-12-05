@@ -3,6 +3,7 @@
   "applyGenerated": true,
   "generateOnWorldLoad": false,
   "allowProtectedBlocks": false,
+  "enforceMissingBlockFailure": false,
   "categories": [
     {
       "name": "hardened",

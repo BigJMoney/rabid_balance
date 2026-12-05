@@ -4,9 +4,11 @@
  */
 
 
+const TOOLS = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword'];
+const ARMORS = ['helmet', 'chestplate', 'leggings', 'boots'];
+
 
 LootJS.modifiers(lootModEvent => {
-
 
   // ---- Vanilla
 
@@ -16,30 +18,117 @@ LootJS.modifiers(lootModEvent => {
 
   lootModEvent.addEntityModifier("minecraft:cow").addLoot(extraLeather);
 
+  // Chickens guarantee 1 feather, might give an additional (plus the default drop chance)
+  const extraFeather = LootEntry.of("minecraft:feather", 1)
+    .applyEnchantmentBonus([0, 1]);
+
+  // Rabbits guarantee 1 hide, might give an additional (plus the default drop chance)
+  const extraHide = LootEntry.of("minecraft:rabbit_hide", 1)
+    .applyEnchantmentBonus([0, 1]);
+
+  lootModEvent.addEntityModifier("minecraft:rabbit").addLoot(extraHide);
+
+  // Replace iron ingots in chests with iron / copper probability
+  const chestLoot = lootModEvent.addTableModifier(LootType.CHEST)
+  chestLoot.replaceLoot(
+    "minecraft:iron_ingot",
+    LootEntry.alternative(
+      LootEntry.of("minecraft:copper_ingot").randomChance(0.33),
+      LootEntry.of("minecraft:iron_ingot")
+    ),
+    true
+  )
+
 
   // ---- Primity
 
   if (Platform.isLoaded('primity')) {
 
     // Special replacements for the Bonus Chest
-    lootModEvent
-      .addTableModifier('minecraft:chests/spawn_bonus_chest')
-      .replaceLoot('minecraft:stone_pickaxe', 'primity:flint_shovel')
-      .replaceLoot('minecraft:wooden_pickaxe', 'primity:flint_shovel_head')
+    let bonusChestLoot = lootModEvent.addTableModifier('minecraft:chests/spawn_bonus_chest')
+    bonusChestLoot.replaceLoot('minecraft:stone_pickaxe', 'primity:flint_shovel')
+    bonusChestLoot.replaceLoot('minecraft:wooden_pickaxe', 'minecraft:flint')
 
 
     // Generic replacements
-    // - Replace all instances of stone pickaxe with flint pickaxe head
+    // - Replace all instances of stone pickaxe with flint pickaxe
     // - Remove all instances of invalid wooden tools
-    lootModEvent
-      .addTableModifier(/.*/)
-      .replaceLoot('minecraft:stone_pickaxe', 'primity:flint_pickaxe')
-      .removeLoot('minecraft:wooden_pickaxe')
-      .removeLoot('minecraft:wooden_axe')
-      .removeLoot('minecraft:wooden_hoe')
-      .removeLoot('minecraft:wooden_shovel')
+    let allLoot = lootModEvent.addTableModifier(/.*/)
+    allLoot.replaceLoot('minecraft:stone_pickaxe', 'primity:flint_pickaxe')
+    allLoot.removeLoot('minecraft:wooden_pickaxe')
+    allLoot.removeLoot('minecraft:wooden_axe')
+    allLoot.removeLoot('minecraft:wooden_hoe')
+    allLoot.removeLoot('minecraft:wooden_shovel')
+
+    // Cast iron loot replacement
+    chestLoot.replaceLoot(
+      "minecraft:iron_ingot",
+      LootEntry.alternative(
+        LootEntry.of("primity:cast_iron_ingot").randomChance(0.5),
+        LootEntry.of("minecraft:iron_ingot")
+      ),
+      true
+    )
+    chestLoot.replaceLoot(
+      "minecraft:iron_block",
+      LootEntry.alternative(
+        LootEntry.of("primity:cast_iron_block").randomChance(0.5),
+        LootEntry.of("minecraft:iron_block")
+      ),
+      true
+    )
+
   }
 
+
+  // ---- Vanilla Backport
+
+  if (Platform.isLoaded('vanillabackport')) {
+
+    // Replace iron loot with iron / copper probability
+    TOOLS.forEach(tool => {
+      chestLoot.replaceLoot(
+        `minecraft:iron_${tool}`,
+        LootEntry.alternative(
+          LootEntry.of(`minecraft:copper_${tool}`).randomChance(0.5),
+          LootEntry.of(`minecraft:iron_${tool}`)
+        ),
+        true
+      )
+    }
+    )
+
+    ARMORS.forEach(armor => {
+      chestLoot.replaceLoot(
+        `minecraft:iron_${armor}`,
+        LootEntry.alternative(
+          LootEntry.of(`minecraft:copper_${armor}`).randomChance(0.5),
+          LootEntry.of(`minecraft:iron_${armor}`)
+        ),
+        true
+      )
+    }
+    )
+
+    // Fix the over-injection of spears (also a modern vanilla issue)
+    chestLoot.replaceLoot(
+      `minecraft:copper_spear`,
+      LootEntry.alternative(
+        LootEntry.of(`minecraft:copper_sword`).randomChance(0.5),
+        LootEntry.of(`minecraft:copper_spear`)
+      ),
+      true
+    )
+    chestLoot.replaceLoot(
+      `minecraft:iron_spear`,
+      LootEntry.alternative(
+        LootEntry.of(`minecraft:iron_sword`).randomChance(0.5),
+        LootEntry.of(`minecraft:iron_spear`)
+      ),
+      true
+    )
+
+  }
 
   // ---- Waystones
 

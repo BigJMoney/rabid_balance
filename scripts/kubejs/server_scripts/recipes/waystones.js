@@ -12,7 +12,7 @@ const PORTSTONE_COLORS = [
 
 // Scrolls
 function returnScrollRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'waystones:return_scroll' });
+  recipeEvent.remove({ id: 'waystones:return_scroll' });
   recipeEvent.shaped(
     Item.of('waystones:return_scroll', 1),
     [
@@ -30,7 +30,7 @@ function returnScrollRecipe(recipeEvent) {
 }
 
 function blankScrollRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'waystones:blank_scroll' });
+  recipeEvent.remove({ id: 'waystones:blank_scroll' });
   recipeEvent.shaped(
     Item.of('waystones:blank_scroll', 1),
     [
@@ -48,7 +48,7 @@ function blankScrollRecipe(recipeEvent) {
 }
 
 function warpScrollRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'waystones:warp_scroll' });
+  recipeEvent.remove({ id: 'waystones:warp_scroll' });
   recipeEvent.shaped(
     Item.of('waystones:warp_scroll', 1),
     [
@@ -71,7 +71,7 @@ function warpScrollRecipe(recipeEvent) {
 function portstoneRecipes(recipeEvent) {
 
   PORTSTONE_COLORS.forEach(color => {
-    recipeEvent.remove({ output: `waystones:${color}_portstone` });
+    recipeEvent.remove({ id: `waystones:${color}_portstone` });
     recipeEvent.shaped(
       Item.of(`waystones:${color}_portstone`, 1),
       [
@@ -92,7 +92,7 @@ function portstoneRecipes(recipeEvent) {
 
 // Warp Plates
 function warpPlatesRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'waystones:dormant_shard' });
+  recipeEvent.remove({ id: 'waystones:dormant_shard' });
   recipeEvent.shaped(
     Item.of('waystones:dormant_shard', 1),
     [
@@ -109,7 +109,7 @@ function warpPlatesRecipe(recipeEvent) {
 
 // Warpstone (requires Cataclysm)
 function warpstoneRecipe(recipeEvent) {
-  recipeEvent.remove({ output: 'waystones:warp_stone' });
+  recipeEvent.remove({ id: 'waystones:warp_stone' });
   recipeEvent.shaped(
     Item.of('waystones:warp_stone', 1),
     [

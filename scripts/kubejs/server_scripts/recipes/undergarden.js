@@ -15,7 +15,7 @@ const UG_WOODS = [
 function ugBoatRecipes(recipeEvent) {
 
   UG_WOODS.forEach(wood => {
-    recipeEvent.remove({output: `undergarden:${wood}_boat`});
+    recipeEvent.remove({id: `undergarden:${wood}_boat`});
     recipeEvent.shaped(
       Item.of(`undergarden:${wood}_boat`, 1),
       [

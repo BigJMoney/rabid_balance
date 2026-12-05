@@ -20,7 +20,7 @@ const TW_WOODS = [
 function tfBoatRecipes(recipeEvent) {
 
   TW_WOODS.forEach(wood => {
-    recipeEvent.remove({output: `twilightforest:${wood}_boat`});
+    recipeEvent.remove({id: `twilightforest:${wood}_boat`});
     recipeEvent.shaped(
       Item.of(`twilightforest:${wood}_boat`, 1),
       [

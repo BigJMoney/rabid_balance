@@ -27,28 +27,42 @@ function buffBowlFoods(itemModEvent) {
 
 }
 
-function buffTFBowlFoods(itemModEvent) {
+// Earth requires a shovel to harvest
+function earthNeedsShovel(blockEvent) {
+  const data = JsonIO.read('kubejs/config/dirt.json')
 
-  const foods = [
-    'twilightforest:moss_soup'
-  ]
-
-  for (const food of foods) {
-    itemModEvent.modify(food, item => {
-      item.maxStackSize = 8
-      item.modifyFood(food => {
-        food.alwaysEdible()
-        food.saturation(0.6)
+  // Modify all #dirt blocks
+  if (data != null) {
+      blockEvent.modify(data.blocks, block => {
+          block.requiresTool = true
       })
+  }
+
+  // Modify all the blocks below
+  blockEvent.modify([
+    'minecraft:clay',
+    'minecraft:farmland',
+    'minecraft:dirt_path',
+    'minecraft:soul_soil',
+    'minecraft:soul_sand'
+  ], block => {
+      block.requiresTool = true
+  })
+
+  // Revert the requirement for any blocks whose correct tool is a hoe instead of shovel
+  blockEvent.modify('minecraft:moss_block', block => {
+      block.requiresTool = false
+  })
+
+  if (Platform.isLoaded('vanillabackport')) {
+    blockEvent.modify('minecraft:pale_moss_block', block => {
+        block.requiresTool = false
     })
   }
 
 }
 
-ItemEvents.modification(buffBowlFoods)
 
-if (
-  Platform.isLoaded('twilightforest')
-) {
-  ItemEvents.modification(buffTFBowlFoods)
-}
+// Register recipe event callbacks
+ItemEvents.modification(buffBowlFoods)
+BlockEvents.modification(earthNeedsShovel)

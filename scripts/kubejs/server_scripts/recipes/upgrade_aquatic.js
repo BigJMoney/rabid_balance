@@ -13,7 +13,7 @@ const UA_WOODS = [
 function uaBoatRecipes(recipeEvent) {
 
   UA_WOODS.forEach(wood => {
-    recipeEvent.remove({output: `upgrade_aquatic:${wood}_boat`});
+    recipeEvent.remove({id: `upgrade_aquatic:${wood}_boat`});
     recipeEvent.shaped(
       Item.of(`upgrade_aquatic:${wood}_boat`, 1),
       [
