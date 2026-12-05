@@ -15,63 +15,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "offer": {
-        "itemKey": "minecraft:copper_boots",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 2,
-      "tradeExp": 5,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:copper_ingot",
-        "amount": 8
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 10,
-      "tradeExp": 1,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 3
-      },
-      "offer": {
-        "itemKey": "minecraft:copper_helmet",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 2,
-      "tradeExp": 5,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 6
-      },
-      "offer": {
-        "itemKey": "minecraft:copper_chestplate",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 2,
-      "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -85,7 +29,35 @@
       "tradeLevel": 1,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "offer": {
+        "itemKey": "minecraft:copper_boots",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 2,
+      "tradeExp": 5,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:copper_ingot",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -99,7 +71,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -113,7 +85,7 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 10,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -127,7 +99,7 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 10,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -141,7 +113,7 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 15,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -155,7 +127,7 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 15,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -173,20 +145,6 @@
     },
     {
       "request": {
-        "itemKey": "minecraft:water_bucket",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 3,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
         "itemKey": "minecraft:emerald",
         "amount": 4
       },
@@ -197,7 +155,7 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -211,7 +169,7 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -225,7 +183,7 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -239,7 +197,7 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -253,21 +211,7 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 3,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 8
-      },
-      "offer": {
-        "itemKey": "minecraft:diamond_helmet",
-        "amount": 1
-      },
-      "tradeLevel": 4,
-      "maxUses": 2,
-      "tradeExp": 20,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -281,21 +225,7 @@
       "tradeLevel": 4,
       "maxUses": 2,
       "tradeExp": 20,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:diamond_chestplate",
-        "amount": 1
-      },
-      "tradeLevel": 4,
-      "maxUses": 2,
-      "tradeExp": 20,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -309,7 +239,7 @@
       "tradeLevel": 4,
       "maxUses": 2,
       "tradeExp": 20,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -323,7 +253,77 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 3,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 3
+      },
+      "offer": {
+        "itemKey": "minecraft:copper_helmet",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 2,
+      "tradeExp": 5,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 6
+      },
+      "offer": {
+        "itemKey": "minecraft:copper_chestplate",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 2,
+      "tradeExp": 5,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:water_bucket",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:diamond_helmet",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 2,
+      "tradeExp": 20,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:diamond_chestplate",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 2,
+      "tradeExp": 20,
+      "priceMultiplier": 0.2
     }
   ]
 }

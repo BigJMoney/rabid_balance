@@ -15,7 +15,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -29,7 +29,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -43,7 +43,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -57,77 +57,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:black_dye",
-        "amount": 3
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:gray_dye",
-        "amount": 9
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:lime_dye",
-        "amount": 3
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:light_blue_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:white_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -141,91 +71,21 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 15,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
-        "itemKey": "minecraft:light_gray_dye",
-        "amount": 12
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 6,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:pink_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 6,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:red_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 6,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:yellow_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 6,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:orange_dye",
-        "amount": 15
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 6,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:green_dye",
+        "itemKey": "minecraft:black_dye",
         "amount": 3
       },
       "offer": {
         "itemKey": "minecraft:emerald",
         "amount": 1
       },
-      "tradeLevel": 4,
+      "tradeLevel": 2,
       "maxUses": 10,
-      "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -239,7 +99,147 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:lime_dye",
+        "amount": 3
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:light_blue_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:white_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:gray_dye",
+        "amount": 9
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:red_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 6,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:light_gray_dye",
+        "amount": 12
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 6,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:yellow_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 6,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:orange_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 6,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:pink_dye",
+        "amount": 15
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 6,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:green_dye",
+        "amount": 3
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 8,
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -253,7 +253,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -267,7 +267,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -281,7 +281,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -295,7 +295,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 8,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     }
   ]
 }

@@ -5,34 +5,6 @@
   "trades": [
     {
       "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:leather_boots",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 5,
-      "tradeExp": 5,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 3
-      },
-      "offer": {
-        "itemKey": "minecraft:cauldron",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 2,
-      "tradeExp": 10,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
         "itemKey": "minecraft:leather",
         "amount": 20
       },
@@ -43,7 +15,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -57,21 +29,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 3
-      },
-      "offer": {
-        "itemKey": "minecraft:saddle",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 10,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -85,7 +43,49 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 3,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:leather_boots",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 5,
+      "tradeExp": 5,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 3
+      },
+      "offer": {
+        "itemKey": "minecraft:saddle",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 10,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 3
+      },
+      "offer": {
+        "itemKey": "minecraft:cauldron",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 2,
+      "tradeExp": 10,
+      "priceMultiplier": 0.2
     }
   ]
 }

@@ -5,20 +5,6 @@
   "trades": [
     {
       "request": {
-        "itemKey": "minecraft:stick",
-        "amount": 39
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 10,
-      "tradeExp": 1,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
         "itemKey": "minecraft:emerald",
         "amount": 1
       },
@@ -30,6 +16,20 @@
       "maxUses": 3,
       "tradeExp": 2,
       "priceMultiplier": 0.5
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:stick",
+        "amount": 39
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -61,7 +61,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -75,7 +75,7 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 15,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -89,7 +89,7 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 3,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -103,7 +103,7 @@
       "tradeLevel": 3,
       "maxUses": 2,
       "tradeExp": 15,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -117,7 +117,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 4,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -131,7 +131,7 @@
       "tradeLevel": 4,
       "maxUses": 10,
       "tradeExp": 4,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     }
   ]
 }

@@ -15,7 +15,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -43,7 +43,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 4,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -71,7 +71,7 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 6,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -85,7 +85,7 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 6,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -99,7 +99,7 @@
       "tradeLevel": 3,
       "maxUses": 10,
       "tradeExp": 6,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {

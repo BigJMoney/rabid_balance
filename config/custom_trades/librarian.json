@@ -5,6 +5,20 @@
   "trades": [
     {
       "request": {
+        "itemKey": "minecraft:bookshelf",
+        "amount": 6
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
         "itemKey": "minecraft:paper",
         "amount": 25
       },
@@ -15,21 +29,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 1,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:ink_sac",
-        "amount": 5
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 10,
-      "tradeExp": 1,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -43,7 +43,7 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -57,35 +57,21 @@
       "tradeLevel": 2,
       "maxUses": 10,
       "tradeExp": 2,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
-        "itemKey": "minecraft:candle",
-        "amount": 10
+        "itemKey": "minecraft:ink_sac",
+        "amount": 5
       },
       "offer": {
         "itemKey": "minecraft:emerald",
         "amount": 1
       },
-      "tradeLevel": 3,
+      "tradeLevel": 1,
       "maxUses": 10,
-      "tradeExp": 3,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:bookshelf",
-        "amount": 6
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 3,
-      "priceMultiplier": 1.0
+      "tradeExp": 1,
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -99,7 +85,21 @@
       "tradeLevel": 5,
       "maxUses": 3,
       "tradeExp": 25,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:candle",
+        "amount": 10
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 0.2
     }
   ]
 }

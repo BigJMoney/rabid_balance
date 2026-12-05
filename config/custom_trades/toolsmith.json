@@ -5,7 +5,7 @@
   "trades": [
     {
       "request": {
-        "itemKey": "minecraft:copper_ingot",
+        "itemKey": "minecraft:coal",
         "amount": 8
       },
       "offer": {
@@ -15,21 +15,7 @@
       "tradeLevel": 1,
       "maxUses": 10,
       "tradeExp": 1,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:copper_lantern",
-        "amount": 2
-      },
-      "tradeLevel": 1,
-      "maxUses": 3,
-      "tradeExp": 2,
-      "priceMultiplier": 0.5
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -57,21 +43,7 @@
       "tradeLevel": 1,
       "maxUses": 2,
       "tradeExp": 5,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:coal",
-        "amount": 8
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 1,
-      "maxUses": 10,
-      "tradeExp": 1,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
     },
     {
       "request": {
@@ -85,7 +57,133 @@
       "tradeLevel": 2,
       "maxUses": 2,
       "tradeExp": 10,
-      "priceMultiplier": 1.0
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 5
+      },
+      "offer": {
+        "itemKey": "minecraft:bell",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 1,
+      "tradeExp": 10,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "offer": {
+        "itemKey": "minecraft:shears",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 2,
+      "tradeExp": 10,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:water_bucket",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:iron_ingot",
+        "amount": 5
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 2,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:flint",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:lava_bucket",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:diamond",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:copper_ingot",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 0.2
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:copper_lantern",
+        "amount": 2
+      },
+      "tradeLevel": 1,
+      "maxUses": 3,
+      "tradeExp": 2,
+      "priceMultiplier": 0.5
     },
     {
       "request": {
@@ -100,104 +198,6 @@
       "maxUses": 3,
       "tradeExp": 4,
       "priceMultiplier": 0.5
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "offer": {
-        "itemKey": "minecraft:shears",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 2,
-      "tradeExp": 10,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:iron_ingot",
-        "amount": 5
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "tradeLevel": 2,
-      "maxUses": 10,
-      "tradeExp": 2,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:emerald",
-        "amount": 5
-      },
-      "offer": {
-        "itemKey": "minecraft:bell",
-        "amount": 1
-      },
-      "tradeLevel": 2,
-      "maxUses": 1,
-      "tradeExp": 10,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:water_bucket",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 3,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:flint",
-        "amount": 8
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 3,
-      "maxUses": 10,
-      "tradeExp": 3,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:lava_bucket",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 2
-      },
-      "tradeLevel": 4,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
-    },
-    {
-      "request": {
-        "itemKey": "minecraft:diamond",
-        "amount": 1
-      },
-      "offer": {
-        "itemKey": "minecraft:emerald",
-        "amount": 1
-      },
-      "tradeLevel": 4,
-      "maxUses": 10,
-      "tradeExp": 4,
-      "priceMultiplier": 1.0
     }
   ]
 }
