@@ -1,0 +1,105 @@
+{
+  "profession": "minecraft:weaponsmith",
+  "removeOtherTrades": true,
+  "maxTrades": 2,
+  "trades": [
+    {
+      "request": {
+        "itemKey": "minecraft:coal",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:iron_ingot",
+        "amount": 5
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 2,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:water_bucket",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:flint",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:lava_bucket",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 2
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:diamond",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:copper_ingot",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 1.0
+    }
+  ]
+}

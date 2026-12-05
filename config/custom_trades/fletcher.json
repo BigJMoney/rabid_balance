@@ -1,0 +1,137 @@
+{
+  "profession": "minecraft:fletcher",
+  "removeOtherTrades": true,
+  "maxTrades": 2,
+  "trades": [
+    {
+      "request": {
+        "itemKey": "minecraft:stick",
+        "amount": 39
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:arrow",
+        "amount": 16
+      },
+      "tradeLevel": 1,
+      "maxUses": 3,
+      "tradeExp": 2,
+      "priceMultiplier": 0.5
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:flint",
+        "amount": 6
+      },
+      "tradeLevel": 1,
+      "maxUses": 3,
+      "tradeExp": 2,
+      "priceMultiplier": 0.5,
+      "additionalRequest": {
+        "itemKey": "minecraft:gravel",
+        "amount": 10
+      }
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:flint",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 2,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:bow",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 2,
+      "tradeExp": 15,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:string",
+        "amount": 12
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 10,
+      "tradeExp": 3,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:crossbow",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 2,
+      "tradeExp": 15,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:feather",
+        "amount": 17
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:tripwire_hook",
+        "amount": 10
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 1.0
+    }
+  ]
+}

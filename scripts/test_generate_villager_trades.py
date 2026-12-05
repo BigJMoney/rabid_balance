@@ -24,7 +24,10 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         self.root = Path(self.tempdir.name)
         self.source = self.root / "trades.csv"
         self.registry = self.root / "items.json"
-        self.output = self.root / "generated"
+        self.output = self.root / "config" / "custom_trades"
+        self.reports = self.root / "docs" / "trade"
+        self.legacy = self.reports / "generated"
+        self.layout = generator.OutputLayout(self.output, self.reports)
         self.item_ids = {
             "minecraft:coal", "minecraft:emerald", "minecraft:book", "minecraft:bowl",
             "minecraft:diamond_helmet", "minecraft:enchanted_golden_apple",
@@ -48,37 +51,55 @@ class GenerateVillagerTradesTests(unittest.TestCase):
                 })
 
     def run_generator(self, **kwargs) -> dict:
-        return generator.generate(self.source, self.registry, self.output, **kwargs)
+        return generator.generate(self.source, self.registry, self.output, report_dir=self.reports, **kwargs)
 
     def config(self, profession: str = "farmer") -> dict:
-        path = self.output / generator.CONFIG_DIR / f"{profession}.json"
+        path = self.output / f"{profession}.json"
         return json.loads(path.read_text(encoding="utf-8"))
 
     def issues(self) -> list[dict[str, str]]:
-        with (self.output / "skipped_rows.csv").open(encoding="utf-8-sig", newline="") as handle:
+        with (self.reports / "skipped_rows.csv").open(encoding="utf-8-sig", newline="") as handle:
             return list(csv.DictReader(handle))
 
     def snapshot(self) -> dict[str, bytes]:
         return {
-            path.relative_to(self.output).as_posix(): path.read_bytes()
-            for path in self.output.rglob("*") if path.is_file()
+            f"{label}/{path.relative_to(root).as_posix()}": path.read_bytes()
+            for label, root in (("configs", self.output), ("reports", self.reports))
+            for path in root.rglob("*") if path.is_file()
         }
 
-    def make_legacy_outputs(self, summary: dict) -> None:
+    def owned_paths(self, summary: dict) -> set[Path]:
+        return {self.layout.destination(name) for name in summary["generated_files"]}
+
+    def make_legacy_outputs(self, summary: dict, json_summary: bool = True) -> None:
+        self.legacy.mkdir(parents=True, exist_ok=True)
+        filenames = []
+        for name in summary["generated_files"]:
+            if name == generator.SUMMARY_FILENAME:
+                continue
+            relative = f"{generator.LEGACY_CONFIG_DIR}/{name}" if name in generator.CONFIG_FILENAMES else name
+            destination = self.legacy / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(self.layout.destination(name), destination)
+            filenames.append(relative)
+        summary_name = generator.LEGACY_SUMMARY_FILENAME if json_summary else generator.SUMMARY_FILENAME
+        filenames.append(summary_name)
         legacy = {
-            **summary,
-            "generated_files": [
-                generator.LEGACY_SUMMARY_FILENAME if name == generator.SUMMARY_FILENAME else name
-                for name in summary["generated_files"]
-            ],
+            **{key: value for key, value in summary.items() if key not in {"output_dir", "report_dir"}},
+            "generated_files": filenames,
         }
-        (self.output / generator.LEGACY_SUMMARY_FILENAME).write_text(json.dumps(legacy), encoding="utf-8")
-        (self.output / generator.SUMMARY_FILENAME).unlink()
+        contents = json.dumps(legacy) if json_summary else (
+            f"generator: {generator.GENERATOR_NAME}\ngenerator version: 1.0\n\ngenerated files:\n"
+            + "".join(f"  {name}\n" for name in filenames)
+        )
+        (self.legacy / summary_name).write_text(contents, encoding="utf-8")
+        (self.reports / generator.SUMMARY_FILENAME).unlink()
 
     def invoke(self, *extra: str) -> subprocess.CompletedProcess:
         return subprocess.run(
             [sys.executable, str(Path(generator.__file__)), "--csv", str(self.source),
-             "--item-ids", str(self.registry), "--output-dir", str(self.output), *extra],
+             "--item-ids", str(self.registry), "--output-dir", str(self.output),
+             "--report-dir", str(self.reports), *extra],
             capture_output=True, text=True,
         )
 
@@ -113,17 +134,34 @@ class GenerateVillagerTradesTests(unittest.TestCase):
     def test_text_summary_has_readable_totals_and_indented_sections(self) -> None:
         self.write_rows([{}, {}, {"profession": "cleric"}, {"offer": "?"}])
         summary = self.run_generator(max_trades=3)
-        report = (self.output / "summary.txt").read_text(encoding="utf-8")
+        report = (self.reports / "summary.txt").read_text(encoding="utf-8")
         self.assertTrue(report.startswith("generator: generate_villager_trades\ngenerator version: 1.0\n"))
         self.assertIn(f"input csv: {self.source.resolve()}\n", report)
         self.assertIn(f"item registry: {self.registry.resolve()}\n", report)
+        self.assertIn(f"trade config directory: {self.output.resolve()}\n", report)
+        self.assertIn(f"reports directory: {self.reports.resolve()}\n", report)
         self.assertIn("max trades per level: 3\ntotal rows: 4\ngenerated trades: 3\nskipped rows: 1\nignored rows: 0\nprofessions: 2\ndiagnostics: 1\n", report)
         self.assertIn("\ntrades by profession:\n  minecraft:farmer: 2\n  minecraft:cleric: 1\n", report)
         self.assertIn("\nissues by code:\n  malformed_item: 1\n", report)
-        self.assertIn("\ngenerated files:\n  custom villager trades/cleric.json\n", report)
-        self.assertEqual(generator.previous_outputs(self.output), set(summary["generated_files"]))
+        self.assertIn("\ngenerated files:\n  cleric.json\n", report)
+        self.assertEqual(generator.previous_outputs(self.layout).files, self.owned_paths(summary))
         self.assertNotIn("summary.json", summary["generated_files"])
-        self.assertFalse((self.output / "summary.json").exists())
+        self.assertFalse((self.reports / "summary.json").exists())
+
+    def test_cli_defaults_write_jsons_and_reports_directly_to_separate_directories(self) -> None:
+        stdout = io.StringIO()
+        with (
+            patch.object(generator, "DEFAULT_OUTPUT_DIR", self.output),
+            patch.object(generator, "DEFAULT_REPORT_DIR", self.reports),
+            contextlib.redirect_stdout(stdout),
+        ):
+            result = generator.main(["--csv", str(self.source), "--item-ids", str(self.registry)])
+        self.assertEqual(result, 0)
+        self.assertEqual({path.name for path in self.output.iterdir()}, {"farmer.json"})
+        self.assertEqual({path.name for path in self.reports.iterdir()}, {"skipped_rows.csv", "summary.txt"})
+        self.assertFalse(self.legacy.exists())
+        self.assertIn(f"Trade JSONs: {self.output}", stdout.getvalue())
+        self.assertIn(f"Reports: {self.reports}", stdout.getvalue())
 
     def test_empty_scaffolds_are_ignored_and_duplicates_and_order_preserved(self) -> None:
         scaffold = {key: "" for key in generator.TRADE_COLUMNS}
@@ -164,7 +202,7 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         summary = self.run_generator()
         self.assertEqual(summary["counts"]["skipped_rows"], len(offers) + 1)
         self.assertEqual(summary["counts"]["generated_trades"], 0)
-        self.assertFalse((self.output / generator.CONFIG_DIR).exists())
+        self.assertFalse(self.output.exists())
         self.assertTrue(all(
             any(issue["reason_code"].startswith("unsupported_") for issue in self.issues() if issue["csv_row"] == str(index))
             for index in range(2, len(offers) + 3)
@@ -225,11 +263,12 @@ class GenerateVillagerTradesTests(unittest.TestCase):
     def test_missing_default_registry_and_required_csv_argument(self) -> None:
         stderr = io.StringIO()
         with patch.object(generator, "DEFAULT_ITEM_IDS", self.root / "missing_default.json"), contextlib.redirect_stderr(stderr):
-            result = generator.main(["--csv", str(self.source), "--output-dir", str(self.output)])
+            result = generator.main(["--csv", str(self.source), "--output-dir", str(self.output), "--report-dir", str(self.reports)])
         self.assertEqual(result, 1)
         self.assertIn("missing_default.json", stderr.getvalue())
         self.assertIn("--item-ids", stderr.getvalue())
         self.assertFalse(self.output.exists())
+        self.assertFalse(self.reports.exists())
         result = subprocess.run([sys.executable, generator.__file__], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("--csv", result.stderr)
@@ -283,22 +322,22 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         first = self.snapshot()
         self.run_generator()
         self.assertEqual(self.snapshot(), first)
-        note = self.output / "notes.txt"
+        note = self.reports / "notes.txt"
         note.write_text("Keep me", encoding="utf-8")
-        manual = self.output / generator.CONFIG_DIR / "mason.json"
+        manual = self.output / "mason.json"
         manual.write_text('{"manual": true}', encoding="utf-8")
         self.write_rows([{}])
         self.run_generator()
-        self.assertFalse((self.output / generator.CONFIG_DIR / "cleric.json").exists())
+        self.assertFalse((self.output / "cleric.json").exists())
         self.assertEqual(note.read_text(), "Keep me")
         self.assertEqual(manual.read_text(), '{"manual": true}')
         self.write_rows([{key: "" for key in generator.TRADE_COLUMNS}])
         self.run_generator()
-        self.assertFalse((self.output / generator.CONFIG_DIR / "farmer.json").exists())
+        self.assertFalse((self.output / "farmer.json").exists())
         self.assertTrue(manual.exists())
 
     def test_unowned_outputs_and_invalid_manifests_are_preserved(self) -> None:
-        conflict = self.output / generator.CONFIG_DIR / "farmer.json"
+        conflict = self.output / "farmer.json"
         conflict.parent.mkdir(parents=True)
         conflict.write_text("Unrelated", encoding="utf-8")
         with self.assertRaisesRegex(generator.GenerationError, "not recorded as generator-owned"):
@@ -306,7 +345,7 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         self.assertEqual(conflict.read_text(), "Unrelated")
         conflict.unlink()
         self.run_generator()
-        summary_path = self.output / generator.SUMMARY_FILENAME
+        summary_path = self.reports / generator.SUMMARY_FILENAME
         marker = "generator: generate_villager_trades\n"
         for content in (
             '{"unrelated": true}', "not a generator report", marker,
@@ -325,25 +364,59 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         self.write_rows([{}, {"profession": "cleric"}])
         summary = self.run_generator()
         self.make_legacy_outputs(summary)
-        note = self.output / "notes.txt"
+        note = self.reports / "notes.txt"
         note.write_text("Keep me", encoding="utf-8")
         self.write_rows([{}])
         summary = self.run_generator()
-        self.assertTrue((self.output / "summary.txt").exists())
-        self.assertFalse((self.output / "summary.json").exists())
-        self.assertFalse((self.output / generator.CONFIG_DIR / "cleric.json").exists())
+        self.assertTrue((self.reports / "summary.txt").exists())
+        self.assertFalse((self.reports / "summary.json").exists())
+        self.assertFalse((self.output / "cleric.json").exists())
+        self.assertFalse(self.legacy.exists())
         self.assertEqual(note.read_text(), "Keep me")
-        self.assertEqual(generator.previous_outputs(self.output), set(summary["generated_files"]))
+        self.assertEqual(generator.previous_outputs(self.layout).files, self.owned_paths(summary))
         # Once a text summary is authoritative, unrelated JSON files remain unrelated.
-        unrelated = self.output / "summary.json"
+        unrelated = self.reports / "summary.json"
         unrelated.write_text('{"manual": true}', encoding="utf-8")
         self.run_generator()
         self.assertEqual(unrelated.read_text(), '{"manual": true}')
 
+    def test_legacy_generated_text_layout_migrates_and_preserves_unrelated_files(self) -> None:
+        for preserve_unrelated in (False, True):
+            with self.subTest(preserve_unrelated=preserve_unrelated):
+                summary = self.run_generator()
+                original_config = (self.output / "farmer.json").read_bytes()
+                original_report = (self.reports / "skipped_rows.csv").read_bytes()
+                self.make_legacy_outputs(summary, json_summary=False)
+                note = self.legacy / "notes.txt"
+                manual = self.legacy / generator.LEGACY_CONFIG_DIR / "mason.json"
+                if preserve_unrelated:
+                    note.write_text("Keep this note", encoding="utf-8")
+                    manual.write_text('{"manual": true}', encoding="utf-8")
+                self.run_generator()
+                self.assertEqual((self.output / "farmer.json").read_bytes(), original_config)
+                self.assertEqual((self.reports / "skipped_rows.csv").read_bytes(), original_report)
+                self.assertFalse((self.legacy / "summary.txt").exists())
+                self.assertFalse((self.legacy / "skipped_rows.csv").exists())
+                self.assertFalse((self.legacy / generator.LEGACY_CONFIG_DIR / "farmer.json").exists())
+                if preserve_unrelated:
+                    self.assertEqual(note.read_text(), "Keep this note")
+                    self.assertEqual(manual.read_text(), '{"manual": true}')
+                else:
+                    self.assertFalse(self.legacy.exists())
+
+    def test_changed_config_directory_cannot_reuse_a_different_layouts_summary(self) -> None:
+        self.run_generator()
+        original = self.snapshot()
+        other_output = self.root / "other_configs"
+        with self.assertRaisesRegex(generator.GenerationError, "different output directories"):
+            generator.generate(self.source, self.registry, other_output, report_dir=self.reports)
+        self.assertEqual(self.snapshot(), original)
+        self.assertFalse(other_output.exists())
+
     def test_invalid_legacy_json_cannot_claim_existing_outputs(self) -> None:
         summary = self.run_generator()
         self.make_legacy_outputs(summary)
-        legacy_path = self.output / "summary.json"
+        legacy_path = self.legacy / "summary.json"
         for contents in (
             "not json", '{"unrelated": true}',
             '{"generator":"generate_villager_trades","generated_files":["../outside.json","summary.json"]}',
@@ -374,12 +447,12 @@ class GenerateVillagerTradesTests(unittest.TestCase):
             with self.assertRaisesRegex(generator.GenerationError, "were restored"):
                 self.run_generator()
         self.assertEqual(self.snapshot(), original)
-        self.assertFalse((self.output / "summary.txt").exists())
-        self.assertFalse(list(self.root.glob(".cvt-stage-*")))
+        self.assertFalse((self.reports / "summary.txt").exists())
+        self.assertFalse(list(self.root.rglob(".cvt-stage-*")))
 
     def test_input_path_cannot_be_replaced_by_an_output(self) -> None:
-        self.output.mkdir()
-        self.source = self.output / "skipped_rows.csv"
+        self.reports.mkdir(parents=True)
+        self.source = self.reports / "skipped_rows.csv"
         self.write_rows([{}])
         original = self.source.read_bytes()
         with self.assertRaisesRegex(generator.GenerationError, "replace an input"):
@@ -408,7 +481,24 @@ class GenerateVillagerTradesTests(unittest.TestCase):
             with self.assertRaisesRegex(generator.GenerationError, "were restored"):
                 self.run_generator()
         self.assertEqual(self.snapshot(), original)
-        self.assertFalse(list(self.root.glob(".cvt-stage-*")))
+        self.assertFalse(list(self.root.rglob(".cvt-stage-*")))
+
+    def test_report_staging_failure_preserves_both_destinations(self) -> None:
+        self.run_generator()
+        original = self.snapshot()
+        self.write_rows([{"request": "2 coal"}])
+        mkdtemp = generator.tempfile.mkdtemp
+
+        def fail_report_staging(*args, **kwargs):
+            if Path(kwargs["dir"]) == self.reports.resolve():
+                raise PermissionError("report directory access denied")
+            return mkdtemp(*args, **kwargs)
+
+        with patch.object(generator.tempfile, "mkdtemp", side_effect=fail_report_staging):
+            with self.assertRaisesRegex(generator.GenerationError, "--report-dir"):
+                self.run_generator()
+        self.assertEqual(self.snapshot(), original)
+        self.assertFalse(list(self.root.rglob(".cvt-stage-*")))
 
     def test_cli_success_skip_status_and_max_trades_validation(self) -> None:
         self.write_rows([{}, {"offer": "?"}])
@@ -431,13 +521,13 @@ class GenerateVillagerTradesTests(unittest.TestCase):
         if not source.exists() or not generator.DEFAULT_ITEM_IDS.exists():
             self.skipTest("Original workshop CSV and registry snapshot are external integration inputs.")
         original = source.read_bytes()
-        summary = generator.generate(source, generator.DEFAULT_ITEM_IDS, self.output)
+        summary = generator.generate(source, generator.DEFAULT_ITEM_IDS, self.output, report_dir=self.reports)
         self.assertEqual(summary["counts"], {
             "input_rows": 325, "generated_trades": 129, "skipped_rows": 96,
             "ignored_rows": 100, "professions": 13, "issues": 159,
         })
         registry = generator.load_item_ids(generator.DEFAULT_ITEM_IDS)
-        for path in (self.output / generator.CONFIG_DIR).glob("*.json"):
+        for path in self.output.glob("*.json"):
             config = json.loads(path.read_text(encoding="utf-8"))
             self.assertTrue(config["trades"])
             for trade in config["trades"]:

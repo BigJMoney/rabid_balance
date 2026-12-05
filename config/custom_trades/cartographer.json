@@ -1,0 +1,91 @@
+{
+  "profession": "minecraft:cartographer",
+  "removeOtherTrades": true,
+  "maxTrades": 2,
+  "trades": [
+    {
+      "request": {
+        "itemKey": "minecraft:ink_sac",
+        "amount": 5
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:paper",
+        "amount": 25
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 1,
+      "maxUses": 10,
+      "tradeExp": 1,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:glass_pane",
+        "amount": 10
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 10,
+      "tradeExp": 2,
+      "priceMultiplier": 0.5
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 7
+      },
+      "offer": {
+        "itemKey": "minecraft:item_frame",
+        "amount": 1
+      },
+      "tradeLevel": 2,
+      "maxUses": 3,
+      "tradeExp": 4,
+      "priceMultiplier": 0.5
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:emerald",
+        "amount": 8
+      },
+      "offer": {
+        "itemKey": "minecraft:globe_banner_pattern",
+        "amount": 1
+      },
+      "tradeLevel": 3,
+      "maxUses": 1,
+      "tradeExp": 25,
+      "priceMultiplier": 1.0
+    },
+    {
+      "request": {
+        "itemKey": "minecraft:compass",
+        "amount": 1
+      },
+      "offer": {
+        "itemKey": "minecraft:emerald",
+        "amount": 1
+      },
+      "tradeLevel": 4,
+      "maxUses": 10,
+      "tradeExp": 4,
+      "priceMultiplier": 1.0
+    }
+  ]
+}

@@ -37,10 +37,10 @@ python scripts/generate_villager_trades.py --csv "docs/trade/Custom Villager Tra
 With explicit inputs and output location:
 
 ```powershell
-python scripts/generate_villager_trades.py --csv "new_trades.csv" --item-ids "items.json" --output-dir "trade_output" --max-trades 3
+python scripts/generate_villager_trades.py --csv "new_trades.csv" --item-ids "items.json" --output-dir "trade_output" --report-dir "trade_reports" --max-trades 3
 ```
 
-`--item-ids` defaults to the registry snapshot listed above. `--output-dir` defaults to `docs/trade/generated`. Both defaults are anchored to the repository containing the script, independent of the terminal's working directory. Paths explicitly passed on the command line are relative to the working directory unless absolute. `--max-trades` defaults to `2` and must be a positive Java 32-bit integer.
+`--item-ids` defaults to the registry snapshot listed above. `--output-dir` defaults to `config/custom_trades` and receives the profession JSON files directly. `--report-dir` defaults to `docs/trade` and receives `skipped_rows.csv` and `summary.txt` directly. These defaults are anchored to the repository containing the script, independent of the terminal's working directory. Output directories are created as needed; no `generated` subfolder is created. Paths explicitly passed on the command line are relative to the working directory unless absolute. `--max-trades` defaults to `2` and must be a positive Java 32-bit integer.
 
 Use `python scripts/generate_villager_trades.py --help` for the command-line reference.
 
@@ -87,23 +87,26 @@ Explicit registered color items such as `white_wool` and `black_dye` are ordinar
 ## Outputs and installation
 
 ```text
-generated/
-  custom villager trades/
-    armorer.json
-    ...one file per profession with valid trades...
+config/custom_trades/
+  armorer.json
+  ...one file per profession with valid trades...
+docs/trade/
   skipped_rows.csv
   summary.txt
+  ...existing CSV and Markdown files...
 ```
 
 Each profession config sets `removeOtherTrades: true` and the selected `maxTrades`. The generated entries form the available trade pool; CVT normally chooses two per level rather than giving every pool entry to every villager. Professions without valid trades do not get an empty config.
 
 `skipped_rows.csv` is UTF-8 with a BOM for spreadsheet compatibility. Its columns are `csv_row`, `profession`, `trade_level`, `field`, `original_value`, `reason_code`, and `explanation`. `csv_row` is the logical CSV/spreadsheet row number, with the header as row 1; a quoted multiline cell still belongs to one record. A skipped trade may produce several diagnostic rows.
 
-`summary.txt` is a UTF-8 plain-text report using `label: value` lines and indented sections, following the style of `docs/loot_docs/resolved_loot_v10_report.txt`. It contains input paths, source/version information, generated/skipped/ignored counts, issue counts, profession counts, and the owned output filenames. Count sections are sorted by descending count, then name. It has no timestamp, so unchanged inputs and settings produce identical file contents. For example:
+`summary.txt` is a UTF-8 plain-text report using `label: value` lines and indented sections, following the style of `docs/loot_docs/resolved_loot_v10_report.txt`. It contains input paths, both output directories, source/version information, generated/skipped/ignored counts, issue counts, profession counts, and the owned output filenames. Profession filenames belong to the declared trade config directory; the CSV and text report filenames belong to the declared reports directory. Count sections are sorted by descending count, then name. It has no timestamp, so unchanged inputs and settings produce identical file contents. For example:
 
 ```text
 generator: generate_villager_trades
 generator version: 1.0
+trade config directory: D:\path\to\repository\config\custom_trades
+reports directory: D:\path\to\repository\docs\trade
 ...
 total rows: 325
 generated trades: 129
@@ -121,7 +124,7 @@ issues by code:
   ...
 
 generated files:
-  custom villager trades/armorer.json
+  armorer.json
   ...
   skipped_rows.csv
   summary.txt
@@ -133,11 +136,11 @@ Row accounting is:
 input_rows = generated_trades + skipped_rows + ignored_rows
 ```
 
-Reruns replace previously recorded generated files and remove stale generated profession configs. Unrelated files are preserved. The generator marker at the top of `summary.txt` and the final `generated files:` section record output ownership; keep them intact and keep the summary with its outputs. If a new output filename already exists without ownership recorded in the summary, the script stops instead of overwriting it. Use a dedicated output directory. Links, junctions, unsafe ownership filenames, and collisions with input files are rejected.
+Reruns replace previously recorded generated files and remove stale generated profession configs across the two directories. Unrelated files, including the CSV and documentation beside the reports, are preserved. The generator marker, directory declarations, and final `generated files:` section in `summary.txt` record output ownership; keep them intact and keep the summary with the reports. An existing summary must match the requested output/report directories. If a new output filename already exists without ownership recorded in the summary, the script stops instead of overwriting it. Links, junctions, unsafe ownership filenames, and collisions with input files are rejected.
 
-Existing outputs from the JSON-summary version migrate automatically: if `summary.txt` is absent, the generator validates ownership from `summary.json`, generates the text report, and removes the old owned JSON summary after staging the new outputs. Failed replacements restore the old output files. Subsequent runs use `summary.txt`; unrelated JSON files are preserved.
+Existing outputs migrate automatically when the report directory has no current summary: the generator also checks its former `generated` subfolder for a valid `summary.txt` or `summary.json`. It stages the new files, migrates only recorded generator-owned outputs to the new destinations, and removes the old owned files. A legacy summary directly in the report directory is also supported. Empty legacy config and `generated` directories are removed after success; any unrelated files and their directories remain. Failed replacements restore old files in both destinations and the legacy layout. Subsequent runs use the new text report for ownership; unrelated JSON files are preserved.
 
-Copy only the profession JSON files into the game's `config/custom villager trades/` directory for the target CVT installation. Keep the summary and reports outside that live config directory. Test new villagers and inspect the game log; existing villagers may retain stored trades. Offline validation checks the supplied registry and the inspected source format; in-game loading and item behavior have not been verified here.
+The repository JSON destination is the requested singular `config/custom_trades`, independent of the existing `configs` directory. To install these files for CVT, copy only the profession JSON files into the game's `config/custom villager trades/` directory for the target CVT installation. Keep the summary and reports outside that live config directory. Test new villagers and inspect the game log; existing villagers may retain stored trades. Offline validation checks the supplied registry and the inspected source format; in-game loading and item behavior have not been verified here.
 
 ## Errors and recovery
 
@@ -151,10 +154,11 @@ For example, a missing registry reports its exact path, explains that it is miss
 | Registry contains an object, short names, or non-string entries | Export a nonempty JSON list of full IDs as shown above. |
 | Unknown item reported in the CSV | Correct the source export, or refresh a stale registry snapshot. No automatic renaming occurs. |
 | Missing/duplicate CSV headers or broken quoting | Fix or re-export the CSV and rerun. Existing output files are unchanged. |
-| Output is unowned, or the ownership summary is invalid | Preserve those files and choose a fresh `--output-dir`, or restore the generator's original summary. |
+| Output is unowned, or the ownership summary is invalid | Preserve those files and restore the original summary, or choose fresh output and report directories. |
+| Summary declares different output directories | Use the matching `--output-dir` and `--report-dir`, or choose fresh destinations. |
 | File is open, access is denied, or the disk is full | Close the file, check permissions/free space, or select another output directory. |
 
-Successfully processing a CSV returns `0`, including runs that skip some or all trades. Review the summary and report to distinguish a complete trade pool from a partial one. Output files are staged and backed up before replacement; ordinary write failures roll back changed files. If restoration itself fails, the friendly error identifies the retained backup directory for manual recovery.
+Successfully processing a CSV returns `0`, including runs that skip some or all trades. Review the summary and report to distinguish a complete trade pool from a partial one. Output files are staged beside their destinations and backed up before replacement, including when directories are on different drives. Ordinary write failures roll back changed files across both output directories and any legacy layout being migrated. If restoration itself fails, the friendly error identifies the retained backup directories for manual recovery.
 
 ## Source of truth: amountRange
 
@@ -178,6 +182,6 @@ The [wiki](https://www.spacecatcode.co.uk/pages/wiki/CVT/trade-item-object.html)
 python -m unittest discover -s scripts -p test_generate_villager_trades.py -v
 ```
 
-The focused suite covers conversion, diagnostics, dependency errors, plain-text summary formatting, migration from JSON summaries, deterministic generation, output ownership, stale-file cleanup, and rollback. Its original-CSV integration case is skipped if that CSV or registry snapshot is absent; the remaining tests create their own temporary dependencies.
+The focused suite covers conversion, diagnostics, dependency errors, separate JSON/report destinations, plain-text summary formatting, migration from legacy generated folders and JSON summaries, deterministic generation, output ownership, stale-file cleanup, and rollback across directories. Its original-CSV integration case is skipped if that CSV or registry snapshot is absent; the remaining tests create their own temporary dependencies.
 
 Verified original snapshot on 2026-12-05: **325 rows = 129 generated trades + 96 skipped trades + 100 ignored scaffolds**, with 13 profession configs and 159 individual diagnostics. In-game verification remains pending.

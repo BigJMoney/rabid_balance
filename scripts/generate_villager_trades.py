@@ -25,11 +25,12 @@ from typing import Callable
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ITEM_IDS = PROJECT_ROOT / "docs" / "loot_docs" / "minecraft_item_ids.json"
-DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "docs" / "trade" / "generated"
+DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "config" / "custom_trades"
+DEFAULT_REPORT_DIR = PROJECT_ROOT / "docs" / "trade"
 GENERATOR_NAME = "generate_villager_trades"
 VERSION = "1.0"
 CVT_SOURCE_COMMIT = "5e4668190fef4477332045607cc675404157d083"
-CONFIG_DIR = "custom villager trades"
+LEGACY_CONFIG_DIR = "custom villager trades"
 SUMMARY_FILENAME = "summary.txt"
 LEGACY_SUMMARY_FILENAME = "summary.json"
 GENERATED_FILES_SECTION = "generated files:"
@@ -59,14 +60,33 @@ METADATA_ITEMS = {
     "minecraft:tipped_arrow": "arrow effects",
     "minecraft:filled_map": "explorer map data",
 }
-ALLOWED_OUTPUTS = frozenset(
-    {f"{CONFIG_DIR}/{profession}.json" for profession in PROFESSIONS}
-    | {"skipped_rows.csv", SUMMARY_FILENAME, LEGACY_SUMMARY_FILENAME}
-)
+CONFIG_FILENAMES = frozenset(f"{profession}.json" for profession in PROFESSIONS)
+REPORT_FILENAMES = frozenset({"skipped_rows.csv", SUMMARY_FILENAME, LEGACY_SUMMARY_FILENAME})
+LEGACY_OUTPUTS = frozenset({f"{LEGACY_CONFIG_DIR}/{name}" for name in CONFIG_FILENAMES} | REPORT_FILENAMES)
+ALLOWED_OUTPUTS = CONFIG_FILENAMES | REPORT_FILENAMES | LEGACY_OUTPUTS
 
 
 class GenerationError(Exception):
     """An actionable user-facing failure, without a Python traceback."""
+
+
+@dataclass(frozen=True)
+class OutputLayout:
+    config_dir: Path
+    report_dir: Path
+
+    def destination(self, filename: str) -> Path:
+        if filename in CONFIG_FILENAMES:
+            return checked_destination(self.config_dir, filename)
+        if filename in REPORT_FILENAMES:
+            return checked_destination(self.report_dir, filename)
+        raise GenerationError(f"Unknown output filename {filename!r}. Restore the summary or choose a fresh --report-dir.")
+
+
+@dataclass
+class OutputOwnership:
+    files: set[Path]
+    legacy_root: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -291,7 +311,7 @@ def convert_csv(path: Path, registry: set[str], max_trades: int) -> tuple[dict, 
 
 def checked_destination(root: Path, relative: str) -> Path:
     if relative not in ALLOWED_OUTPUTS:
-        raise GenerationError(f"The output summary lists an unsafe or unknown filename {relative!r}. Restore the summary or choose a fresh --output-dir.")
+        raise GenerationError(f"The output summary lists an unsafe or unknown filename {relative!r}. Restore the summary or choose a fresh --report-dir.")
     destination = root / relative
     for part in (root, *destination.relative_to(root).parents, destination):
         # relative parents above are checked as absolute paths below.
@@ -299,23 +319,31 @@ def checked_destination(root: Path, relative: str) -> Path:
         if candidate.exists() or candidate.is_symlink():
             attributes = candidate.lstat()
             if candidate.is_symlink() or getattr(attributes, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                raise GenerationError(f"Output path '{candidate}' is a link or junction. Choose a regular directory with --output-dir.")
+                raise GenerationError(f"Output path '{candidate}' is a link or junction. Choose regular directories with --output-dir and --report-dir.")
     if destination.exists() and not destination.is_file():
-        raise GenerationError(f"Output path '{destination}' is not a regular file. Move it or choose another --output-dir.")
-    return destination
+        raise GenerationError(f"Output path '{destination}' is not a regular file. Move it or choose another output/report directory.")
+    return destination.resolve()
 
 
-def previous_outputs(root: Path) -> set[str]:
-    summary_path = checked_destination(root, SUMMARY_FILENAME)
-    legacy = False
-    if not summary_path.exists():
-        summary_path = checked_destination(root, LEGACY_SUMMARY_FILENAME)
-        if not summary_path.exists():
-            return set()
-        legacy = True
+def previous_outputs(layout: OutputLayout) -> OutputOwnership:
+    # Prefer the current reports, then recognize the former generated/ layout.
+    summary_path = None
+    root = layout.report_dir
+    for candidate_root in (layout.report_dir, layout.report_dir / "generated"):
+        for filename in (SUMMARY_FILENAME, LEGACY_SUMMARY_FILENAME):
+            candidate = checked_destination(candidate_root, filename)
+            if candidate.exists():
+                summary_path, root = candidate, candidate_root
+                break
+        if summary_path is not None:
+            break
+    if summary_path is None:
+        return OutputOwnership(set())
+    legacy_json = summary_path.name == LEGACY_SUMMARY_FILENAME
+    split_layout = False
     try:
         contents = summary_path.read_text(encoding="utf-8-sig")
-        if legacy:
+        if legacy_json:
             summary = json.loads(contents)
             belongs_to_generator = isinstance(summary, dict) and summary.get("generator") == GENERATOR_NAME
             filenames = summary.get("generated_files") if belongs_to_generator else None
@@ -327,105 +355,139 @@ def previous_outputs(root: Path) -> set[str]:
                 entries = [line for line in lines[lines.index(GENERATED_FILES_SECTION) + 1:] if line]
                 if all(line.startswith("  ") for line in entries):
                     filenames = [line[2:] for line in entries]
+            split_layout = any(line.startswith(("trade config directory:", "reports directory:")) for line in lines)
+            if split_layout:
+                for label, directory in (("trade config directory:", layout.config_dir), ("reports directory:", layout.report_dir)):
+                    declarations = [line for line in lines if line.startswith(label)]
+                    expected = f"{label} {single_line(directory.resolve())}"
+                    if declarations != [expected] or root.resolve() != layout.report_dir.resolve():
+                        raise GenerationError(
+                            f"Output summary '{summary_path}' describes different output directories. "
+                            "Use its matching --output-dir and --report-dir, or choose a fresh report directory."
+                        )
     except (OSError, ValueError, UnicodeError, RecursionError) as error:
-        raise GenerationError(f"Cannot read output ownership from '{summary_path}': {error}. Restore it or choose a fresh --output-dir.") from error
+        raise GenerationError(f"Cannot read output ownership from '{summary_path}': {error}. Restore it or choose a fresh --report-dir.") from error
     if not belongs_to_generator:
-        raise GenerationError(f"Existing '{summary_path}' does not belong to this generator. Choose a fresh --output-dir to preserve unrelated files.")
+        raise GenerationError(f"Existing '{summary_path}' does not belong to this generator. Choose a fresh --report-dir to preserve unrelated files.")
     if (
         not isinstance(filenames, list)
         or not all(isinstance(name, str) for name in filenames)
         or summary_path.name not in filenames
     ):
-        raise GenerationError(f"The ownership list in '{summary_path}' is invalid. Restore it or choose a fresh --output-dir.")
+        raise GenerationError(f"The ownership list in '{summary_path}' is invalid. Restore it or choose a fresh --report-dir.")
     try:
-        for filename in filenames:
-            checked_destination(root, filename)
+        if split_layout:
+            owned = {layout.destination(filename) for filename in filenames}
+        else:
+            owned = set()
+            for filename in filenames:
+                if filename not in LEGACY_OUTPUTS:
+                    raise GenerationError(f"Unknown legacy output filename {filename!r}.")
+                owned.add(checked_destination(root, filename))
     except GenerationError as error:
         raise GenerationError(f"Cannot use output ownership from '{summary_path}': {error}") from error
-    return set(filenames)
+    return OutputOwnership(owned, None if split_layout else root.resolve())
 
 
-def write_outputs(root: Path, payloads: dict[str, bytes], protected: set[Path]) -> None:
+def write_outputs(layout: OutputLayout, payloads: dict[str, bytes], protected: set[Path]) -> None:
     """Stage and back up all owned files before replacement; roll back ordinary I/O failures."""
-    stage: Path | None = None
+    stages: dict[Path, Path] = {}
     keep_backups = False
     try:
-        owned = previous_outputs(root)
-        destinations = {name: checked_destination(root, name) for name in owned | payloads.keys()}
-        for name, path in destinations.items():
+        ownership = previous_outputs(layout)
+        owned = ownership.files
+        destinations = {layout.destination(name): payload for name, payload in payloads.items()}
+        summary_path = layout.destination(SUMMARY_FILENAME)
+        for path in owned | destinations.keys():
             if path.resolve() in protected:
-                raise GenerationError(f"Output '{path}' would replace an input file. Choose another --output-dir.")
-            if name in payloads and path.exists() and name not in owned:
-                raise GenerationError(f"Output '{path}' already exists and is not recorded as generator-owned. Choose another --output-dir or move the file.")
-        root.parent.mkdir(parents=True, exist_ok=True)
-        stage = Path(tempfile.mkdtemp(prefix=".cvt-stage-", dir=root.parent)).resolve()
-        for name, payload in payloads.items():
-            staged = stage / "new" / name
-            staged.parent.mkdir(parents=True, exist_ok=True)
+                raise GenerationError(f"Output '{path}' would replace an input file. Choose another output/report directory.")
+            if path in destinations and path.exists() and path not in owned:
+                raise GenerationError(f"Output '{path}' already exists and is not recorded as generator-owned. Choose another output/report directory or move the file.")
+        # Stage beside each destination, so atomic replacement also works across drives.
+        for parent in sorted({path.parent for path in destinations} | {path.parent for path in owned if path.exists()}):
+            parent.mkdir(parents=True, exist_ok=True)
+            stages[parent] = Path(tempfile.mkdtemp(prefix=".cvt-stage-", dir=parent)).resolve()
+        staged_files = {}
+        for path, payload in destinations.items():
+            staged = stages[path.parent] / "new" / path.name
+            staged.parent.mkdir(exist_ok=True)
             staged.write_bytes(payload)
-        backups: dict[str, Path] = {}
-        for name, path in destinations.items():
+            staged_files[path] = staged
+        backups: dict[Path, Path] = {}
+        for path in sorted(owned | destinations.keys()):
             if path.exists():
-                backup = stage / "old" / name
-                backup.parent.mkdir(parents=True, exist_ok=True)
+                backup = stages[path.parent] / "old" / path.name
+                backup.parent.mkdir(exist_ok=True)
                 shutil.copy2(path, backup)
-                backups[name] = backup
-        changed: list[str] = []
+                backups[path] = backup
+        changed: list[Path] = []
         try:
             # The ownership summary is the final commit, after all other writes/removals.
-            for name in sorted(payloads.keys() - {SUMMARY_FILENAME}):
-                path = destinations[name]
-                path.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(stage / "new" / name, path)
-                changed.append(name)
-            for name in sorted(owned - payloads.keys()):
-                if destinations[name].exists():
-                    destinations[name].unlink()
-                    changed.append(name)
-            os.replace(stage / "new" / SUMMARY_FILENAME, destinations[SUMMARY_FILENAME])
-            changed.append(SUMMARY_FILENAME)
+            for path in sorted(destinations.keys() - {summary_path}):
+                os.replace(staged_files[path], path)
+                changed.append(path)
+            for path in sorted(owned - destinations.keys()):
+                if path.exists():
+                    path.unlink()
+                    changed.append(path)
+            os.replace(staged_files[summary_path], summary_path)
+            changed.append(summary_path)
         except OSError as error:
             restoration_errors = []
-            for name in reversed(changed):
+            for path in reversed(changed):
                 try:
-                    if name in backups:
-                        os.replace(backups[name], destinations[name])
+                    if path in backups:
+                        os.replace(backups[path], path)
                     else:
-                        destinations[name].unlink(missing_ok=True)
+                        path.unlink(missing_ok=True)
                 except OSError as restoration_error:
                     restoration_errors.append(str(restoration_error))
             if restoration_errors:
                 keep_backups = True
                 raise GenerationError(
-                    f"Could not finish writing '{root}' ({error}), and some files could not be restored. "
-                    f"Original backups remain in '{stage / 'old'}'. Check permissions and restore them before rerunning."
+                    f"Could not finish writing outputs ({error}), and some files could not be restored. "
+                    f"Original backups remain in: {', '.join(str(stage / 'old') for stage in stages.values())}. "
+                    "Check permissions and restore them before rerunning."
                 ) from error
             raise GenerationError(
-                f"Could not write output files in '{root}' ({error}). Existing output files were restored. "
-                "Check write permissions, free space, and whether files are open in another application, or choose another --output-dir."
+                f"Could not write trade configs in '{layout.config_dir}' and reports in '{layout.report_dir}' ({error}). "
+                "Existing output files were restored. Check write permissions, free space, and whether files are open "
+                "in another application, or choose different --output-dir / --report-dir values."
             ) from error
     except OSError as error:
         raise GenerationError(
-            f"Cannot prepare output directory '{root}' ({error}). Check write permissions and free space, "
-            "or choose another --output-dir; existing output files were not changed."
+            f"Cannot prepare trade configs in '{layout.config_dir}' and reports in '{layout.report_dir}' ({error}). "
+            "Check write permissions and free space, or choose different --output-dir / --report-dir values; "
+            "existing output files were not changed."
         ) from error
     finally:
-        if stage is not None and not keep_backups:
-            # Only recursively remove the verified temporary directory created above.
-            if stage.parent == root.parent.resolve() and stage.name.startswith(".cvt-stage-"):
-                shutil.rmtree(stage, ignore_errors=True)
+        if not keep_backups:
+            for parent, stage in stages.items():
+                # Only recursively remove each verified temporary directory created above.
+                if stage.parent == parent.resolve() and stage.name.startswith(".cvt-stage-"):
+                    shutil.rmtree(stage, ignore_errors=True)
+    if ownership.legacy_root is not None:
+        # rmdir removes empty directories only; unrelated legacy files are preserved.
+        for directory in (ownership.legacy_root / LEGACY_CONFIG_DIR, ownership.legacy_root):
+            try:
+                attributes = directory.lstat()
+                if not directory.is_symlink() and not getattr(attributes, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                    directory.rmdir()
+            except OSError:
+                pass
 
 
 def json_bytes(value: object) -> bytes:
     return (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
 
 
+def single_line(value: object) -> str:
+    return str(value).replace("\r", "\\r").replace("\n", "\\n")
+
+
 def summary_text(summary: dict) -> str:
     """Render a readable report; its final filename list also preserves output ownership."""
     counts = summary["counts"]
-
-    def single_line(value: object) -> str:
-        return str(value).replace("\r", "\\r").replace("\n", "\\n")
 
     lines = [
         f"generator: {summary['generator']}",
@@ -433,6 +495,8 @@ def summary_text(summary: dict) -> str:
         f"cvt source commit: {summary['cvt_source_commit']}",
         f"input csv: {single_line(summary['csv'])}",
         f"item registry: {single_line(summary['item_ids'])}",
+        f"trade config directory: {single_line(summary['output_dir'])}",
+        f"reports directory: {single_line(summary['report_dir'])}",
         f"max trades per level: {summary['max_trades']}",
         f"total rows: {counts['input_rows']}",
         f"generated trades: {counts['generated_trades']}",
@@ -457,14 +521,18 @@ def generate(
     item_ids_path: Path = DEFAULT_ITEM_IDS,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     max_trades: int = 2,
+    report_dir: Path = DEFAULT_REPORT_DIR,
 ) -> dict:
     if isinstance(max_trades, bool) or not isinstance(max_trades, int) or not 1 <= max_trades <= INTEGER_MAX:
         raise GenerationError(f"--max-trades must be a whole number from 1 to {INTEGER_MAX}.")
-    csv_path, item_ids_path, output_dir = (Path(path).absolute() for path in (csv_path, item_ids_path, output_dir))
+    csv_path, item_ids_path, output_dir, report_dir = (
+        Path(path).absolute() for path in (csv_path, item_ids_path, output_dir, report_dir)
+    )
+    layout = OutputLayout(output_dir, report_dir)
     registry = load_item_ids(item_ids_path)
     configs, issues, counts = convert_csv(csv_path, registry, max_trades)
     payloads = {
-        f"{CONFIG_DIR}/{profession.split(':', 1)[1]}.json": json_bytes(configs[profession])
+        f"{profession.split(':', 1)[1]}.json": json_bytes(configs[profession])
         for profession in sorted(configs)
     }
     report = io.StringIO(newline="")
@@ -478,6 +546,8 @@ def generate(
         "cvt_source_commit": CVT_SOURCE_COMMIT,
         "csv": str(csv_path.resolve()),
         "item_ids": str(item_ids_path.resolve()),
+        "output_dir": str(output_dir.resolve()),
+        "report_dir": str(report_dir.resolve()),
         "max_trades": max_trades,
         "counts": {**counts, "professions": len(configs), "issues": len(issues)},
         "issues_by_code": dict(sorted(Counter(issue.reason_code for issue in issues).items())),
@@ -485,7 +555,7 @@ def generate(
         "generated_files": sorted([*payloads, SUMMARY_FILENAME]),
     }
     payloads[SUMMARY_FILENAME] = summary_text(summary).encode("utf-8")
-    write_outputs(output_dir, payloads, {csv_path.resolve(), item_ids_path.resolve()})
+    write_outputs(layout, payloads, {csv_path.resolve(), item_ids_path.resolve()})
     return summary
 
 
@@ -499,11 +569,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--csv", type=Path, required=True, help="Input trade CSV (UTF-8, optional BOM).")
     parser.add_argument("--item-ids", type=Path, default=DEFAULT_ITEM_IDS, help=f"Required item ID JSON export (default: {DEFAULT_ITEM_IDS}).")
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help=f"Generated configs and reports (default: {DEFAULT_OUTPUT_DIR}).")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help=f"Trade JSON destination (default: {DEFAULT_OUTPUT_DIR}).")
+    parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR, help=f"Summary and skipped-row report destination (default: {DEFAULT_REPORT_DIR}).")
     parser.add_argument("--max-trades", type=positive_integer, default=2, help="Trades selected per villager level (default: 2).")
     args = parser.parse_args(argv)
     try:
-        summary = generate(args.csv, args.item_ids, args.output_dir, args.max_trades)
+        summary = generate(args.csv, args.item_ids, args.output_dir, args.max_trades, args.report_dir)
     except GenerationError as error:
         # Backslash escaping keeps diagnostics readable on legacy Windows consoles.
         message = f"Error: {error}\n"
@@ -512,9 +583,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     counts = summary["counts"]
     print(f"Generated {counts['generated_trades']} trades across {counts['professions']} professions; skipped {counts['skipped_rows']} rows; ignored {counts['ignored_rows']} empty scaffolds/rows.")
-    destination = str(args.output_dir.absolute())
     encoding = sys.stdout.encoding or "utf-8"
-    print(f"Outputs: {destination}".encode(encoding, errors="backslashreplace").decode(encoding))
+    for label, directory in (("Trade JSONs", args.output_dir), ("Reports", args.report_dir)):
+        print(f"{label}: {directory.absolute()}".encode(encoding, errors="backslashreplace").decode(encoding))
     print(f"See skipped_rows.csv for all issues and {SUMMARY_FILENAME} for counts and generated filenames.")
     return 0
 
