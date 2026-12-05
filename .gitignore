@@ -1,6 +1,8 @@
 /libs/
 /sourcelibs/ignore/
 /docs/loot_docs/_tmp_debug/
+/docs/trade/*.csv
+/docs/trade/summary.txt
 /scripts/__pycache__/
 /%TEMP%/
 

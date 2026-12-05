@@ -1,4 +1,6 @@
 ﻿csv_row,profession,trade_level,field,original_value,reason_code,explanation
+21,butcher,1,request,12 raw_cod,unknown_item,Item 'minecraft:raw_cod' is absent from the supplied registry; correct the CSV or refresh the registry.
+23,butcher,1,request,12 raw_salmon,unknown_item,Item 'minecraft:raw_salmon' is absent from the supplied registry; correct the CSV or refresh the registry.
 25,armorer,5,offer,1 enchanted_diamond_leggings,unknown_item,Item 'minecraft:enchanted_diamond_leggings' is absent from the supplied registry; correct the CSV or refresh the registry.
 25,armorer,5,offer,1 enchanted_diamond_leggings,unsupported_feature,"'minecraft:enchanted_diamond_leggings' requires enchantments, which v1 does not generate."
 26,armorer,5,offer,1 enchanted_diamond_boots,unknown_item,Item 'minecraft:enchanted_diamond_boots' is absent from the supplied registry; correct the CSV or refresh the registry.
@@ -7,18 +9,12 @@
 27,armorer,5,offer,1 enchanted_diamond_helmet,unsupported_feature,"'minecraft:enchanted_diamond_helmet' requires enchantments, which v1 does not generate."
 28,armorer,5,offer,1 enchanted_diamond_chestplate,unknown_item,Item 'minecraft:enchanted_diamond_chestplate' is absent from the supplied registry; correct the CSV or refresh the registry.
 28,armorer,5,offer,1 enchanted_diamond_chestplate,unsupported_feature,"'minecraft:enchanted_diamond_chestplate' requires enchantments, which v1 does not generate."
-29,butcher,1,request,12 raw_cod,unknown_item,Item 'minecraft:raw_cod' is absent from the supplied registry; correct the CSV or refresh the registry.
-30,butcher,1,request,12 raw_salmon,unknown_item,Item 'minecraft:raw_salmon' is absent from the supplied registry; correct the CSV or refresh the registry.
 31,butcher,1,request,15 raw_rabbit,unknown_item,Item 'minecraft:raw_rabbit' is absent from the supplied registry; correct the CSV or refresh the registry.
 32,butcher,2,request,18 raw_chicken,unknown_item,Item 'minecraft:raw_chicken' is absent from the supplied registry; correct the CSV or refresh the registry.
 33,butcher,2,request,14 raw_porkchop,unknown_item,Item 'minecraft:raw_porkchop' is absent from the supplied registry; correct the CSV or refresh the registry.
-37,butcher,3,offer,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+37,butcher,4,offer,9 lamb_chop,unknown_item,Item 'minecraft:lamb_chop' is absent from the supplied registry; correct the CSV or refresh the registry.
 38,butcher,3,request,20 raw_mutton,unknown_item,Item 'minecraft:raw_mutton' is absent from the supplied registry; correct the CSV or refresh the registry.
 39,butcher,3,request,20 raw_beef,unknown_item,Item 'minecraft:raw_beef' is absent from the supplied registry; correct the CSV or refresh the registry.
-41,butcher,4,offer,9 lamb_chop,unknown_item,Item 'minecraft:lamb_chop' is absent from the supplied registry; correct the CSV or refresh the registry.
-43,butcher,5,offer,9 steak,unknown_item,Item 'minecraft:steak' is absent from the supplied registry; correct the CSV or refresh the registry.
-47,cartographer,2,request,1 spelunkery:chalk,unknown_item,Item 'spelunkery:chalk' is absent from the supplied registry; correct the CSV or refresh the registry.
-47,cartographer,2,offer,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
 50,cartographer,3,offer,1 woodland_explorer_map,unknown_item,Item 'minecraft:woodland_explorer_map' is absent from the supplied registry; correct the CSV or refresh the registry.
 50,cartographer,3,offer,1 woodland_explorer_map,unsupported_feature,"'minecraft:woodland_explorer_map' requires explorer maps, which v1 does not generate."
 52,cartographer,4,request,empty_map,unknown_item,Item 'minecraft:empty_map' is absent from the supplied registry; correct the CSV or refresh the registry.
@@ -27,11 +23,7 @@
 55,cartographer,5,offer,1 trial_explorer_map,unknown_item,Item 'minecraft:trial_explorer_map' is absent from the supplied registry; correct the CSV or refresh the registry.
 55,cartographer,5,offer,1 trial_explorer_map,unsupported_feature,"'minecraft:trial_explorer_map' requires explorer maps, which v1 does not generate."
 57,cleric,1,offer,4 redstone_dust,unknown_item,Item 'minecraft:redstone_dust' is absent from the supplied registry; correct the CSV or refresh the registry.
-60,cleric,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-60,cleric,3,offer,weak_potion,unknown_item,Item 'minecraft:weak_potion' is absent from the supplied registry; correct the CSV or refresh the registry.
 61,cleric,3,request,6 rabbit's_foot,malformed_item,"Cannot parse ""6 rabbit's_foot""; use an item ID with an optional positive quantity or range."
-65,cleric,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-65,cleric,5,offer,potion,unsupported_feature,"'minecraft:potion' requires potion effects, which v1 does not generate."
 67,cleric,5,offer,2 bottle_o' enchanting,malformed_item,"Cannot parse ""2 bottle_o' enchanting""; use an item ID with an optional positive quantity or range."
 67,cleric,5,offer,2 bottle_o' enchanting,unknown_item,Item 'minecraft:enchanting' is absent from the supplied registry; correct the CSV or refresh the registry.
 68,farmer,1,request,48 wheat_seed,unknown_item,Item 'minecraft:wheat_seed' is absent from the supplied registry; correct the CSV or refresh the registry.
@@ -48,113 +40,117 @@
 83,farmer,4,offer,3 suspicious_stew (saturation),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
 83,farmer,4,offer,3 suspicious_stew (saturation),unsupported_feature,"'minecraft:suspicious_stew' requires stew effects, which v1 does not generate."
 84,farmer,5,offer,3 golden_carrots,unknown_item,Item 'minecraft:golden_carrots' is absent from the supplied registry; correct the CSV or refresh the registry.
-85,fisherman,1,request,? alexsmobs:maggot,malformed_item,Cannot parse '? alexsmobs:maggot'; use an item ID with an optional positive quantity or range.
-88,fisherman,2,offer,8 raw_cod,unknown_item,Item 'minecraft:raw_cod' is absent from the supplied registry; correct the CSV or refresh the registry.
-89,fisherman,2,offer,1 emerald + 6 raw_cod,multiple_outputs,A trade can give only one output stack; '+' cannot combine outputs.
-89,fisherman,2,offer,1 emerald + 6 raw_cod,unknown_item,Item 'minecraft:raw_cod' is absent from the supplied registry; correct the CSV or refresh the registry.
-90,fisherman,3,offer,8 raw_salmon,unknown_item,Item 'minecraft:raw_salmon' is absent from the supplied registry; correct the CSV or refresh the registry.
-91,fisherman,3,offer,1 emerald + 6 raw_salmon,multiple_outputs,A trade can give only one output stack; '+' cannot combine outputs.
-91,fisherman,3,offer,1 emerald + 6 raw_salmon,unknown_item,Item 'minecraft:raw_salmon' is absent from the supplied registry; correct the CSV or refresh the registry.
-92,fisherman,3,request,4 boat (one_of 5 types),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-92,fisherman,3,request,4 boat (one_of 5 types),unknown_item,Item 'minecraft:boat' is absent from the supplied registry; correct the CSV or refresh the registry.
-94,fisherman,4,offer,2 puffer_fish,unknown_item,Item 'minecraft:puffer_fish' is absent from the supplied registry; correct the CSV or refresh the registry.
-95,fisherman,5,offer,1 enchanted_fishing_rod,unknown_item,Item 'minecraft:enchanted_fishing_rod' is absent from the supplied registry; correct the CSV or refresh the registry.
-95,fisherman,5,offer,1 enchanted_fishing_rod,unsupported_feature,"'minecraft:enchanted_fishing_rod' requires enchantments, which v1 does not generate."
+89,fisherman,5,offer,1 enchanted_fishing_rod,unknown_item,Item 'minecraft:enchanted_fishing_rod' is absent from the supplied registry; correct the CSV or refresh the registry.
+89,fisherman,5,offer,1 enchanted_fishing_rod,unsupported_feature,"'minecraft:enchanted_fishing_rod' requires enchantments, which v1 does not generate."
+91,fisherman,3,request,4 boat (one_of 5 types),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+91,fisherman,3,request,4 boat (one_of 5 types),unknown_item,Item 'minecraft:boat' is absent from the supplied registry; correct the CSV or refresh the registry.
+102,fletcher,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+102,fletcher,5,offer,1 enchanted_bow,unknown_item,Item 'minecraft:enchanted_bow' is absent from the supplied registry; correct the CSV or refresh the registry.
+102,fletcher,5,offer,1 enchanted_bow,unsupported_feature,"'minecraft:enchanted_bow' requires enchantments, which v1 does not generate."
+104,fletcher,5,offer,4 tipped_arrow,unsupported_feature,"'minecraft:tipped_arrow' requires arrow effects, which v1 does not generate."
 105,fletcher,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-105,fletcher,5,offer,1 enchanted_bow,unknown_item,Item 'minecraft:enchanted_bow' is absent from the supplied registry; correct the CSV or refresh the registry.
-105,fletcher,5,offer,1 enchanted_bow,unsupported_feature,"'minecraft:enchanted_bow' requires enchantments, which v1 does not generate."
-106,fletcher,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-106,fletcher,5,offer,1 enchanted_crossbow,unknown_item,Item 'minecraft:enchanted_crossbow' is absent from the supplied registry; correct the CSV or refresh the registry.
-106,fletcher,5,offer,1 enchanted_crossbow,unsupported_feature,"'minecraft:enchanted_crossbow' requires enchantments, which v1 does not generate."
-107,fletcher,5,offer,4 tipped_arrow,unsupported_feature,"'minecraft:tipped_arrow' requires arrow effects, which v1 does not generate."
-108,leatherworker,1,offer,1 leather_pants,unknown_item,Item 'minecraft:leather_pants' is absent from the supplied registry; correct the CSV or refresh the registry.
-109,leatherworker,1,offer,1 leather_tunic,unknown_item,Item 'minecraft:leather_tunic' is absent from the supplied registry; correct the CSV or refresh the registry.
-110,leatherworker,1,offer,1 leather_cap,unknown_item,Item 'minecraft:leather_cap' is absent from the supplied registry; correct the CSV or refresh the registry.
-116,leatherworker,3,offer,1 dyed_leather_pants,unknown_item,Item 'minecraft:dyed_leather_pants' is absent from the supplied registry; correct the CSV or refresh the registry.
-116,leatherworker,3,offer,1 dyed_leather_pants,unsupported_feature,"'minecraft:dyed_leather_pants' requires dyed equipment, which v1 does not generate."
-117,leatherworker,3,offer,1 dyed_leather_boots,unknown_item,Item 'minecraft:dyed_leather_boots' is absent from the supplied registry; correct the CSV or refresh the registry.
-117,leatherworker,3,offer,1 dyed_leather_boots,unsupported_feature,"'minecraft:dyed_leather_boots' requires dyed equipment, which v1 does not generate."
-118,leatherworker,3,offer,1 dyed_leather_helmet,unknown_item,Item 'minecraft:dyed_leather_helmet' is absent from the supplied registry; correct the CSV or refresh the registry.
-118,leatherworker,3,offer,1 dyed_leather_helmet,unsupported_feature,"'minecraft:dyed_leather_helmet' requires dyed equipment, which v1 does not generate."
-119,leatherworker,3,offer,1 dyed_leather_tunic,unknown_item,Item 'minecraft:dyed_leather_tunic' is absent from the supplied registry; correct the CSV or refresh the registry.
-119,leatherworker,3,offer,1 dyed_leather_tunic,unsupported_feature,"'minecraft:dyed_leather_tunic' requires dyed equipment, which v1 does not generate."
-120,leatherworker,3,offer,1 dyed_leather_horse_armor,unknown_item,Item 'minecraft:dyed_leather_horse_armor' is absent from the supplied registry; correct the CSV or refresh the registry.
-120,leatherworker,3,offer,1 dyed_leather_horse_armor,unsupported_feature,"'minecraft:dyed_leather_horse_armor' requires dyed equipment, which v1 does not generate."
-122,leatherworker,4,offer,2 dye (all_colors),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-122,leatherworker,4,offer,2 dye (all_colors),unknown_item,Item 'minecraft:dye' is absent from the supplied registry; correct the CSV or refresh the registry.
-123,leatherworker,4,offer,4 dye (2x2 pair_pack),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-123,leatherworker,4,offer,4 dye (2x2 pair_pack),unknown_item,Item 'minecraft:dye' is absent from the supplied registry; correct the CSV or refresh the registry.
-124,leatherworker,4,request,3 scute,unknown_item,Item 'minecraft:scute' is absent from the supplied registry; correct the CSV or refresh the registry.
-125,leatherworker,5,offer,enchanted_leather_helmet,unknown_item,Item 'minecraft:enchanted_leather_helmet' is absent from the supplied registry; correct the CSV or refresh the registry.
-125,leatherworker,5,offer,enchanted_leather_helmet,unsupported_feature,"'minecraft:enchanted_leather_helmet' requires enchantments, which v1 does not generate."
-126,leatherworker,5,offer,enchanted_leather_chestplate,unknown_item,Item 'minecraft:enchanted_leather_chestplate' is absent from the supplied registry; correct the CSV or refresh the registry.
-126,leatherworker,5,offer,enchanted_leather_chestplate,unsupported_feature,"'minecraft:enchanted_leather_chestplate' requires enchantments, which v1 does not generate."
-127,leatherworker,5,offer,enchanted_leather_leggings,unknown_item,Item 'minecraft:enchanted_leather_leggings' is absent from the supplied registry; correct the CSV or refresh the registry.
-127,leatherworker,5,offer,enchanted_leather_leggings,unsupported_feature,"'minecraft:enchanted_leather_leggings' requires enchantments, which v1 does not generate."
-128,leatherworker,5,offer,enchanted_leather_boots,unknown_item,Item 'minecraft:enchanted_leather_boots' is absent from the supplied registry; correct the CSV or refresh the registry.
-128,leatherworker,5,offer,enchanted_leather_boots,unsupported_feature,"'minecraft:enchanted_leather_boots' requires enchantments, which v1 does not generate."
-132,librarian,2,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
-134,librarian,3,request,1 iron_lantern,unknown_item,Item 'minecraft:iron_lantern' is absent from the supplied registry; correct the CSV or refresh the registry.
-137,librarian,3,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
-138,librarian,4,request,3 book_and_quill,unknown_item,Item 'minecraft:book_and_quill' is absent from the supplied registry; correct the CSV or refresh the registry.
-139,librarian,4,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
-140,librarian,5,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
-151,mason,4,request,12 nether_quartz,unknown_item,Item 'minecraft:nether_quartz' is absent from the supplied registry; correct the CSV or refresh the registry.
-152,mason,4,offer,5 terracotta (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-153,mason,4,offer,3 glazed_terracotta (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-153,mason,4,offer,3 glazed_terracotta (any_color),unknown_item,Item 'minecraft:glazed_terracotta' is absent from the supplied registry; correct the CSV or refresh the registry.
-155,mason,5,offer,5 block_of_quartz,unknown_item,Item 'minecraft:block_of_quartz' is absent from the supplied registry; correct the CSV or refresh the registry.
-160,shepherd,1,offer,2 bed,unknown_item,Item 'minecraft:bed' is absent from the supplied registry; correct the CSV or refresh the registry.
-161,shepherd,2,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-161,shepherd,2,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
-167,shepherd,2,offer,2 banner,unknown_item,Item 'minecraft:banner' is absent from the supplied registry; correct the CSV or refresh the registry.
-168,shepherd,3,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-168,shepherd,3,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
-170,shepherd,3,offer,9 wool (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-170,shepherd,3,offer,9 wool (any_color),unknown_item,Item 'minecraft:wool' is absent from the supplied registry; correct the CSV or refresh the registry.
-171,shepherd,3,offer,11 carpet (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-171,shepherd,3,offer,11 carpet (any_color),unknown_item,Item 'minecraft:carpet' is absent from the supplied registry; correct the CSV or refresh the registry.
-177,shepherd,4,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-177,shepherd,4,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
-184,shepherd,5,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
-184,shepherd,5,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
-190,toolsmith,1,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+105,fletcher,5,offer,1 enchanted_crossbow,unknown_item,Item 'minecraft:enchanted_crossbow' is absent from the supplied registry; correct the CSV or refresh the registry.
+105,fletcher,5,offer,1 enchanted_crossbow,unsupported_feature,"'minecraft:enchanted_crossbow' requires enchantments, which v1 does not generate."
+107,leatherworker,1,offer,1 leather_pants,unknown_item,Item 'minecraft:leather_pants' is absent from the supplied registry; correct the CSV or refresh the registry.
+109,leatherworker,1,offer,1 leather_cap,unknown_item,Item 'minecraft:leather_cap' is absent from the supplied registry; correct the CSV or refresh the registry.
+111,leatherworker,4,request,3 scute,unknown_item,Item 'minecraft:scute' is absent from the supplied registry; correct the CSV or refresh the registry.
+112,leatherworker,3,offer,1 dyed_leather_boots,unknown_item,Item 'minecraft:dyed_leather_boots' is absent from the supplied registry; correct the CSV or refresh the registry.
+112,leatherworker,3,offer,1 dyed_leather_boots,unsupported_feature,"'minecraft:dyed_leather_boots' requires dyed equipment, which v1 does not generate."
+113,leatherworker,1,offer,1 leather_tunic,unknown_item,Item 'minecraft:leather_tunic' is absent from the supplied registry; correct the CSV or refresh the registry.
+116,leatherworker,3,offer,1 dyed_leather_helmet,unknown_item,Item 'minecraft:dyed_leather_helmet' is absent from the supplied registry; correct the CSV or refresh the registry.
+116,leatherworker,3,offer,1 dyed_leather_helmet,unsupported_feature,"'minecraft:dyed_leather_helmet' requires dyed equipment, which v1 does not generate."
+117,leatherworker,3,offer,1 dyed_leather_tunic,unknown_item,Item 'minecraft:dyed_leather_tunic' is absent from the supplied registry; correct the CSV or refresh the registry.
+117,leatherworker,3,offer,1 dyed_leather_tunic,unsupported_feature,"'minecraft:dyed_leather_tunic' requires dyed equipment, which v1 does not generate."
+118,leatherworker,4,offer,2 dye (all_colors),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+118,leatherworker,4,offer,2 dye (all_colors),unknown_item,Item 'minecraft:dye' is absent from the supplied registry; correct the CSV or refresh the registry.
+119,leatherworker,4,offer,4 dye (2x2 pair_pack),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+119,leatherworker,4,offer,4 dye (2x2 pair_pack),unknown_item,Item 'minecraft:dye' is absent from the supplied registry; correct the CSV or refresh the registry.
+121,leatherworker,3,offer,1 dyed_leather_horse_armor,unknown_item,Item 'minecraft:dyed_leather_horse_armor' is absent from the supplied registry; correct the CSV or refresh the registry.
+121,leatherworker,3,offer,1 dyed_leather_horse_armor,unsupported_feature,"'minecraft:dyed_leather_horse_armor' requires dyed equipment, which v1 does not generate."
+122,leatherworker,5,offer,enchanted_leather_helmet,unknown_item,Item 'minecraft:enchanted_leather_helmet' is absent from the supplied registry; correct the CSV or refresh the registry.
+122,leatherworker,5,offer,enchanted_leather_helmet,unsupported_feature,"'minecraft:enchanted_leather_helmet' requires enchantments, which v1 does not generate."
+123,leatherworker,5,offer,enchanted_leather_chestplate,unknown_item,Item 'minecraft:enchanted_leather_chestplate' is absent from the supplied registry; correct the CSV or refresh the registry.
+123,leatherworker,5,offer,enchanted_leather_chestplate,unsupported_feature,"'minecraft:enchanted_leather_chestplate' requires enchantments, which v1 does not generate."
+125,leatherworker,5,offer,enchanted_leather_leggings,unknown_item,Item 'minecraft:enchanted_leather_leggings' is absent from the supplied registry; correct the CSV or refresh the registry.
+125,leatherworker,5,offer,enchanted_leather_leggings,unsupported_feature,"'minecraft:enchanted_leather_leggings' requires enchantments, which v1 does not generate."
+126,leatherworker,5,offer,enchanted_leather_boots,unknown_item,Item 'minecraft:enchanted_leather_boots' is absent from the supplied registry; correct the CSV or refresh the registry.
+126,leatherworker,5,offer,enchanted_leather_boots,unsupported_feature,"'minecraft:enchanted_leather_boots' requires enchantments, which v1 does not generate."
+130,librarian,4,request,3 book_and_quill,unknown_item,Item 'minecraft:book_and_quill' is absent from the supplied registry; correct the CSV or refresh the registry.
+133,librarian,3,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
+136,librarian,2,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
+137,librarian,4,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
+149,mason,4,request,12 nether_quartz,unknown_item,Item 'minecraft:nether_quartz' is absent from the supplied registry; correct the CSV or refresh the registry.
+150,mason,4,offer,5 terracotta (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+151,mason,4,offer,3 glazed_terracotta (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+151,mason,4,offer,3 glazed_terracotta (any_color),unknown_item,Item 'minecraft:glazed_terracotta' is absent from the supplied registry; correct the CSV or refresh the registry.
+153,mason,5,offer,5 block_of_quartz,unknown_item,Item 'minecraft:block_of_quartz' is absent from the supplied registry; correct the CSV or refresh the registry.
+165,shepherd,3,offer,9 wool (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+165,shepherd,3,offer,9 wool (any_color),unknown_item,Item 'minecraft:wool' is absent from the supplied registry; correct the CSV or refresh the registry.
+166,shepherd,3,offer,11 carpet (any_color),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+166,shepherd,3,offer,11 carpet (any_color),unknown_item,Item 'minecraft:carpet' is absent from the supplied registry; correct the CSV or refresh the registry.
+175,shepherd,1,offer,2 bed,unknown_item,Item 'minecraft:bed' is absent from the supplied registry; correct the CSV or refresh the registry.
+182,shepherd,2,offer,2 banner,unknown_item,Item 'minecraft:banner' is absent from the supplied registry; correct the CSV or refresh the registry.
+183,shepherd,5,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+183,shepherd,5,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
+184,toolsmith,2,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+189,toolsmith,2,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+193,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
 194,toolsmith,2,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-195,toolsmith,2,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-196,toolsmith,2,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+195,toolsmith,1,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+198,toolsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+198,toolsmith,4,offer,1 enchanted_iron_axe,unknown_item,Item 'minecraft:enchanted_iron_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
+198,toolsmith,4,offer,1 enchanted_iron_axe,unsupported_feature,"'minecraft:enchanted_iron_axe' requires enchantments, which v1 does not generate."
+199,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
 200,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
 201,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-202,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-203,toolsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-206,toolsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-206,toolsmith,4,offer,1 enchanted_iron_shovel,unknown_item,Item 'minecraft:enchanted_iron_shovel' is absent from the supplied registry; correct the CSV or refresh the registry.
-206,toolsmith,4,offer,1 enchanted_iron_shovel,unsupported_feature,"'minecraft:enchanted_iron_shovel' requires enchantments, which v1 does not generate."
+204,toolsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+204,toolsmith,4,offer,1 enchanted_iron_shovel,unknown_item,Item 'minecraft:enchanted_iron_shovel' is absent from the supplied registry; correct the CSV or refresh the registry.
+204,toolsmith,4,offer,1 enchanted_iron_shovel,unsupported_feature,"'minecraft:enchanted_iron_shovel' requires enchantments, which v1 does not generate."
 207,toolsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-207,toolsmith,4,offer,1 enchanted_iron_axe,unknown_item,Item 'minecraft:enchanted_iron_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
-207,toolsmith,4,offer,1 enchanted_iron_axe,unsupported_feature,"'minecraft:enchanted_iron_axe' requires enchantments, which v1 does not generate."
-208,toolsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-208,toolsmith,4,offer,1 enchanted_iron_pickaxe,unknown_item,Item 'minecraft:enchanted_iron_pickaxe' is absent from the supplied registry; correct the CSV or refresh the registry.
-208,toolsmith,4,offer,1 enchanted_iron_pickaxe,unsupported_feature,"'minecraft:enchanted_iron_pickaxe' requires enchantments, which v1 does not generate."
+207,toolsmith,4,offer,1 enchanted_iron_pickaxe,unknown_item,Item 'minecraft:enchanted_iron_pickaxe' is absent from the supplied registry; correct the CSV or refresh the registry.
+207,toolsmith,4,offer,1 enchanted_iron_pickaxe,unsupported_feature,"'minecraft:enchanted_iron_pickaxe' requires enchantments, which v1 does not generate."
+208,toolsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+208,toolsmith,5,offer,1 enchanted_diamond_axe,unknown_item,Item 'minecraft:enchanted_diamond_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
+208,toolsmith,5,offer,1 enchanted_diamond_axe,unsupported_feature,"'minecraft:enchanted_diamond_axe' requires enchantments, which v1 does not generate."
+209,toolsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+209,toolsmith,5,offer,1 enchanted_diamond_shovel,unknown_item,Item 'minecraft:enchanted_diamond_shovel' is absent from the supplied registry; correct the CSV or refresh the registry.
+209,toolsmith,5,offer,1 enchanted_diamond_shovel,unsupported_feature,"'minecraft:enchanted_diamond_shovel' requires enchantments, which v1 does not generate."
 210,toolsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-210,toolsmith,5,offer,1 enchanted_diamond_axe,unknown_item,Item 'minecraft:enchanted_diamond_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
-210,toolsmith,5,offer,1 enchanted_diamond_axe,unsupported_feature,"'minecraft:enchanted_diamond_axe' requires enchantments, which v1 does not generate."
-211,toolsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-211,toolsmith,5,offer,1 enchanted_diamond_shovel,unknown_item,Item 'minecraft:enchanted_diamond_shovel' is absent from the supplied registry; correct the CSV or refresh the registry.
-211,toolsmith,5,offer,1 enchanted_diamond_shovel,unsupported_feature,"'minecraft:enchanted_diamond_shovel' requires enchantments, which v1 does not generate."
-212,toolsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-212,toolsmith,5,offer,1 enchanted_diamond_pickaxe,unknown_item,Item 'minecraft:enchanted_diamond_pickaxe' is absent from the supplied registry; correct the CSV or refresh the registry.
-212,toolsmith,5,offer,1 enchanted_diamond_pickaxe,unsupported_feature,"'minecraft:enchanted_diamond_pickaxe' requires enchantments, which v1 does not generate."
-213,weaponsmith,1,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-217,weaponsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-220,weaponsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-220,weaponsmith,4,offer,1 enchanted_iron_sword,unknown_item,Item 'minecraft:enchanted_iron_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
-220,weaponsmith,4,offer,1 enchanted_iron_sword,unsupported_feature,"'minecraft:enchanted_iron_sword' requires enchantments, which v1 does not generate."
-221,weaponsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-221,weaponsmith,4,offer,1 enchanted_iron_sword,unknown_item,Item 'minecraft:enchanted_iron_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
-221,weaponsmith,4,offer,1 enchanted_iron_sword,unsupported_feature,"'minecraft:enchanted_iron_sword' requires enchantments, which v1 does not generate."
-223,weaponsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-223,weaponsmith,5,offer,1 enchanted_diamond_axe,unknown_item,Item 'minecraft:enchanted_diamond_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
-223,weaponsmith,5,offer,1 enchanted_diamond_axe,unsupported_feature,"'minecraft:enchanted_diamond_axe' requires enchantments, which v1 does not generate."
-224,weaponsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
-224,weaponsmith,5,offer,1 enchanted_diamond_sword,unknown_item,Item 'minecraft:enchanted_diamond_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
-224,weaponsmith,5,offer,1 enchanted_diamond_sword,unsupported_feature,"'minecraft:enchanted_diamond_sword' requires enchantments, which v1 does not generate."
+210,toolsmith,5,offer,1 enchanted_diamond_pickaxe,unknown_item,Item 'minecraft:enchanted_diamond_pickaxe' is absent from the supplied registry; correct the CSV or refresh the registry.
+210,toolsmith,5,offer,1 enchanted_diamond_pickaxe,unsupported_feature,"'minecraft:enchanted_diamond_pickaxe' requires enchantments, which v1 does not generate."
+212,weaponsmith,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+214,weaponsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+214,weaponsmith,4,offer,1 enchanted_iron_sword,unknown_item,Item 'minecraft:enchanted_iron_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
+214,weaponsmith,4,offer,1 enchanted_iron_sword,unsupported_feature,"'minecraft:enchanted_iron_sword' requires enchantments, which v1 does not generate."
+216,weaponsmith,4,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+216,weaponsmith,4,offer,1 enchanted_iron_sword,unknown_item,Item 'minecraft:enchanted_iron_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
+216,weaponsmith,4,offer,1 enchanted_iron_sword,unsupported_feature,"'minecraft:enchanted_iron_sword' requires enchantments, which v1 does not generate."
+218,weaponsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+218,weaponsmith,5,offer,1 enchanted_diamond_axe,unknown_item,Item 'minecraft:enchanted_diamond_axe' is absent from the supplied registry; correct the CSV or refresh the registry.
+218,weaponsmith,5,offer,1 enchanted_diamond_axe,unsupported_feature,"'minecraft:enchanted_diamond_axe' requires enchantments, which v1 does not generate."
+222,weaponsmith,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+222,weaponsmith,5,offer,1 enchanted_diamond_sword,unknown_item,Item 'minecraft:enchanted_diamond_sword' is absent from the supplied registry; correct the CSV or refresh the registry.
+222,weaponsmith,5,offer,1 enchanted_diamond_sword,unsupported_feature,"'minecraft:enchanted_diamond_sword' requires enchantments, which v1 does not generate."
+235,butcher,3,offer,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+237,butcher,5,offer,9 steak,unknown_item,Item 'minecraft:steak' is absent from the supplied registry; correct the CSV or refresh the registry.
+238,cartographer,2,request,1 spelunkery:chalk,unknown_item,Item 'spelunkery:chalk' is absent from the supplied registry; correct the CSV or refresh the registry.
+238,cartographer,2,offer,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+248,cleric,3,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+248,cleric,3,offer,weak_potion,unknown_item,Item 'minecraft:weak_potion' is absent from the supplied registry; correct the CSV or refresh the registry.
+252,cleric,5,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
+252,cleric,5,offer,potion,unsupported_feature,"'minecraft:potion' requires potion effects, which v1 does not generate."
+266,fisherman,1,request,? alexsmobs:maggot,malformed_item,Cannot parse '? alexsmobs:maggot'; use an item ID with an optional positive quantity or range.
+270,fisherman,2,offer,8 raw_cod,unknown_item,Item 'minecraft:raw_cod' is absent from the supplied registry; correct the CSV or refresh the registry.
+271,fisherman,3,offer,8 raw_salmon,unknown_item,Item 'minecraft:raw_salmon' is absent from the supplied registry; correct the CSV or refresh the registry.
+272,fisherman,4,offer,2 puffer_fish,unknown_item,Item 'minecraft:puffer_fish' is absent from the supplied registry; correct the CSV or refresh the registry.
+286,leatherworker,3,offer,1 dyed_leather_pants,unknown_item,Item 'minecraft:dyed_leather_pants' is absent from the supplied registry; correct the CSV or refresh the registry.
+286,leatherworker,3,offer,1 dyed_leather_pants,unsupported_feature,"'minecraft:dyed_leather_pants' requires dyed equipment, which v1 does not generate."
+291,librarian,3,request,1 iron_lantern,unknown_item,Item 'minecraft:iron_lantern' is absent from the supplied registry; correct the CSV or refresh the registry.
+295,librarian,5,offer,1 enchanted_book,unsupported_feature,"'minecraft:enchanted_book' requires enchantments, which v1 does not generate."
+310,shepherd,2,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+310,shepherd,2,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
+312,shepherd,3,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+312,shepherd,3,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
+314,shepherd,4,offer,1 banner_pattern (any),unsupported_annotation,Item annotations and variant selection are deferred beyond v1.
+314,shepherd,4,offer,1 banner_pattern (any),unknown_item,Item 'minecraft:banner_pattern' is absent from the supplied registry; correct the CSV or refresh the registry.
+322,weaponsmith,1,request,?,malformed_item,Cannot parse '?'; use an item ID with an optional positive quantity or range.
