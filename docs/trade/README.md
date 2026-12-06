@@ -1,187 +1,157 @@
-# CSV-to-CVT generator (v1)
+# CSV-to-VillagersTradingPlus generator (V1)
 
-[`generate_villager_trades.py`](../../scripts/generate_villager_trades.py) converts a workshop trade CSV into Custom Villager Trades (CVT) profession configs. Invalid and unsupported rows are skipped and reported. The input CSV is never edited.
+[`generate_villager_trades.py`](../../scripts/generate_villager_trades.py) converts ordinary fixed-count trades into **VillagersTradingPlus 1.1.1 for NeoForge / Minecraft 1.21.1** profession definitions. Invalid or deferred rows are skipped and fully reported. The source CSV is never edited.
 
-See [PLAN.md](PLAN.md) for settled decisions, validation results, and the deferred version roadmap.
+V1 was rewritten from scratch. The previous Custom Villager Trades (CVT) script, test module and reports remain as byte-verified `.cvt_v1.bak` files. See [PLAN.md](PLAN.md) for the specification, history and deferred V2–V5 roadmap.
 
-## Required external dependencies
+## Required execution dependencies
 
-| Dependency | Purpose and required format | Location / override |
+| Dependency | Purpose and format | Default location and override |
 | --- | --- | --- |
-| Python 3.10 or later | Runs the generator. Check with `python --version`; install Python or use an appropriate interpreter if that command is unavailable. | Your Python installation; invoke the script with that interpreter. |
-| Trade CSV | UTF-8 text, with or without a BOM, containing the header below and at least one data row. | Required `--csv PATH`; there is no implicit input file. |
-| Item registry JSON | A nonempty JSON list of lowercase, namespaced item ID strings exported from the target modpack. Used to reject unknown names. Include both vanilla and modded items. | Defaults to `docs/loot_docs/minecraft_item_ids.json`; override with `--item-ids PATH`. |
+| Python 3.10 or later | Runs the standalone generator. Check `python --version`. | Your Python interpreter; invoke the script with it. |
+| Trade CSV | UTF-8, optionally with a BOM, containing the required headers and at least one data record. | Required `--csv PATH`; no implicit CSV filename. Current input: `docs/trade/custom_trades.csv`. |
+| Item registry JSON | A nonempty JSON list of lowercase namespaced item-ID strings from the target pack, including its modded items. Used to reject unknown IDs. | Repository `docs/loot_docs/minecraft_item_ids.json`; override with `--item-ids PATH`. |
 
-**The registry JSON is required even if every trade uses vanilla items.** A snapshot is tracked in the current checkout; registry exports can be Git-ignored or absent in other checkouts or script-only distributions. Ensure the file exists rather than relying on its availability from Git. Despite its filename, the current snapshot includes modded IDs as well as `minecraft:` IDs. Refresh the export when the pack's registry changes. The generator does not obtain or rebuild this export.
+Example registry: `["minecraft:coal", "minecraft:emerald", "example:coin"]`.
 
-Example registry contents:
+The registry is required even for vanilla-only trades. A snapshot is currently tracked in this checkout, but exports may be Git-ignored or missing in other distributions. Supply it separately when absent. The script does not download or rebuild registries; refresh the export when the target pack changes.
 
-```json
-[
-  "minecraft:coal",
-  "minecraft:emerald",
-  "alexsmobs:maggot"
-]
-```
+**No third-party Python packages, network access, Java, Minecraft installation or mod source checkout are required to generate files.** No stack-limit export is required in V1. The source links below are references, not execution dependencies.
 
-No third-party Python packages, `pip` installs, network access, Minecraft installation, Java installation, or mod source checkout are needed to run the script. The source links below are documentation references, not runtime dependencies. A compatible CVT mod installation, its loader/dependencies, and the referenced items are needed separately to **use the generated configs in Minecraft**.
+Using the output separately requires a compatible VillagersTradingPlus/NeoForge 1.21.1 installation, the referenced items, and the installed datapack. Trades that depend on KubeJS item changes also require those changes in the running pack; KubeJS is not a generator dependency.
 
-## Run
+## Commands and destinations
 
-From the repository root, in PowerShell or another terminal:
+From the repository root:
 
 ```powershell
-python scripts/generate_villager_trades.py --csv "docs/trade/Custom Villager Trades (1.21.1) - 3. Sorted Output.csv"
+python scripts/generate_villager_trades.py --csv docs/trade/custom_trades.csv
 ```
 
-With explicit inputs and output location:
+Optional overrides:
 
 ```powershell
-python scripts/generate_villager_trades.py --csv "new_trades.csv" --item-ids "items.json" --output-dir "trade_output" --report-dir "trade_reports" --max-trades 3
+python scripts/generate_villager_trades.py --csv trades.csv --item-ids items.json --output-dir final_trade_files --report-dir trade_reports
 ```
 
-`--item-ids` defaults to the registry snapshot listed above. `--output-dir` defaults to `config/custom_trades` and receives the profession JSON files directly. `--report-dir` defaults to `docs/trade` and receives `skipped_rows.csv` and `summary.txt` directly. These defaults are anchored to the repository containing the script, independent of the terminal's working directory. Output directories are created as needed; no `generated` subfolder is created. Paths explicitly passed on the command line are relative to the working directory unless absolute. `--max-trades` defaults to `2` and must be a positive Java 32-bit integer.
+| Option | Meaning |
+| --- | --- |
+| `--csv` | Required CSV input. |
+| `--item-ids` | Required item registry, defaulting to `docs/loot_docs/minecraft_item_ids.json`. |
+| `--output-dir` | Final profession JSON directory, defaulting to `sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades/`. Overrides receive profession files directly. |
+| `--report-dir` | Directory for `summary.txt` and `skipped_rows.csv`, defaulting to `docs/trade/`. |
 
-Use `python scripts/generate_villager_trades.py --help` for the command-line reference.
+Defaults are anchored to the repository containing the script, independently of the shell's working directory. Explicit relative paths are relative to the working directory. Run `--help` for the CLI reference.
+
+`--max-trades` has been removed. Manage `trade_offers_per_level` in the game's `config/villagertradingplus/villagertradingplus-1.0-config.json5`; its default is **2**. The generator does not read or modify mod configuration. The mod's global price settings also apply at runtime; their neutral defaults preserve the configured starting prices.
 
 ## CSV contract
 
-Required header (column order may vary):
+Required headers, in any order:
 
 ```csv
-profession,tradeLevel,request,offer,maxUses,tradeExp,priceMultiplier
+profession,trade_level,buy,reward,max_uses,villager_experience,price_multiplier
 ```
 
-`Completed` and other extra columns are ignored. Surrounding header whitespace is trimmed; header names otherwise match exactly and must be unique. Rows with empty `request`, `offer`, `maxUses`, `tradeExp`, and `priceMultiplier` are ignored as scaffolds, even if profession, level, or checkbox fields are populated. Physically blank records are ignored too. A short or overlong record is reported rather than treated as a scaffold.
+Surrounding header whitespace is trimmed; names otherwise match exactly and must be unique. Legacy camelCase headers are not aliases. `Completed` and other extra columns are ignored and do not gate generation.
 
-Item syntax:
+`buy` is what the player gives the villager; `reward` is what the villager gives the player. Item grammar:
 
 | Cell | Meaning |
 | --- | --- |
 | `coal` | One `minecraft:coal`. |
 | `8 coal` | Eight `minecraft:coal`. |
-| `8 minecraft:coal` | Same, with an explicit namespace. |
-| `1 alexsmobs:maggot` | One registered modded item; its namespace must be provided. |
-| `17-34 emerald` | An inclusive random quantity from 17 through 34. |
-| `8–22 emerald` | Same range syntax using an en dash. |
-| `1 emerald + 5 bowl` | Two input stacks, allowed only in `request`. |
+| `8 minecraft:coal` | Same, explicitly namespaced. |
+| `1 example:coin` | A registered item from the specified namespace. |
+| `1 emerald + 5 bowl` | Two input stacks, allowed only in `buy`, preserving their order. |
+| `5 rabbit_stew` | Five items, without imposing a vanilla stack limit. |
 
-Whitespace around range dashes is accepted. Equal range bounds become a fixed quantity. Quantities must be positive Java 32-bit integers and range maxima must not be below minima. IDs are case-sensitive lowercase registry IDs. Missing namespaces become `minecraft:`; no aliases, typo corrections, or other namespace inference are applied. For example, `raw_cod` and `empty_map` are reported as unknown `minecraft:raw_cod` and `minecraft:empty_map`.
+Names are case-sensitive. An omitted namespace is `minecraft:`. Every item must exist in the supplied registry; air is rejected. Names such as `raw_cod` and `empty_map` are reported, never corrected or substituted. Explicit registered colors, concrete boat IDs and ordinary items such as `enchanted_golden_apple` are supported.
 
-Only the 13 vanilla trading professions are supported: armorer, butcher, cartographer, cleric, farmer, fisherman, fletcher, leatherworker, librarian, mason, shepherd, toolsmith, and weaponsmith. Their `minecraft:` namespace is optional. Levels must be integers from 1 through 5. `maxUses` must be positive; `tradeExp` must be nonnegative; both must fit a Java 32-bit integer. `priceMultiplier` must be finite, nonnegative, and representable by a Java float. Values are preserved rather than rebalanced.
+- Professions are the 13 vanilla trading professions: armorer, butcher, cartographer, cleric, farmer, fisherman, fletcher, leatherworker, librarian, mason, shepherd, toolsmith and weaponsmith. The `minecraft:` namespace is optional.
+- `trade_level` is an integer 1–5, mapped to novice, apprentice, journeyman, expert and master.
+- Quantities and `max_uses` are positive Java 32-bit integers. `villager_experience` is a nonnegative Java 32-bit integer. `price_multiplier` is finite, nonnegative and within Java float limits.
+- Source order within each tier and duplicate trades are preserved. There can be at most two input stacks and one output stack.
+- Rows with empty `buy`, `reward`, `max_uses`, `villager_experience` and `price_multiplier` are ignored as scaffolds, even if profession, level or checkbox fields are populated. Blank records are also ignored. Short/long records and partially populated trades are reported.
 
-Trades retain source order and duplicates within each profession. One output stack is supported; multiple different outputs cannot be combined using `+`. All independently detectable problems on a populated row are reported before the entire row is skipped.
+Quantities are written as supplied, with no vanilla stack-size inference, clamping or injected item components. The installed pack's actual item definitions determine what the mod accepts. In this pack, the [KubeJS startup script](../../scripts/kubejs/startup_scripts/vanilla.js) sets bowl foods to eight; actual trade behavior remains an in-game check.
 
-## Deferred and malformed entries
+## Deferred and malformed rows
 
-V1 skips and reports:
+V1 skips and reports unknown IDs, placeholders, malformed quantities, invalid numbers, incomplete fields, multiple outputs and unsupported annotations. It also defers:
 
-- Unknown registry IDs, malformed quantities, placeholders such as `?` and `? alexsmobs:maggot`, incomplete fields, and invalid numeric values.
-- Enchanted gear shorthand and enchanted books requiring enchantment rules.
-- Suspicious stews, potions, tipped arrows, and filled maps requiring item data.
-- Boat alternatives, `(any_color)`, `(all_colors)`, banner alternatives, other annotations, and dyed gear shorthand.
-- Explorer maps, dye pair packs, more than two inputs, and multiple outputs, including the original fisherman cooking trades.
+- Enchanted gear/book rules and native enchantment-dependent pricing.
+- Boat/color/banner selection groups and dyed-gear shorthand.
+- Suspicious stews, potions, tipped arrows and ominous bottles requiring effect/amplifier data.
+- Filled/explorer maps requiring destinations.
+- Dye pair packs and multi-output fisherman anomalies, without inventing workarounds.
 
-Explicit registered color items such as `white_wool` and `black_dye` are ordinary items. An ordinary registered item with “enchanted” in its name, such as `enchanted_golden_apple`, is also allowed. Deferred entries are never silently converted into plain gear, effectless stews, or unfinished maps.
+Ranges such as `17-34 emerald` and `8–22 emerald` receive `unsupported_range` diagnostics. They may describe possible native prices rather than independent random quantities. V1 never samples a range, expands it into alternatives, derives a base price, or selects an endpoint. Equal-bound ranges are also deferred. Invalid bounds and unknown items are reported independently.
 
-## Outputs and installation
+Every independently detectable issue is collected before the whole row is skipped. No metadata is silently discarded to emit plain gear, effectless stew or unfinished maps.
+
+## Generated files and installation
 
 ```text
-config/custom_trades/
+sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades/
   armorer.json
   ...one file per profession with valid trades...
 docs/trade/
   skipped_rows.csv
   summary.txt
-  ...existing CSV and Markdown files...
 ```
 
-Each profession config sets `removeOtherTrades: true` and the selected `maxTrades`. The generated entries form the available trade pool; CVT normally chooses two per level rather than giving every pool entry to every villager. Professions without valid trades do not get an empty config.
+This is the **final location inside the existing `rabid_balance` datapack**. No additional datapack, staging package, ZIP, `pack.mcmeta` or `generated` folder is created. Install the existing datapack through the pack's normal distribution workflow.
 
-`skipped_rows.csv` is UTF-8 with a BOM for spreadsheet compatibility. Its columns are `csv_row`, `profession`, `trade_level`, `field`, `original_value`, `reason_code`, and `explanation`. `csv_row` is the logical CSV/spreadsheet row number, with the header as row 1; a quoted multiline cell still belongs to one record. A skipped trade may produce several diagnostic rows.
+VillagersTradingPlus loads `default_villager_trades` as replacement definitions. Its similarly named `vanilla_trades` folder contains unloaded reference templates. The namespace can remain `villagertradingplus`; the JSON's `profession` determines the target profession. A generated file replaces that profession's available pool, including empty tiers; a profession with no generated file keeps its normal pool. Existing saved offers are not rewritten.
 
-`summary.txt` is a UTF-8 plain-text report using `label: value` lines and indented sections, following the style of `docs/loot_docs/resolved_loot_v10_report.txt`. It contains input paths, both output directories, source/version information, generated/skipped/ignored counts, issue counts, profession counts, and the owned output filenames. Profession filenames belong to the declared trade config directory; the CSV and text report filenames belong to the declared reports directory. Count sections are sorted by descending count, then name. It has no timestamp, so unchanged inputs and settings produce identical file contents. For example:
+Each definition includes all five tier arrays. Single-input rows become `villagertradingplus:buy_item` with `buy` and `reward`, including when emeralds are the input. Two-input rows become `villagertradingplus:multi_input` with `input_a`, `input_b` and `sell`. Every trade explicitly includes the three CSV settings. No CVT `removeOtherTrades`, `maxTrades`, `itemKey`, `amount` or `amountRange` fields are emitted.
 
-```text
-generator: generate_villager_trades
-generator version: 1.0
-trade config directory: D:\path\to\repository\config\custom_trades
-reports directory: D:\path\to\repository\docs\trade
-...
-total rows: 325
-generated trades: 129
-skipped rows: 96
-ignored rows: 100
-professions: 13
-diagnostics: 159
+## Reports, ownership and recovery
 
-trades by profession:
-  minecraft:armorer: 23
-  ...
+`skipped_rows.csv` is UTF-8 with a BOM. Its columns are `csv_row`, `profession`, `trade_level`, `field`, `original_value`, `reason_code` and `explanation`. Row numbers are logical CSV records with header = 1; a quoted multiline cell remains one record. Original cell text is retained. One skipped row can produce multiple diagnostics.
 
-issues by code:
-  unknown_item: 70
-  ...
-
-generated files:
-  armorer.json
-  ...
-  skipped_rows.csv
-  summary.txt
-```
-
-Row accounting is:
+`summary.txt` follows the readable `label: value` and indented-section style of `resolved_loot_v10_report.txt`. It records input paths, both destinations, target/source versions, row counts, profession and issue totals, and owned filenames. Count sections sort by descending total then name. It has no timestamp, so identical inputs and options produce identical bytes.
 
 ```text
 input_rows = generated_trades + skipped_rows + ignored_rows
 ```
 
-Reruns replace previously recorded generated files and remove stale generated profession configs across the two directories. Unrelated files, including the CSV and documentation beside the reports, are preserved. The generator marker, directory declarations, and final `generated files:` section in `summary.txt` record output ownership; keep them intact and keep the summary with the reports. An existing summary must match the requested output/report directories. If a new output filename already exists without ownership recorded in the summary, the script stops instead of overwriting it. Links, junctions, unsafe ownership filenames, and collisions with input files are rejected.
+The summary's `ownership format: vtp-v1`, target backend, matching directories and final `generated files:` section establish ownership. Keep it intact with the reports. Reruns replace owned outputs and remove only stale owned profession files. Unrelated files and `.cvt_v1.bak` backups are preserved. A conflicting unowned filename, invalid summary, mismatched directories, input/output collision, link or junction is rejected before output mutation.
 
-Existing outputs migrate automatically when the report directory has no current summary: the generator also checks its former `generated` subfolder for a valid `summary.txt` or `summary.json`. It stages the new files, migrates only recorded generator-owned outputs to the new destinations, and removes the old owned files. A legacy summary directly in the report directory is also supported. Empty legacy config and `generated` directories are removed after success; any unrelated files and their directories remain. Failed replacements restore old files in both destinations and the legacy layout. Subsequent runs use the new text report for ownership; unrelated JSON files are preserved.
+CVT output/layout migration is deliberately absent. An active CVT text report or recognized former JSON report requires archiving the old reports or selecting a fresh report directory. The initial rewrite already archived these four files by appending `.cvt_v1.bak`:
 
-The repository JSON destination is the requested singular `config/custom_trades`, independent of the existing `configs` directory. To install these files for CVT, copy only the profession JSON files into the game's `config/custom villager trades/` directory for the target CVT installation. Keep the summary and reports outside that live config directory. Test new villagers and inspect the game log; existing villagers may retain stored trades. Offline validation checks the supplied registry and the inspected source format; in-game loading and item behavior have not been verified here.
+- The old generator and `test_generate_villager_trades.py` in `scripts/`.
+- The old `summary.txt` and `skipped_rows.csv` here.
 
-## Errors and recovery
+Their bytes were verified before and after replacement. They remain for the user to delete after testing; backups are not automatically removed or discovered as tests. Old CVT config files, if present elsewhere, are not migrated or deleted.
 
-The script checks required inputs and the full CSV before creating or replacing output files. Missing, unreadable, empty, malformed, or incorrectly structured dependencies produce an actionable `Error:` message and exit status `1`, without a Python traceback. Missing arguments and invalid command-line values use argparse's friendly usage errors (exit status `2`).
+Inputs and the entire CSV are checked before writes. Expected fatal failures print a concise `Error:` naming the file and corrective action, with no traceback. Missing arguments, unknown options and invalid CLI syntax return **2**; fatal input/output failures return **1**; successful processing, even with skipped rows or no generated trades, returns **0**.
 
-For example, a missing registry reports its exact path, explains that it is missing, and directs you to supply an export using `--item-ids PATH`. Expected file-access and output errors identify the path and suggest checking permissions or selecting another directory.
-
-| Problem | Action |
+| Problem | Corrective action |
 | --- | --- |
-| Missing item registry | Supply a target-pack item ID export with `--item-ids`; do not replace it with an empty list. |
-| Registry contains an object, short names, or non-string entries | Export a nonempty JSON list of full IDs as shown above. |
-| Unknown item reported in the CSV | Correct the source export, or refresh a stale registry snapshot. No automatic renaming occurs. |
-| Missing/duplicate CSV headers or broken quoting | Fix or re-export the CSV and rerun. Existing output files are unchanged. |
-| Output is unowned, or the ownership summary is invalid | Preserve those files and restore the original summary, or choose fresh output and report directories. |
-| Summary declares different output directories | Use the matching `--output-dir` and `--report-dir`, or choose fresh destinations. |
-| File is open, access is denied, or the disk is full | Close the file, check permissions/free space, or select another output directory. |
+| Missing/unreadable CSV or registry | Check the named path, encoding and permissions; use `--csv PATH` or `--item-ids PATH`. |
+| Empty/malformed/wrongly structured registry | Supply a nonempty JSON list of lowercase namespaced IDs. |
+| Missing/duplicate headers or broken quoting | Fix or re-export the input CSV; existing outputs remain unchanged. |
+| Unknown items or unsupported rows | Correct the source data or defer that feature; inspect all diagnostics. |
+| Legacy, invalid or mismatched ownership report | Archive legacy reports, restore the matching VTP summary, or choose a fresh `--report-dir`. |
+| Unowned output conflict | Preserve the existing file and use another destination, or restore its valid ownership report. |
+| Locked files, permission errors or full disk | Close the files, check permissions/free space, or choose another output/report directory. |
 
-Successfully processing a CSV returns `0`, including runs that skip some or all trades. Review the summary and report to distinguish a complete trade pool from a partial one. Output files are staged beside their destinations and backed up before replacement, including when directories are on different drives. Ordinary write failures roll back changed files across both output directories and any legacy layout being migrated. If restoration itself fails, the friendly error identifies the retained backup directories for manual recovery.
+Temporary files beside each destination support safe replacement across drives. The summary is committed last. Ordinary commit failures restore replaced and removed files in both destinations. If restoration itself fails, the error identifies the retained `.vtp-write-*/original` backups for manual recovery. The generator never cleans unrelated datapack directories.
 
-## Source of truth: amountRange
+## Source contract and verification
 
-This generator targets the inspected 1.21.1 CVT source at commit [`5e4668190fef4477332045607cc675404157d083`](https://github.com/DraconicArcher/CustomVillagerTrades/tree/5e4668190fef4477332045607cc675404157d083). In [`TradeItem.getAmount()`](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/TradeItem.java), the implementation is:
+Target: [VillagersTradingPlus 1.1.1 / NeoForge 1.21.1](https://modrinth.com/mod/villagerstradingplus/version/1.1.1%2Bmc1.21.1-neoforge), source commit [`eb1913f721dd9c0b7f349098d71f342ed164d6f8`](https://github.com/finallion/VillagersTradingPlus/tree/eb1913f721dd9c0b7f349098d71f342ed164d6f8). The pinned source controls the generated field names and loader path. The former CVT `amountRange` wiki discrepancy is retained as historical research in [PLAN.md](PLAN.md), and does not apply to VTP output.
 
-```java
-return amount + RANDOM.nextInt(amountRange + 1);
-```
-
-Thus `amountRange` is an **inclusive offset**, not an absolute maximum. The readable range `17-34 emerald` becomes:
-
-```json
-{"itemKey": "minecraft:emerald", "amount": 17, "amountRange": 17}
-```
-
-The [wiki](https://www.spacecatcode.co.uk/pages/wiki/CVT/trade-item-object.html) describes an exclusive absolute upper bound instead. V1 deliberately follows the pinned source, as requested. Recheck the source before targeting a different CVT build. See also the source's [`MyTradeConverted`](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/MyTradeConverted.java) and [`TradeCollection`](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/TradeCollection.java).
-
-## Verification
+Run:
 
 ```powershell
 python -m unittest discover -s scripts -p test_generate_villager_trades.py -v
 ```
 
-The focused suite covers conversion, diagnostics, dependency errors, separate JSON/report destinations, plain-text summary formatting, migration from legacy generated folders and JSON summaries, deterministic generation, output ownership, stale-file cleanup, and rollback across directories. Its original-CSV integration case is skipped if that CSV or registry snapshot is absent; the remaining tests create their own temporary dependencies.
+Verified on 2026-12-06: **30 tests run; 29 passed; one real-symlink test skipped because this Windows host cannot create links.** Simulated Windows reparse-point rejection passed. Tests cover dependencies, conversion, diagnostics, ownership, deterministic regeneration and rollback, including recovery when rollback itself fails.
 
-Verified original snapshot on 2026-12-05: **325 rows = 129 generated trades + 96 skipped trades + 100 ignored scaffolds**, with 13 profession configs and 159 individual diagnostics. In-game verification remains pending.
+Current CSV/4,532-ID registry baseline: **323 rows = 129 generated + 94 skipped + 100 ignored**, across **13 professions**, with **127 one-input trades, two two-input trades and 168 diagnostics**. The diagnostic increase from the CVT reference's 155 is exactly the 13 newly explicit range diagnostics; accepted/skipped populated-row counts are unchanged.
+
+Verified parseable generated JSON, registered output IDs, accurate report rows, deterministic reruns, unchanged CSV/registry/pack metadata and intact backups. In-game loading, actual purchases and KubeJS-adjusted stack behavior remain **pending**.
