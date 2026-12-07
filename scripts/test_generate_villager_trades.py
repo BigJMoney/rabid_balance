@@ -16,16 +16,17 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_villager_trades as generator
+import update_villager_trades_csv as updater
 
 
 HEADERS = (
-    "profession", "trade_level", "buy", "reward", "max_uses",
+    "profession", "trade_level", "buy", "reward", "type", "max_uses",
     "villager_experience", "price_multiplier", "Completed",
 )
 TIERS = ("novice", "apprentice", "journeyman", "expert", "master")
 
 
-class VillagersTradingPlusV1Tests(unittest.TestCase):
+class VillagersTradingPlusTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -52,19 +53,25 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
             writer.writeheader()
             for change in changes:
                 row = dict(profession="farmer", trade_level="1", buy="8 coal", reward="emerald",
-                           max_uses="10", villager_experience="2", price_multiplier="0.2", Completed="no")
+                           type="", max_uses="10", villager_experience="2", price_multiplier="0.2", Completed="no")
                 row.update(change)
                 writer.writerow(row)
 
     def run_generator(self) -> dict:
         return generator.generate(self.source, self.registry, self.output, self.reports)
 
-    def cli(self, *arguments: str) -> subprocess.CompletedProcess:
-        return subprocess.run([
-            sys.executable, "-B", generator.__file__, "--csv", str(self.source),
-            "--item-ids", str(self.registry), "--output-dir", str(self.output),
-            "--report-dir", str(self.reports), *arguments,
-        ], capture_output=True, text=True)
+    def cli(self, *arguments: str, item_ids=None, output_dir=None) -> subprocess.CompletedProcess:
+        arguments = ["--csv", str(self.source), *arguments]
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch.object(generator, "ITEM_IDS_PATH", item_ids or self.registry), \
+                patch.object(generator, "OUTPUT_DIR", output_dir or self.output), \
+                patch.object(generator, "REPORT_DIR", self.reports), \
+                contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            try:
+                code = generator.main(arguments)
+            except SystemExit as error:
+                code = error.code
+        return subprocess.CompletedProcess(arguments, code, stdout.getvalue(), stderr.getvalue())
 
     def document(self, profession="farmer") -> dict:
         return json.loads((self.output / f"{profession}.json").read_text(encoding="utf-8"))
@@ -132,6 +139,151 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
         self.assertEqual(trades[-2]["reward"]["count"], 5)
         self.assertEqual(trades[-1]["reward"]["count"], 64)
         self.assertEqual(self.issues(), [])
+
+    def test_native_equipment_schema_defaults_settings_and_order(self) -> None:
+        self.ids.add("minecraft:diamond_leggings")
+        self.registry.write_text(json.dumps(sorted(self.ids)), encoding="utf-8")
+        self.write_rows([
+            {"type": "sell_enchanted_tool", "buy": "14 emerald", "reward": "diamond_leggings",
+             "max_uses": "3", "villager_experience": "30", "price_multiplier": "0.15"},
+            {},
+            {"type": "villagertradingplus:sell_enchanted_tool", "buy": "example:coin", "reward": "example:enchanted_widget"},
+        ])
+        self.run_generator()
+        first, ordinary, modded = self.document()["trades"]["novice"]
+        self.assertEqual(first, {
+            "type": "villagertradingplus:sell_enchanted_tool",
+            "basePriceIn": {"item": "minecraft:emerald", "count": 14},
+            "sell": {"item": "minecraft:diamond_leggings", "count": 1},
+            "max_uses": 3, "villager_experience": 30, "price_multiplier": 0.15,
+        })
+        self.assertEqual(ordinary["type"], "villagertradingplus:buy_item")
+        self.assertEqual(modded["basePriceIn"], {"item": "example:coin", "count": 1})
+        self.assertEqual(modded["sell"], {"item": "example:enchanted_widget", "count": 1})
+
+    def test_native_equipment_trusts_vtp_and_preserves_counts(self) -> None:
+        self.write_rows([{"type": "sell_enchanted_tool", "buy": "2147483647 coal", "reward": "5 emerald"}])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 1)
+        trade = self.document()["trades"]["novice"][0]
+        self.assertEqual(trade["basePriceIn"]["count"], 2147483647)
+        self.assertEqual(trade["sell"], {"item": "minecraft:emerald", "count": 5})
+
+    def test_native_equipment_bad_costs_outputs_and_multiple_diagnostics(self) -> None:
+        changes = [
+            {"buy": ""}, {"buy": "17-34 emerald"}, {"buy": "8\u201322 emerald"},
+            {"buy": "emerald + example:missing"}, {"reward": "coal + example:missing"},
+            {"reward": "enchanted_diamond_leggings"}, {"reward": "air"},
+            {"buy": "0 example:missing", "reward": "? example:absent", "max_uses": "0"},
+            {"reward": "coal (enchantment=fortune)"},
+        ]
+        self.write_rows([{"type": "sell_enchanted_tool", **change} for change in changes])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], len(changes))
+        codes = summary["issues_by_code"]
+        for code in ("missing_item", "unsupported_range", "too_many_inputs", "multiple_outputs",
+                     "unknown_item", "empty_item", "invalid_integer", "malformed_item", "unsupported_annotation"):
+            self.assertIn(code, codes)
+        row = [issue for issue in self.issues() if issue["csv_row"] == "9"]
+        self.assertEqual({issue["field"] for issue in row}, {"buy", "reward", "max_uses"})
+        self.assertEqual(sum(issue["reason_code"] == "unknown_item" for issue in row), 2)
+
+    def test_native_book_currencies_reward_ignored_and_settings(self) -> None:
+        self.write_rows([
+            {"type": "sell_enchanted_book", "buy": "emerald", "reward": ""},
+            {"type": "villagertradingplus:sell_enchanted_book", "buy": " minecraft:emerald ",
+             "reward": "? unknown:item + 5-64 potion (effect=bad)", "trade_level": "5",
+             "max_uses": "1", "villager_experience": "25", "price_multiplier": "0.2"},
+            {"type": "sell_enchanted_book", "buy": "example:coin", "reward": "enchanted_diamond_helmet"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 3)
+        novice = self.document()["trades"]["novice"]
+        self.assertEqual(novice[0], {
+            "type": "villagertradingplus:sell_enchanted_book", "currency": {"item": "minecraft:emerald"},
+            "max_uses": 10, "villager_experience": 2, "price_multiplier": 0.2,
+        })
+        self.assertEqual(novice[1]["currency"], {"item": "example:coin"})
+        self.assertEqual(self.document()["trades"]["master"][0]["villager_experience"], 25)
+        self.assertEqual(self.issues(), [])
+
+    def test_native_book_invalid_currency_grammar_ids_and_independent_issues(self) -> None:
+        currencies = ("", "example:missing", "air", "1 emerald", "0 emerald", "5-64 emerald",
+                      "5\u201364 emerald", "emerald + book", "emerald (any)", "? example:missing", "Emerald")
+        self.write_rows([{"type": "sell_enchanted_book", "buy": value, "reward": "? bad_reward"} for value in currencies])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], len(currencies))
+        self.assertFalse(self.output.exists())
+        issues = self.issues()
+        self.assertTrue(all(issue["field"] == "buy" for issue in issues))
+        for code in ("missing_item", "unknown_item", "empty_item", "invalid_currency", "invalid_integer",
+                     "unsupported_range", "unsupported_annotation", "malformed_item"):
+            self.assertIn(code, summary["issues_by_code"])
+        unknown = [issue for issue in issues if issue["csv_row"] == "11"]
+        self.assertTrue({"invalid_currency", "unknown_item"}.issubset({issue["reason_code"] for issue in unknown}))
+
+    def test_native_book_implicit_items_required_in_registry(self) -> None:
+        self.registry.write_text(json.dumps(["example:coin"]), encoding="utf-8")
+        self.write_rows([{"type": "sell_enchanted_book", "buy": "example:coin", "reward": "ignored"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], 1)
+        self.assertEqual(summary["issues_by_code"], {"unknown_item": 2})
+        self.assertTrue(all(issue["field"] == "type" for issue in self.issues()))
+        self.assertTrue(any("minecraft:book" in issue["explanation"] for issue in self.issues()))
+        self.assertTrue(any("minecraft:enchanted_book" in issue["explanation"] for issue in self.issues()))
+
+    def test_native_book_common_validation_and_record_widths(self) -> None:
+        self.write_rows([{"type": "sell_enchanted_book", "buy": "emerald", "reward": "ignored",
+                          "profession": "nitwit", "trade_level": "6", "max_uses": "0",
+                          "villager_experience": "-1", "price_multiplier": "NaN"}])
+        with self.source.open("a", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["librarian", "1", "emerald", "ignored", "sell_enchanted_book", "1", "2", "0.2"])
+            writer.writerow(["librarian", "1", "emerald", "ignored", "sell_enchanted_book", "1", "2", "0.2", "no", "extra"])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], 3)
+        first = [issue for issue in self.issues() if issue["csv_row"] == "2"]
+        self.assertEqual({issue["field"] for issue in first}, {
+            "profession", "trade_level", "max_uses", "villager_experience", "price_multiplier",
+        })
+        self.assertEqual(summary["issues_by_code"]["column_count"], 2)
+
+    def test_explicit_types_only_and_type_only_scaffolds(self) -> None:
+        self.write_rows([
+            {"reward": "enchanted_book"}, {"reward": "enchanted_diamond_helmet"},
+            *[{"type": kind, "reward": "example:missing"} for kind in (
+                "sell_specific_enchanted_book", "sell_item", "villagersplus:sell_enchanted_tool", "villagertradingplus:")],
+            *[{**{key: "" for key in generator.TRADE_COLUMNS}, "type": kind}
+              for kind in ("sell_enchanted_tool", "sell_enchanted_book", "unknown")],
+            {},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 1)
+        self.assertEqual(summary["counts"]["skipped_rows"], 6)
+        self.assertEqual(summary["counts"]["ignored_rows"], 3)
+        self.assertEqual(summary["issues_by_code"]["unsupported_type"], 4)
+        self.assertEqual(summary["issues_by_code"]["unknown_item"], 5)
+
+    def test_missing_type_header_is_fatal_before_output_changes(self) -> None:
+        self.run_generator()
+        before = self.snapshot()
+        with self.source.open(encoding="utf-8-sig", newline="") as handle:
+            records = list(csv.reader(handle))
+        index = records[0].index("type")
+        with self.source.open("w", encoding="utf-8", newline="") as handle:
+            csv.writer(handle).writerows([row[:index] + row[index + 1:] for row in records])
+        self.assert_fatal(self.cli(), before, "missing required headers: type")
+
+    def test_v1_ownership_is_reused_by_v2_without_migration(self) -> None:
+        self.write_rows([{}, {"profession": "cleric"}])
+        self.run_generator()
+        path = self.reports / "summary.txt"
+        path.write_text(path.read_text(encoding="utf-8").replace("generator version: 2.0", "generator version: 1.0"), encoding="utf-8")
+        self.write_rows([{"type": "sell_enchanted_book", "buy": "emerald", "reward": "ignored"}])
+        self.run_generator()
+        self.assertIn("generator version: 2.0", path.read_text(encoding="utf-8"))
+        self.assertIn("ownership format: vtp-v1", path.read_text(encoding="utf-8"))
+        self.assertFalse((self.output / "cleric.json").exists())
+        self.assertEqual(self.document()["trades"]["novice"][0]["type"], "villagertradingplus:sell_enchanted_book")
 
     def test_header_order_whitespace_bom_and_ignored_metadata(self) -> None:
         self.write_rows([{}, {"Completed": "yes"}], encoding="utf-8")
@@ -221,7 +373,7 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
     def test_short_long_and_partial_rows(self) -> None:
         self.write_rows([{}, {"max_uses": ""}, {"buy": "", "reward": ""}])
         with self.source.open("a", encoding="utf-8", newline="") as handle:
-            handle.write("farmer,1\nfarmer,1,coal,emerald,10,2,0.2,no,extra\n")
+            handle.write("farmer,1\nfarmer,1,coal,emerald,,10,2,0.2,no,extra\n")
         summary = self.run_generator()
         self.assertEqual(summary["counts"]["generated_trades"], 1)
         self.assertEqual(summary["counts"]["skipped_rows"], 4)
@@ -248,36 +400,35 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
         self.assertTrue((self.reports / "skipped_rows.csv").read_bytes().startswith(b"\xef\xbb\xbf"))
         self.assertEqual(summary["generated_files"], ["cleric.json", "farmer.json", "skipped_rows.csv", "summary.txt"])
 
-    def test_default_destinations_and_no_pack_metadata_or_extra_package(self) -> None:
-        self.assertEqual(generator.DEFAULT_OUTPUT_DIR, generator.PROJECT_ROOT / "sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades")
-        self.assertEqual(generator.DEFAULT_REPORT_DIR, generator.PROJECT_ROOT / "docs/trade")
-        stdout = io.StringIO()
-        with patch.object(generator, "DEFAULT_OUTPUT_DIR", self.output), patch.object(generator, "DEFAULT_REPORT_DIR", self.reports), contextlib.redirect_stdout(stdout):
-            self.assertEqual(generator.main(["--csv", str(self.source), "--item-ids", str(self.registry)]), 0)
+    def test_no_pack_metadata_or_extra_package(self) -> None:
+        result = self.cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual({p.name for p in self.output.iterdir()}, {"farmer.json"})
         self.assertEqual({p.name for p in self.reports.iterdir()}, {"summary.txt", "skipped_rows.csv"})
         self.assertEqual(list(self.root.rglob("pack.mcmeta")), [])
         self.assertEqual(list(self.root.rglob("*.zip")), [])
-        self.assertIn("Generated 1 trades", stdout.getvalue())
+        self.assertIn("Generated 1 trades", result.stdout)
 
-    def test_cli_status_and_removed_max_trades_option(self) -> None:
+    def test_cli_status_and_removed_options(self) -> None:
         self.write_rows([{"reward": "?"}])
         self.assertEqual(self.cli().returncode, 0)
         before = self.snapshot()
-        result = self.cli("--max-trades", "3")
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("unrecognized arguments: --max-trades", result.stderr)
-        self.assertNotIn("Traceback", result.stderr)
-        self.assertEqual(self.snapshot(), before)
+        for option in ("--max-trades", "--item-ids", "--output-dir", "--report-dir"):
+            with self.subTest(option=option):
+                result = self.cli(option, "unused")
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"unrecognized arguments: {option}", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(self.snapshot(), before)
 
     def test_required_csv_and_missing_default_registry(self) -> None:
         result = subprocess.run([sys.executable, "-B", generator.__file__], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn("--csv", result.stderr)
         stderr = io.StringIO()
-        with patch.object(generator, "DEFAULT_ITEM_IDS", self.root / "missing.json"), contextlib.redirect_stderr(stderr):
+        with patch.object(generator, "ITEM_IDS_PATH", self.root / "missing.json"), contextlib.redirect_stderr(stderr):
             self.assertEqual(generator.main(["--csv", str(self.source)]), 1)
-        self.assertIn("--item-ids", stderr.getvalue())
+        self.assertIn("ITEM_IDS_PATH", stderr.getvalue())
         self.assertIn("missing.json", stderr.getvalue())
         self.assertNotIn("Traceback", stderr.getvalue())
         self.assertFalse(self.output.exists())
@@ -286,12 +437,12 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
     def test_missing_inputs_and_registry_shapes_preserve_outputs(self) -> None:
         self.run_generator()
         before = self.snapshot()
-        for option in ("--csv", "--item-ids"):
-            self.assert_fatal(self.cli(option, str(self.root / "absent")), before, option)
+        self.assert_fatal(self.cli("--csv", str(self.root / "absent")), before, "--csv")
+        self.assert_fatal(self.cli(item_ids=self.root / "absent"), before, "ITEM_IDS_PATH")
         for contents in ("", "broken", "[]", "{}", '["coal"]', '[" minecraft:coal"]', '[null]', '[1]', '[true]'):
             with self.subTest(contents=contents):
                 self.registry.write_text(contents, encoding="utf-8")
-                self.assert_fatal(self.cli(), before, "--item-ids")
+                self.assert_fatal(self.cli(), before, "ITEM_IDS_PATH")
         self.registry.write_bytes(b"\xff")
         self.assert_fatal(self.cli(), before, "UTF-8")
 
@@ -310,7 +461,7 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
 
     def test_unreadable_dependencies_and_directory_inputs(self) -> None:
         with patch.object(Path, "read_text", side_effect=PermissionError("access denied")):
-            with self.assertRaisesRegex(generator.GenerationError, "--item-ids"):
+            with self.assertRaisesRegex(generator.GenerationError, "ITEM_IDS_PATH"):
                 self.run_generator()
         with patch.object(generator, "load_item_ids", return_value=self.ids), patch.object(Path, "read_text", side_effect=PermissionError("access denied")):
             with self.assertRaisesRegex(generator.GenerationError, "--csv"):
@@ -356,9 +507,9 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
         ):
             with self.subTest(content=content):
                 path.write_text(content, encoding="utf-8")
-                self.assert_fatal(self.cli(), self.snapshot(), "--report-dir")
+                self.assert_fatal(self.cli(), self.snapshot(), "REPORT_DIR")
         path.write_text(original, encoding="utf-8")
-        self.assert_fatal(self.cli("--output-dir", str(self.root / "other")), self.snapshot(), "different output directories")
+        self.assert_fatal(self.cli(output_dir=self.root / "other"), self.snapshot(), "different output directories")
 
     def test_legacy_reports_require_archiving_without_migration(self) -> None:
         self.reports.mkdir()
@@ -471,45 +622,61 @@ class VillagersTradingPlusV1Tests(unittest.TestCase):
         self.assertEqual(len(saved), 1)
         self.assertEqual(saved[0].read_bytes(), old_farmer)
 
-    def test_current_csv_baseline_schema_ids_rows_and_unchanged_inputs(self) -> None:
-        source = generator.PROJECT_ROOT / "docs/trade/custom_trades.csv"
-        registry = generator.DEFAULT_ITEM_IDS
+    def test_current_csv_schema_ids_rows_and_unchanged_inputs(self) -> None:
+        source = updater.DEFAULT_DEST
+        registry = generator.ITEM_IDS_PATH
         if not source.exists() or not registry.exists():
             self.skipTest("The current CSV and target-pack registry are external integration inputs.")
         original_csv, original_registry = source.read_bytes(), registry.read_bytes()
-        summary = generator.generate(source, registry, self.output, self.reports)
-        self.assertEqual({k: summary["counts"][k] for k in ("input_rows", "generated_trades", "skipped_rows", "ignored_rows", "professions")}, {
-            "input_rows": 323, "generated_trades": 129, "skipped_rows": 94, "ignored_rows": 100, "professions": 13,
-        })
+        self.output, self.reports = generator.OUTPUT_DIR, generator.REPORT_DIR
+        summary = generator.generate(source)
+        # The workshop CSV is intentionally editable (and now downloadable).
+        # Fixed fixture tests above establish conversion behavior; this integration
+        # test checks the current export's accounting rather than a historical total.
+        counts = summary["counts"]
+        self.assertEqual(counts["input_rows"], sum(counts[k] for k in ("generated_trades", "skipped_rows", "ignored_rows")))
+        files = [self.output / name for name in summary["generated_files"] if name.endswith(".json")]
+        self.assertEqual(counts["professions"], len(files))
         ids = set(json.loads(original_registry.decode("utf-8-sig")))
         kinds = Counter()
-        for path in self.output.glob("*.json"):
+        for path in files:
             document = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(tuple(document["trades"]), TIERS)
             self.assertTrue(any(document["trades"].values()))
             for trades in document["trades"].values():
                 for trade in trades:
                     kinds[trade["type"]] += 1
-                    keys = ("buy", "reward") if trade["type"].endswith(":buy_item") else ("input_a", "input_b", "sell")
+                    keys = {
+                        "villagertradingplus:buy_item": ("buy", "reward"),
+                        "villagertradingplus:multi_input": ("input_a", "input_b", "sell"),
+                        "villagertradingplus:sell_enchanted_tool": ("basePriceIn", "sell"),
+                        "villagertradingplus:sell_enchanted_book": ("currency",),
+                    }[trade["type"]]
                     self.assertEqual(set(trade), {"type", "max_uses", "villager_experience", "price_multiplier", *keys})
                     for key in keys:
-                        self.assertEqual(set(trade[key]), {"item", "count"})
+                        self.assertEqual(set(trade[key]), {"item"} if key == "currency" else {"item", "count"})
                         self.assertIn(trade[key]["item"], ids)
-                        self.assertGreater(trade[key]["count"], 0)
-        self.assertEqual(kinds, {"villagertradingplus:buy_item": 127, "villagertradingplus:multi_input": 2})
+                        if key != "currency":
+                            self.assertGreater(trade[key]["count"], 0)
+        self.assertTrue(set(kinds).issubset({"villagertradingplus:buy_item", "villagertradingplus:multi_input",
+                                           "villagertradingplus:sell_enchanted_tool", "villagertradingplus:sell_enchanted_book"}))
+        self.assertEqual(sum(kinds.values()), counts["generated_trades"])
         with source.open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle))
         issues = self.issues()
-        self.assertEqual(len({issue["csv_row"] for issue in issues}), 94)
+        self.assertEqual(counts["input_rows"], len(rows))
+        self.assertEqual(counts["ignored_rows"], sum(not any(row[k].strip() for k in generator.TRADE_COLUMNS) for row in rows))
+        self.assertEqual(len({issue["csv_row"] for issue in issues}), counts["skipped_rows"])
         self.assertEqual(len(issues), summary["counts"]["issues"])
         for issue in issues:
             row = rows[int(issue["csv_row"]) - 2]
             self.assertEqual(issue["profession"], row["profession"])
             self.assertEqual(issue["trade_level"], row["trade_level"])
             self.assertEqual(issue["original_value"], row[issue["field"]])
-        first = self.snapshot()
-        generator.generate(source, registry, self.output, self.reports)
-        self.assertEqual(self.snapshot(), first)
+        owned_files = [*files, self.reports / generator.SUMMARY_FILENAME, self.reports / generator.ISSUES_FILENAME]
+        first = {path: path.read_bytes() for path in owned_files}
+        generator.generate(source)
+        self.assertEqual({path: path.read_bytes() for path in owned_files}, first)
         self.assertEqual(source.read_bytes(), original_csv)
         self.assertEqual(registry.read_bytes(), original_registry)
 

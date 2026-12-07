@@ -1,125 +1,105 @@
-# CSV-to-villager-trades generator: specification and version roadmap
+# Custom trades project plan
 
-Last updated: 2026-12-06. **V1 targets VillagersTradingPlus 1.1.1 for NeoForge / Minecraft 1.21.1 and is implemented and verified offline.** In-game validation remains pending. The former CVT implementation and reports remain as byte-verified backups.
+## Scope and document purpose
 
-## Current direction: VillagersTradingPlus V1
+Generate VillagersTradingPlus trade definitions from the workshop CSV and maintain a local snapshot of the published Google Sheets tab. Target **VillagersTradingPlus 1.1.1 for NeoForge / Minecraft 1.21.1**, using source commit [`eb1913f721dd9c0b7f349098d71f342ed164d6f8`](https://github.com/finallion/VillagersTradingPlus/tree/eb1913f721dd9c0b7f349098d71f342ed164d6f8) as the format contract.
 
-The user selected VillagersTradingPlus after reviewing replacement candidates because CVT cannot preserve vanilla's enchantment-dependent pricing through its JSON format. V1 has been rewritten from scratch for ordinary fixed-count trades using the new CSV headers. MoreJS remains an available fallback for future requirements; no runtime integration was added in V1.
+This document contains the current specification, milestone scope, unresolved design decisions and remaining acceptance work. Keep execution logs, command transcripts, test-run totals, implementation history and superseded designs out of it. [README.md](README.md) covers usage and dependencies; generated reports describe individual generation runs.
 
-- Preserve the `.cvt_v1.bak` generator, test module and reports until the user deletes them after testing. Do not overwrite or automatically remove those backups or old CVT configs.
-- Generate directly into the existing datapack's `data/villagertradingplus/default_villager_trades/` directory. The similarly named `vanilla_trades` directory contains reference templates, not active replacement definitions. No separate staging datapack or new pack metadata is needed.
-- Keep validation, complete skip/report diagnostics, friendly dependency failures, deterministic output and safe ownership/rollback. Mod configuration and stack-limit verification remain manual.
-- Keep enchanted/native-pricing rows and the remaining V2–V5 features deferred. Do not reinterpret descriptive price ranges as independent random counts or infer base prices from their endpoints.
+Implement future milestones only after their design is finalized with the user. MoreJS remains an available option if the selected mod cannot support an agreed requirement.
 
-## How to continue
+## Roadmap
 
-Read this document and [README.md](README.md) before working on the generator. Treat this as the persistent project reference across chats. Update milestone status, decisions, open questions, and verification results after relevant work; keep it self-contained. Implement only the requested milestone. Finalize future milestone specifications with the user before implementing them.
-
-The generator is [scripts/generate_villager_trades.py](../../scripts/generate_villager_trades.py); its focused suite is [scripts/test_generate_villager_trades.py](../../scripts/test_generate_villager_trades.py). The user's reference to `test_update_villager_trades` meant this existing test module. Root `AGENTS.md` directs future work to local agent files and relevant Markdown documentation; [this directory's guidance](AGENTS.md) and [the scripts directory's guidance](../../scripts/AGENTS.md) contain the trade-specific instructions. The current input is `custom_trades.csv` in this directory. Never edit it or future input exports without a user request. The older filename mentioned in the historical log identifies the original export, not the current input.
-
-## VillagersTradingPlus V1: settled specification
-
-- Target VillagersTradingPlus **1.1.1 for NeoForge / Minecraft 1.21.1**, pinned to source commit [`eb1913f721dd9c0b7f349098d71f342ed164d6f8`](https://github.com/finallion/VillagersTradingPlus/tree/eb1913f721dd9c0b7f349098d71f342ed164d6f8). The new generator and test module were authored as fresh files after archiving the old files; they do not import or wrap the CVT implementation.
-- Python 3.10+, standard library only. Execution dependencies are the UTF-8/BOM CSV and a nonempty JSON list of lowercase namespaced item IDs. No runtime network, Java/Minecraft installation, source checkout or stack-limit export is required. README enumerates each dependency, format, default and override.
-- CLI: required `--csv`; registry default `docs/loot_docs/minecraft_item_ids.json`; final JSON directory default `sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades`; reports default `docs/trade`. Retain `--item-ids`, `--output-dir` and `--report-dir`, with repository-anchored defaults and working-directory-relative explicit paths.
-- Remove `--max-trades`. The user manages `trade_offers_per_level` in VillagersTradingPlus's own configuration; its default is two. Do not read or modify that configuration.
-- Required headers: `profession,trade_level,buy,reward,max_uses,villager_experience,price_multiplier`. Permit reordered/trimmed headers and ignored extra metadata such as `Completed`; no legacy aliases. Empty trade scaffolds and blank records are ignored; partially populated, short and long records are diagnosed.
-- `buy` is what the player gives; `reward` is what the villager gives. Accept `[positive integer] item_id`, default quantity one, default namespace `minecraft:`. Require exact item-registry membership and reject air. Never repair names, substitute items or infer another namespace.
-- Support 13 vanilla trading professions and levels 1–5. Quantities/uses are positive Java 32-bit integers; XP is a nonnegative Java 32-bit integer; multipliers are finite and nonnegative within Java float bounds. Preserve counts without vanilla stack-size assumptions or item-component overrides. KubeJS-adjusted limits are a runtime concern.
-- Preserve order and duplicates within each tier. Generate one nonempty file per profession, including all five ordered tier arrays. A one-input trade uses `villagertradingplus:buy_item` with `buy` and `reward`; a two-input trade uses `villagertradingplus:multi_input` with ordered `input_a`, `input_b` and `sell`. Stack fields are `item` and `count`; all three trade settings are explicit. Do not infer a currency or emit CVT fields.
-- Parse ranges enough to report `unsupported_range`, including equal-bound ranges and both hyphen/en-dash forms. Also report independently invalid numeric bounds and unknown IDs. Never sample, expand, truncate or derive native pricing from a range.
-- Defer enchantment/native-pricing rules, selection groups, dyed equipment, effect data and explorer maps. Keep placeholders, unsupported annotations, pair packs and multiple-output anomalies skipped. Explicit registered colors, concrete boats and ordinary registered items with special-looking names remain ordinary items.
-- Collect every independently detectable issue per populated row before skipping it. Preserve the seven diagnostic fields: logical CSV row, profession, level, field, original value, reason code and explanation. A quoted multiline cell is one logical record. Row skips do not abort the run.
-- Write profession JSONs directly to the final directory in the existing datapack. Keep `skipped_rows.csv` (UTF-8/BOM) and readable `summary.txt` directly in the report directory; create no `generated` folder, ZIP, extra datapack or `pack.mcmeta`.
-- The summary records the `vtp-v1` ownership format, backend/version/source, inputs, both destinations, counts, profession/issue totals and owned basenames. No timestamp. Require matching ownership and directories, reject conflicts/unsafe paths/links/junctions/input collisions, and replace/remove only owned outputs. Preserve backups and unrelated files.
-- Preflight dependencies and the entire CSV before mutation. Stage temporary replacement files beside each destination, back up originals, commit the summary last, and roll back ordinary failures across both destinations. Retain recovery backups with actionable paths if rollback itself fails. This is write safety, not a staging datapack or deployment step.
-- Do not automatically migrate CVT schemas/layouts. Active recognized CVT reports require archiving or a fresh report directory. During the rewrite the two old reports were archived alongside the source/test backups, each using the `.cvt_v1.bak` suffix with byte verification.
-- Expected failures identify the file, problem and correction without tracebacks. Exit 0 for successful processing, including all-skipped runs; 1 for fatal dependency/output failures; 2 for argument errors.
-
-## CVT V1: reference implementation specification
-
-This section documents the archived CVT-specific implementation for historical comparison. Its field names, range conversion, output locations and migration behavior do not describe the active VTP generator.
-
-Original goal: generate usable ordinary-item CVT profession configs from a potentially malformed workshop CSV, and give the user a complete list of skipped entries to fix upstream.
-
-- Python 3.10+, standard library only. Required inputs are the UTF-8/BOM CSV and a nonempty JSON list of namespaced registry IDs. No runtime network, mod source checkout, Minecraft, or Java dependency.
-- CLI: required `--csv`; `--item-ids` defaults to the repository's `docs/loot_docs/minecraft_item_ids.json`; `--output-dir` defaults to repository `config/custom_trades` for profession JSONs; `--report-dir` defaults to `docs/trade` for `skipped_rows.csv` and `summary.txt`; `--max-trades` defaults to 2. Do not create a `generated` subfolder.
-- Preserve the existing seven trade columns. Ignore `Completed` and other metadata. Ignore empty trade scaffolds, without treating checkbox state as a readiness gate.
-- Item grammar is `[quantity or inclusive range] item_id`. Missing quantity means 1; missing namespace means `minecraft:`. Accept hyphens and en dashes. Never correct item names, aliases, or namespaces.
-- Check every item against the supplied registry. A stale registry is corrected by supplying a fresh export, not by weakening validation.
-- Support up to two inputs separated by `+`, with a single output. Preserve source order, duplicate trades, prices, uses, experience, and multipliers.
-- Support the 13 vanilla trading professions and levels 1–5. Require positive counts/uses, nonnegative integer XP, and finite nonnegative multipliers within Java's supported numeric bounds. Reject air as an empty trade item.
-- Collect all independently detectable issues per populated row, then skip the whole row. Keep generating other valid rows. Report placeholders, partial rows, malformed values, unknown names, unsupported syntax, and anomalous multiple outputs.
-- Defer enchantments, stews, effect-bearing potions/arrows, variant selection, dyed gear, and explorer maps. Do not silently discard metadata to create a different trade. Concrete registered colors such as `white_wool` and ordinary items such as `enchanted_golden_apple` are supported.
-- Follow CVT source commit `5e4668190fef4477332045607cc675404157d083`: `amountRange` is an inclusive offset. `17-34 emerald` maps to amount 17, amountRange 17. Fixed counts omit amountRange. README records the disagreement with the wiki.
-- Output one nonempty profession JSON directly under `config/custom_trades`, with `removeOtherTrades: true` and the selected maximum trades per level. Place the two reports directly in `docs/trade`, alongside the existing inputs and docs.
-- Report every issue with logical CSV row number (header = 1), profession, level, field, original value, reason code, and explanation. `summary.txt` records row counts, issue counts, input/source metadata, both output directories, profession counts, and generated basenames as readable `label: value` lines and indented sections, following the existing loot classification text report. Keep the generator marker, matching directory declarations, and final generated-files section usable for ownership checks.
-- Check required dependencies and parse the entire CSV before touching outputs. Expected fatal input/output errors are friendly, actionable, and traceback-free. Row skips return successful completion; fatal errors return nonzero.
-- Use deterministic output and recorded ownership across both directories. Remove only stale generator-owned files, reject unsafe paths and unowned conflicts, preserve unrelated files, and stage beside each destination so replacement and rollback work across drives.
-- When no current summary exists, recognize legacy text or JSON summaries directly in the report directory or its former `generated` subfolder. Migrate only their validated generator-owned files, restore them if writing fails, and remove legacy directories only if empty after success. Subsequent runs use the new text report's directory declarations and basenames for ownership.
-
-The registry was treated as Git-ignored during initial planning, but inspection at implementation time confirmed the snapshot is now tracked. README reflects the current repository state and still treats it as a required external runtime input that may need to be supplied separately. No registry contents or Git tracking were changed by this implementation.
-
-## Milestones
-
-| Version | Status | Intended capability | Decisions required before implementation |
+| Version | Status | Intended capability | Decisions or validation remaining |
 | --- | --- | --- | --- |
-| V1 | Implemented; offline verification passed | Ordinary-item CSV conversion to VillagersTradingPlus, validation, reports and safe regeneration | In-game loading, purchases and KubeJS-adjusted stack behavior remain pending. |
-| V2 | Deferred; design not finalized | Enchanted gear and books | Finalize native-pricing CSV syntax, base costs, pools, allowed/blocked enchantments, levels and overrides; verify the chosen behavior in-game. |
-| V3 | Deferred; order provisional | Boats, colored variants, dyed equipment, banner patterns | Explicit groups, which boat types, selection/weighting, and color syntax. |
-| V4 | Deferred; order provisional | Suspicious stews, potions, tipped arrows, ominous potions | Effect syntax, durations, supported effects, metadata validation, and randomization. |
-| V5 | Deferred; order provisional | Explorer maps | Verify the selected backend can generate maps; define destinations and output data. |
+| V1 | Implemented; runtime acceptance pending | Ordinary fixed-count trades, CSV updater, validation, reports and safe regeneration | In-game loading, actual purchases and KubeJS-adjusted stack behavior. |
+| V2 | Implemented; runtime acceptance pending | Randomly enchanted equipment and books with native pricing | In-game enchantments, prices, purchases and KubeJS interactions. |
+| V3 | Deferred; order provisional | Boats, colored variants, dyed equipment and randomly selected banner-pattern items | Explicit groups, eligible variants, selection, weighting and color syntax. |
+| V4 | Deferred; order provisional | Suspicious stews, potions, tipped arrows and ominous bottles | Effect syntax, durations, amplifiers, validation and randomization. |
+| V5 | Deferred; order provisional | Explorer maps | Backend support, destinations and output data. |
 
-Milestone numbers are a working roadmap, not authorization to implement deferred features or a finalized feature order. Modded professions and broader arbitrary item-data support have no scheduled version.
+Explicit enchantments, custom book pools and per-trade enchantment restrictions are possible future features with no scheduled version; they are outside V2. Modded professions and broader arbitrary item-data support also have no scheduled version. V3 banner-pattern selection means selling a randomly chosen pattern item; randomly decorated banners are outside the scope.
 
-Keep the dye pair pack and both fisherman cooking trades classified as anomalous entries. The user plans to remove the fisherman trades from a subsequent CSV. Do not reverse them automatically or invent a multi-output workaround.
+## Shared generator and ordinary-trade contract
 
-## V2 research: enchantment pricing limitation
+### Inputs and interface
 
-Investigated on 2026-12-05 after the user questioned the wiki's fixed emerald requests. The inspected CVT source remains at commit `5e4668190fef4477332045607cc675404157d083`, also the repository's current `master` head at the time of inspection.
+- Use Python 3.10+ and the standard library only. Required inputs are a UTF-8/BOM CSV and a nonempty JSON list of lowercase namespaced item IDs. Generation requires no network, Minecraft installation, Java, source checkout or stack-limit export.
+- Script: `scripts/generate_villager_trades.py`. Require `--csv`; declare `ITEM_IDS_PATH`, `OUTPUT_DIR` and `REPORT_DIR` inside the generator. Provide no registry/output/report path flags or `--max-trades` option.
+- Configured registry: `docs/loot_docs/minecraft_item_ids.json`. Final JSON directory: `sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades/`. Report directory: `docs/trade/`. Change these through the generator's declarations.
+- Anchor configured project paths to the repository containing the script. Resolve a relative CSV argument against the working directory.
+- Require headers `profession,trade_level,buy,reward,type,max_uses,villager_experience,price_multiplier`. Support reordered headers and surrounding header whitespace; reject missing or duplicate headers. Ignore extra columns, including `Completed`; support no legacy aliases.
+- Preserve the CSV during generation. Corrections belong in the source sheet or a user-requested CSV edit, never inferred substitutions.
 
-Confirmed limitation: CVT's JSON trade pipeline does not call vanilla's enchanted-book or enchanted-equipment trade generators and does not derive emerald cost from the selected enchantment. [`MyTradeConverted.getOffer`](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/MyTradeConverted.java) creates the request stack and enchanted output separately, then uses the request stack's count for the emerald cost. [`EnchantmentResolver.resolve`](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/EnchantmentResolver.java) returns an enchantment and level, without price information.
+### Trade parsing and validation
 
-- `amount` fixes the request count; `amountRange` randomizes it independently. A request such as `5-64 emerald` does not reproduce vanilla book pricing or correlate the cost with the rolled enchantment.
-- `priceMultiplier` controls ordinary merchant price adjustments, not enchantment generation pricing. The wiki's `priceModifier` describes a manually configured per-alternative adjustment, not a vanilla price calculator; the inspected active `MyTradeConverted` path does not apply that field.
-- CVT's random resolver chooses compatible registered enchantments subject to its blacklist. It does not automatically use vanilla's `tradeable` book pool or the equipment enchanting algorithm and `on_traded_equipment` pool. Matching native behavior requires more than a price range.
+- For empty-type ordinary trades, interpret `buy` as what the player gives and `reward` as what the villager gives. Accept `[positive integer] item_id`, defaulting quantity to one and namespace to `minecraft:`. Enchanted types use the field meanings specified below.
+- Require exact registry membership and reject air. Never repair item names or infer another namespace.
+- Support the 13 vanilla trading professions and levels 1–5. Quantities and uses must be positive Java 32-bit integers; XP must be a nonnegative Java 32-bit integer; price multipliers must be finite, nonnegative and within Java float bounds.
+- Preserve quantities without enforcing vanilla stack limits or injecting item components. The installed pack and KubeJS determine effective limits.
+- Permit at most two inputs separated by `+`, in source order, and one output. Preserve duplicate trades and source order within each tier.
+- Ignore blank records and scaffolds with empty `buy`, `reward`, `max_uses`, `villager_experience` and `price_multiplier`. Diagnose short/long records and incomplete populated rows.
+- Recognize hyphen/en-dash ranges, including equal-bound ranges, and report them as unsupported/deferred pricing. Report independently invalid bounds and unknown IDs. Never sample ranges, expand alternatives, infer base prices or choose an endpoint.
+- Skip/report explicit enchantment rules, selection groups, dyed equipment, effect data, explorer maps, unsupported annotations, placeholders and unknown IDs. Random enchanting requires an explicit supported type. Registered ordinary items such as `white_wool`, concrete boat IDs and `enchanted_golden_apple` remain supported.
+- Treat the dye pair pack and both multiple-output fisherman cooking trades as anomalies; do not reverse them or invent workarounds.
+- Collect every independently detectable issue before skipping a populated row. Row issues do not abort generation.
 
-Verified the following normal vanilla 1.21.1 behavior against the cached official server classes with Mojang mappings (`VillagerTrades$EnchantBookForEmeralds` and `VillagerTrades$EnchantedItemForEmeralds`) and the vanilla enchantment tags:
+### Definitions, reports and file safety
 
-```text
-enchanted book:
-  L = selected enchantment level
-  base price = 2 + 3*L + random integer from 0 through 4 + 10*L
-  double that price if the enchantment is in minecraft:double_trade_price
-  cap at 64 emeralds
+- Write one nonempty profession file with a fully namespaced profession and all five ordered tier arrays: `novice`, `apprentice`, `journeyman`, `expert`, `master`, including empty tiers.
+- For ordinary trades, use `villagertradingplus:buy_item` with `buy` and `reward` for one input, or `villagertradingplus:multi_input` with ordered `input_a`, `input_b` and `sell` for two inputs. Explicit enchanted types use the native definitions below.
+- Use stack fields `item` and `count`; explicitly emit `max_uses`, `villager_experience` and `price_multiplier` on every trade. Infer no currency rules and emit no CVT fields.
+- Write directly into the existing datapack's final profession directory. Create no separate datapack, staging package, ZIP, `pack.mcmeta` or `generated` folder.
+- Keep `skipped_rows.csv` and readable `summary.txt` directly in the report directory. Diagnostics include logical CSV row number, profession, level, field, original value, reason code and explanation. A quoted multiline cell is one logical record.
+- Make JSON and reports deterministic. The summary records counts, profession/issue totals, input paths, source contract, both destinations and generated basenames under `vtp-v1` ownership.
+- Preflight dependencies, CSV structure, output collisions, ownership and path safety before mutation. Reject unsafe paths, links/junctions and input/output collisions.
+- Replace/delete only recorded generator-owned files; preserve unrelated files and backups. Use sibling temporary files, transactional replacement and rollback across JSON/report directories, committing the summary last. Retain actionable recovery backups if restoration fails.
+- Perform no automatic CVT schema/layout migration. Recognized legacy reports require manual archiving or another report directory. Preserve existing `.cvt_v1.bak` files and old CVT configs until the user removes them.
+- Give actionable dependency/output errors without tracebacks. Return 0 for completed processing, including skips; 1 for fatal failures; 2 for argument errors.
+- Leave mod configuration manual, including `trade_offers_per_level` (default two). Do not modify it.
 
-enchanted equipment:
-  P = random enchanting power from 5 through 19
-  enchant the item using the native enchanting helper and on_traded_equipment pool
-  base price = min(64, configured base emerald cost + P)
-```
+## Published CSV updater contract
 
-Normal book price ranges before merchant adjustments include level I: 5–19, level III: 11–45, and level V: 17–64. Vanilla `double_trade_price` includes the treasure tag; Mending I therefore has a base price range of 10–38. Ordinary demand/reputation discounts are separate and apply afterward. These Java classes and data exports are research inputs, not added dependencies of the Python v1 generator.
+- Script: `scripts/update_villager_trades_csv.py`, Python 3.10+, standard library only. Download-only dependencies are network access to the published HTTPS CSV and a writable destination. No Google credentials, OAuth or third-party packages.
+- Declare `DEFAULT_URL` inside the updater for the published Google Sheets tab `gid=1491219249`, whose full URL is recorded in the script and README. Keep `--url` as an optional override; follow redirects with a 30-second network timeout.
+- Use `--dest` for the local snapshot, defaulting to repository `docs/trade/custom_trades.csv`. Defaults are repository-anchored; explicit relative paths use the working directory.
+- Download only unless `--generate` is supplied. Invoke the sibling generator with the same interpreter and its existing `--csv` argument, using the paths declared inside the generator. Provide no registry/output/report path flags in the updater.
+- Before writing, check UTF-8/BOM, strict CSV quoting, unique trimmed headers, the eight required columns and at least one populated trade row. Reject HTML/error exports. Leave individual trade issues and inconsistent record widths to generator diagnostics; preserve downloaded bytes exactly. Match the generator's five-field scaffold detection, excluding `type`.
+- Before replacing changed bytes, atomically save and verify the previous snapshot as `DEST.bak`. Keep one rolling backup; create none on first download. Unchanged bytes leave CSV/backup untouched but still allow requested generation. Ignore `docs/trade/*.csv.bak` in Git.
+- Use sibling temporary files and atomic replacement. Reject destination/backup links, junctions, incorrect file types and collisions with scripts/registry.
+- Download, validation or backup failure leaves the current CSV in place and prevents generation. A failed final CSV replacement retains the prior CSV and verified backup. Never fall back to generation from an older snapshot after a failed download.
+- Generation failure retains the downloaded CSV and backup, reports partial success and delegates generated-output rollback to the generator.
+- Use friendly errors without tracebacks, exit 1 for updater failures, 2 for argument errors and propagate a completed generator's nonzero exit status. Keep standalone generation available offline.
 
-The following runtime approaches were considered before the decision to replace CVT. They are retained as research context; the next V1 specification must target the selected replacement or MoreJS solution:
+## V2 specification and future milestone requirements
 
-- Reuse vanilla `ItemListing` generators through a verified KubeJS/MoreJS integration or a small runtime adapter. This is the most faithful candidate because vanilla selects the enchantment and corresponding price together. Check custom XP/uses/multiplier requirements and CVT's clearing/registration order: CVT currently uses `removeOtherTrades: true`, so an add-on's trades must not be cleared afterward.
-- Extend CVT with an explicit vanilla trade-generation mode or equivalent price-coupled runtime behavior.
-- Deliberately choose explicit enchantment/level entries with configured prices or ranges. This would need its own specification, including pool weighting and doubled/capped price distributions; do not present it as automatic native generation.
+### V2: enchantments and native pricing
 
-The existing `scripts/kubejs/server_scripts/villager_trades.js` contains a native `EnchantBookForEmeralds` call, currently commented out while testing CVT. It is useful integration context, not a currently active solution. No script logic, trade configs, or commented-out callbacks were changed during this investigation.
+Select enchantments and their corresponding emerald costs together through supported native behavior. CSV ranges can describe possible vanilla prices; they must not become independent random quantities. Distinguish native enchantment-dependent costs from ordinary demand/reputation adjustments.
 
-## Stew research retained for V4
+Limit V2 to VTP's native random equipment and book trade types. Equipment uses the shared on-traded-equipment enchantment pool and built-in enchanting-power roll; books use the shared tradeable enchantment pool and each selected enchantment's native level bounds. Do not add fixed levels, explicit enchantments, custom pools or per-trade restrictions in V2.
 
-Proposed explicit syntax (not accepted by v1):
+Require `type=sell_enchanted_book` for native random books. Read only a currency item ID from `buy`, defaulting an omitted namespace to `minecraft:`. Require exact registry membership and reject air, quantities, ranges, multiple inputs and annotations; supply no fallback currency. Ignore `reward` entirely. Emit `currency` with only an `item` field; VTP produces one randomly enchanted book, requires one plain book and determines the currency cost at runtime. Validate the implicit book and enchanted-book IDs against the registry. Specify no enchantment level or fixed book price in the CSV.
+
+Use `type=sell_enchanted_tool` for randomly enchanted equipment, with the actual equipment ID in `reward`. Interpret the single fixed-count `buy` stack as VTP's `basePriceIn`; emit the single `reward` stack as `sell`. Add no separate base-price column. Skip/report missing costs, ranges, unknown IDs, annotations and multiple stacks. Preserve positive counts without stack-limit inference. Trust VTP to determine enchantability, including for registered unsuitable or modded items; require no eligibility allowlist or additional metadata export.
+
+Accept either enchanted type with or without the `villagertradingplus:` prefix and emit fully namespaced JSON. Skip/report other nonempty types. Leave `type` empty for ordinary trades and infer no enchanted behavior from `reward`; do not repair `enchanted_*` IDs. Preserve common profession/tier/numeric validation, uses, XP and price multipliers, order, duplicates and all independently detectable diagnostics. A type value alone remains an empty scaffold; ignored book rewards receive no item diagnostics, but malformed CSV widths still do.
+
+Keep Python 3.10+ and standard-library-only execution. Emit deterministic rules and leave all random rolls to VTP. Generator version is `2.0`; retain `vtp-v1` as the ownership-format identifier so valid existing reports regenerate without migration. Preserve existing CLI/path declarations and output safety. Keep the common `buy`/`reward` representation and necessary trade-specific transformations without redundant columns or arbitrary header renaming.
+
+### V3: item variants
+
+Define explicit groups and selection/weighting rules for boats, colored variants, dyed equipment and banner-pattern items. Distinguish concrete registered IDs from selection syntax. Decide which variants are eligible and how custom dye data is represented.
+
+### V4: effects
+
+Proposed syntax, subject to design approval and not accepted in V1:
 
 ```text
 3 suspicious_stew (effect=night_vision;duration=100t)
 ```
 
-`100t` means 100 game ticks (five seconds at 20 ticks/second). The syntax remains a proposal; the user explicitly chose to defer all stew conversion.
-
-Vanilla 1.21.1 expert farmer trade code offers one stew for one emerald, with 12 maximum uses, 15 villager XP, and a 0.05 price multiplier. The pool contains these six effect/duration variants:
+Use explicit tick durations or an approved vanilla-duration table rather than silently inheriting a mod default. The vanilla 1.21.1 suspicious-stew durations to account for are:
 
 | Effect ID (minecraft namespace) | Ticks | Seconds |
 | --- | ---: | ---: |
@@ -130,38 +110,19 @@ Vanilla 1.21.1 expert farmer trade code offers one stew for one emerald, with 12
 | poison | 280 | 14 |
 | saturation | 7 | 0.35 |
 
-Verified during planning by inspecting the cached official 1.21.1 server classes with Mojang mappings: `VillagerTrades`, `VillagerTrades$SuspiciousStewForEmerald`, and `MobEffects`. These cached Java files are research inputs only, not generator dependencies.
+Finalize supported effects, potion/arrow types, duration/amplifier syntax, validation and randomization before implementation.
 
-Stew variants use the same item ID with effect data attached. The inspected [CVT TradeItem source](https://github.com/DraconicArcher/CustomVillagerTrades/blob/5e4668190fef4477332045607cc675404157d083/src/main/java/uk/co/dotcode/customvillagertrades/trades/TradeItem.java) writes a stew effects component from each effect key and duration; its stew path does not use an amplifier. It does not infer the vanilla trade duration from the effect name. A future implementation must choose explicit durations or a documented vanilla-duration table rather than silently inheriting an incidental mod default.
+### V5: explorer maps
 
-## Acceptance and verification log
+Confirm the backend can generate destination-bearing maps, then define destinations, selection rules and required item data. Do not emit ordinary filled maps as substitutes.
 
-V1 acceptance covers namespace/count defaults; registry membership; inclusive ranges and invalid bounds; two inputs; rejection of multiple outputs; deferred features; malformed numbers and rows; empty scaffolds; BOM input; duplicates and source order; complete diagnostics; and deterministic, nonempty profession configs.
+## Acceptance criteria and remaining validation
 
-Dependency/output acceptance covers missing inputs and the default registry, invalid registry structure/encoding, unreadable files, missing/duplicate CSV headers, malformed quoting, actionable CLI failures, unchanged prior outputs after failure, separate default and overridden destinations, readable text summaries, safe ownership validation, migration from legacy generated folders and JSON summaries, preservation of unrelated files, stale-file cleanup, and rollback across output directories after failure.
-
-2026-12-05:
-
-- Implemented the generator, focused tests, README, persistent roadmap, and root agent guidance.
-- Moved trade-specific agent instructions into local `AGENTS.md` files in `scripts/` and `docs/trade/`; root guidance now describes directory-based instruction and Markdown discovery.
-- Ran `python -m unittest discover -s scripts -p test_generate_villager_trades.py -v`: **19 tests passed**.
-- Ran the CLI against the original CSV and current 4,532-item registry snapshot: **325 input rows; 129 generated trades across 13 professions; 96 skipped populated rows; 100 ignored scaffolds; 159 diagnostics**. This matches the planned trade/row baseline exactly.
-- Verified each emitted item's membership in the supplied registry, JSON parsing, source CSV preservation, deterministic reruns, and generated-file ownership behavior through tests.
-- Replaced the JSON summary with readable `summary.txt`, following `resolved_loot_v10_report.txt` formatting. Added safe migration of legacy ownership data, text ownership checks, and migration rollback coverage. Updated the README and CLI output.
-- Reran the focused suite after the text-report change: **23 tests passed**. Regenerated the existing output, removed its owned legacy `summary.json`, and verified that the 13 profession configs, skipped-row report, and input CSV were byte-for-byte unchanged. Counts remain at the original baseline.
-- Split the default destinations: profession JSONs now go directly to repository `config/custom_trades`; `summary.txt` and `skipped_rows.csv` go directly to `docs/trade`. Added `--report-dir`, explicit directory ownership declarations, and staging/rollback across directories. The focused suite now has **27 passing tests**, including legacy-folder migration, default destinations, unrelated-file preservation, and report-staging failure.
-- Migrated the existing generated output to those destinations. All 13 JSON files, the skipped-row report, and the input CSV retained identical contents. Removed the now-empty `docs/trade/generated` tree; generation counts remain unchanged.
-- The user decided to replace CVT and revisit V1 and the supplied CSV. Backend selection is pending with the user; MoreJS remains an available fallback. Retained the CVT implementation and research as reference material and updated the current roadmap direction.
-- In-game loading and gameplay behavior: **pending**. A compatible runnable CVT instance is not part of this repository workflow. Recheck the source contract if targeting a different mod build.
-
-2026-12-06:
-
-- Implemented the user-approved fresh V1 rewrite targeting VillagersTradingPlus, retaining the old script and test module as `.cvt_v1.bak` files rather than patching or importing them. Archived the old text summary and skipped-row report with the same suffix; verified all four backup hashes before and after generation. The user will remove backups before committing after testing.
-- Added the new snake_case CSV contract and direct final output into the existing `rabid_balance` datapack's `data/villagertradingplus/default_villager_trades` directory. Left the existing `pack.mcmeta` untouched. Removed `--max-trades` and documented manual trade-count settings. No mod config or KubeJS script was changed.
-- The current CSV and 4,532-ID registry produced **323 input rows; 129 generated trades across 13 professions; 94 skipped populated rows; 100 ignored scaffolds; 168 diagnostics**. The 129 trades comprise **127 `buy_item` and two `multi_input` definitions**. The baseline matches the old parser's valid/skipped rows for this export; the 13 additional diagnostics explicitly report deferred ranges, accounting for the change from 155 to 168.
-- Ran `python -B -m unittest discover -s scripts -p test_generate_villager_trades.py -v`: **30 tests run; 29 passed; one real-symlink test skipped because this Windows host does not permit creating links**. A separate simulated Windows reparse-point rejection test passed. The new current-CSV integration test ran, unlike the historical test for the removed original filename.
-- Tests cover both trade shapes, tier placement, defaults, BOM/reordered headers, preserved quantities and duplicates, complete diagnostics/logical row numbers, deferred ranges/features, missing/invalid/unreadable dependencies, absent default registry, CLI errors, deterministic reruns, safe ownership/stale cleanup, unrelated-file preservation, transactional rollback and retained backups after restoration failure.
-- Verified every generated JSON parses, every emitted item is present in the supplied registry, the output schema has no CVT fields, and reports account for all rows. Checked the source CSV, registry and pack metadata against their original hashes; all remain unchanged. Backups remain intact and outside output ownership.
-- In-game loading, actual purchases and KubeJS-adjusted stack behavior remain **pending**. Offline stack-limit validation and a runtime metadata export were explicitly excluded from V1. V2–V5 remain deferred; no native pricing or special item-data generation was added.
-
-Next work: test the existing datapack in the target VillagersTradingPlus/NeoForge instance, inspect the reports and correct source-export issues as desired. The user will remove the CVT backups after testing. Finalize a future milestone's design only when requested; do not expand V1 automatically.
+- Cover defaults, BOM/reordered headers, exact registry validation, all four trade shapes, tier placement, empty tiers, duplicates, ordering and preserved quantities, including five rabbit stews.
+- Cover enchanted type selection/namespaces, equipment costs, trusted runtime eligibility, book currency-only grammar, ignored rewards, implicit registry IDs and no reward-based inference.
+- Cover numeric boundaries, partial records, malformed quantities, both range separators, deferred features, multiple outputs and multiple diagnostics per row.
+- Cover missing/unreadable/invalid dependencies, absent default registry, actionable errors, correct exit codes, no tracebacks and unchanged outputs after fatal failures.
+- Verify parseable deterministic JSON, registered emitted IDs, accurate logical row numbers and report accounting. Use fixed fixtures for behavior and accounting/schema checks for the editable workshop CSV rather than fixed live-data totals.
+- Cover stale-owned-file removal, unrelated-file preservation, ownership/path rejection and rollback after failures in either destination.
+- Cover updater download/validation failures, exact-byte backup rotation, unchanged snapshots, write failures, CLI behavior and real-generator integration. End-to-end verification uses configured paths without asserting particular locations and mocks downloads with the current local CSV bytes to preserve the supplied export; isolate destructive failure fixtures.
+- Remaining runtime acceptance: load the existing datapack in the target VillagersTradingPlus/NeoForge instance, make actual purchases and verify KubeJS-adjusted stack behavior.

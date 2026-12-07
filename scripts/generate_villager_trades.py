@@ -1,4 +1,4 @@
-"""Generate VillagersTradingPlus V1 profession definitions from a trade CSV.
+"""Generate VillagersTradingPlus V2 profession definitions from a trade CSV.
 
 Python 3.10+, standard library only. See docs/trade/README.md for the contract.
 """
@@ -22,11 +22,12 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_ITEM_IDS = PROJECT_ROOT / "docs/loot_docs/minecraft_item_ids.json"
-DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades"
-DEFAULT_REPORT_DIR = PROJECT_ROOT / "docs/trade"
+# Project paths: edit these declarations to change the registry or destinations.
+ITEM_IDS_PATH = PROJECT_ROOT / "docs/loot_docs/minecraft_item_ids.json"
+OUTPUT_DIR = PROJECT_ROOT / "sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades"
+REPORT_DIR = PROJECT_ROOT / "docs/trade"
 GENERATOR_NAME = "generate_villager_trades"
-VERSION = "1.0"
+VERSION = "2.0"
 TARGET_MOD = "VillagersTradingPlus"
 TARGET_VERSION = "1.1.1"
 SOURCE_COMMIT = "eb1913f721dd9c0b7f349098d71f342ed164d6f8"
@@ -34,10 +35,11 @@ OWNERSHIP_FORMAT = "vtp-v1"
 SUMMARY_FILENAME = "summary.txt"
 ISSUES_FILENAME = "skipped_rows.csv"
 REQUIRED_COLUMNS = (
-    "profession", "trade_level", "buy", "reward", "max_uses",
+    "profession", "trade_level", "buy", "reward", "type", "max_uses",
     "villager_experience", "price_multiplier",
 )
-TRADE_COLUMNS = REQUIRED_COLUMNS[2:]
+TRADE_COLUMNS = ("buy", "reward", "max_uses", "villager_experience", "price_multiplier")
+ENCHANTED_TYPES = frozenset(("sell_enchanted_tool", "sell_enchanted_book"))
 TIERS = ("novice", "apprentice", "journeyman", "expert", "master")
 PROFESSIONS = frozenset(
     "armorer butcher cartographer cleric farmer fisherman fletcher leatherworker "
@@ -91,7 +93,7 @@ def absolute_path(value: Path) -> Path:
     return Path(os.path.abspath(value))
 
 
-def read_dependency(path: Path, description: str, option: str) -> str:
+def read_dependency(path: Path, description: str, correction: str) -> str:
     try:
         return path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError, ValueError) as error:
@@ -108,30 +110,30 @@ def read_dependency(path: Path, description: str, option: str) -> str:
         else:
             problem = f"cannot be read ({error})"
         raise GenerationError(
-            f"The {description} '{path}' {problem}. Supply the correct file with {option} PATH; "
+            f"The {description} '{path}' {problem}. {correction}; "
             "check its encoding and read permissions."
         ) from error
 
 
 def load_item_ids(path: Path) -> set[str]:
-    contents = read_dependency(path, "item registry", "--item-ids")
+    contents = read_dependency(path, "item registry", "restore the file or edit ITEM_IDS_PATH in generate_villager_trades.py")
     try:
         entries = json.loads(contents)
     except (ValueError, RecursionError) as error:
         raise GenerationError(
             f"The item registry '{path}' is empty or malformed JSON. "
-            "Supply a nonempty JSON list of namespaced item IDs with --item-ids PATH."
+            "Supply a nonempty JSON list of namespaced item IDs at ITEM_IDS_PATH in generate_villager_trades.py."
         ) from error
     if not isinstance(entries, list) or not entries:
         raise GenerationError(
             f"The item registry '{path}' must be a nonempty JSON list of item ID strings, "
-            'such as ["minecraft:emerald"]. Fix the export or use --item-ids PATH.'
+            'such as ["minecraft:emerald"]. Fix the export or edit ITEM_IDS_PATH in generate_villager_trades.py.'
         )
     for index, entry in enumerate(entries, 1):
         if not isinstance(entry, str) or not RESOURCE_ID.fullmatch(entry):
             raise GenerationError(
                 f"The item registry '{path}' has an invalid ID at entry {index}: {entry!r}. "
-                "Use lowercase namespaced strings such as 'minecraft:coal'; fix the export or use --item-ids PATH."
+                "Use lowercase namespaced strings such as 'minecraft:coal'; fix the export or edit ITEM_IDS_PATH in generate_villager_trades.py."
             )
     return set(entries)
 
@@ -162,7 +164,13 @@ class RowValidator:
             return None
         return number
 
-    def stack(self, expression: str, field: str) -> dict | None:
+    def registered_item(self, item_id: str, field: str) -> None:
+        if item_id not in self.registry:
+            self.report(field, "unknown_item", f"Item '{item_id}' is absent from the registry. Correct the source CSV or refresh the registry configured by ITEM_IDS_PATH.")
+        if item_id == "minecraft:air":
+            self.report(field, "empty_item", "Air cannot be used as a trade item.")
+
+    def stack(self, expression: str, field: str, *, defer_features: bool = True) -> dict | None:
         text = expression.strip()
         if not text:
             self.report(field, "missing_item", "An item is required; use '[positive integer] item_id'.")
@@ -170,7 +178,7 @@ class RowValidator:
 
         base, annotation, _ = text.partition("(")
         if annotation:
-            self.report(field, "unsupported_annotation", "Item annotations, variant groups and pair packs are deferred beyond V1.")
+            self.report(field, "unsupported_annotation", "Item annotations, variant groups and pair packs remain deferred.")
         match = STACK.fullmatch(base.strip())
         if match:
             candidate = match["item"]
@@ -180,10 +188,7 @@ class RowValidator:
 
         if re.fullmatch(ITEM_ID, candidate):
             item_id = full_id(candidate)
-            if item_id not in self.registry:
-                self.report(field, "unknown_item", f"Item '{item_id}' is absent from the registry. Correct the source CSV or refresh --item-ids.")
-            if item_id == "minecraft:air":
-                self.report(field, "empty_item", "Air cannot be used as a trade item.")
+            self.registered_item(item_id, field)
             feature = DEFERRED_ITEMS.get(item_id)
             if item_id.startswith("minecraft:") and item_id not in self.registry:
                 if candidate.split(":")[-1].startswith("enchanted_"):
@@ -192,8 +197,11 @@ class RowValidator:
                     feature = "dyed equipment"
                 elif candidate.endswith("_explorer_map"):
                     feature = "explorer maps"
-            if feature:
-                self.report(field, "unsupported_feature", f"This entry requires {feature}, which V1 does not generate.")
+            if feature and defer_features:
+                explanation = ("Random enchantments require an explicit enchanted trade type and real item IDs. Explicit enchantments remain deferred."
+                               if feature == "enchantments and native pricing"
+                               else f"This entry requires {feature}, which this generator does not generate.")
+                self.report(field, "unsupported_feature", explanation)
         else:
             item_id = None
 
@@ -204,11 +212,27 @@ class RowValidator:
             upper = self.integer(match["upper"], field, 1)
             if count is not None and upper is not None and upper < count:
                 self.report(field, "reversed_range", "The range maximum is below its minimum.")
-            self.report(field, "unsupported_range", "V1 requires fixed counts. Pricing ranges are deferred; no quantity or base price is inferred.")
+            self.report(field, "unsupported_range", "A fixed count is required. No quantity or equipment base price is inferred from pricing ranges.")
             return None
         return {"item": item_id, "count": count} if item_id is not None and count is not None else None
 
-    def validate(self) -> tuple[str, int | None, dict, list[Issue]]:
+    def currency(self) -> dict | None:
+        text = self.row["buy"].strip()
+        if not text:
+            self.report("buy", "missing_item", "A currency item ID is required for a random-book trade; for example, 'emerald'.")
+            return None
+        if not re.fullmatch(ITEM_ID, text):
+            self.report("buy", "invalid_currency", "Use only a currency item ID, such as 'emerald' or 'example:coin'; quantities, ranges, multiple inputs and annotations are not allowed.")
+            # Keep independently detectable item/quantity issues without accepting
+            # a stack expression as the currency-only grammar.
+            for part in text.split("+"):
+                self.stack(part, "buy", defer_features=False)
+            return None
+        item_id = full_id(text)
+        self.registered_item(item_id, "buy")
+        return {"item": item_id}
+
+    def common_stats(self) -> tuple[str, int | None, dict]:
         profession = full_id(self.row["profession"].strip())
         if profession not in {f"minecraft:{name}" for name in PROFESSIONS}:
             self.report("profession", "invalid_profession", "Use one of the 13 vanilla trading professions, with optional minecraft: namespace.")
@@ -221,30 +245,50 @@ class RowValidator:
         multiplier = float(text) if DECIMAL.fullmatch(text) else math.nan
         if not math.isfinite(multiplier) or not 0 <= multiplier <= FLOAT_MAX:
             self.report("price_multiplier", "invalid_multiplier", "Expected a finite nonnegative number within Java float limits.")
-
-        buy_parts = self.row["buy"].split("+")
-        reward_parts = self.row["reward"].split("+")
-        if len(buy_parts) > 2:
-            self.report("buy", "too_many_inputs", "A trade supports at most two input stacks.")
-        if len(reward_parts) > 1:
-            self.report("reward", "multiple_outputs", "A trade can give only one output stack; multiple-output anomalies are skipped.")
-        inputs = [self.stack(part, "buy") for part in buy_parts]
-        rewards = [self.stack(part, "reward") for part in reward_parts]
-        trade = {
-            "type": "villagertradingplus:buy_item" if len(inputs) == 1 else "villagertradingplus:multi_input",
+        return profession, level, {
             "max_uses": uses,
             "villager_experience": experience,
             "price_multiplier": multiplier,
         }
+
+    def item_trade(self, kind: str) -> dict:
+        buy_parts = self.row["buy"].split("+")
+        reward_parts = self.row["reward"].split("+")
+        enchanted = kind == "sell_enchanted_tool"
+        max_inputs = 1 if enchanted else 2
+        if len(buy_parts) > max_inputs:
+            self.report("buy", "too_many_inputs", "Enchanted equipment requires one base-cost stack." if enchanted else "A trade supports at most two input stacks.")
+        if len(reward_parts) > 1:
+            self.report("reward", "multiple_outputs", "A trade can give only one output stack; multiple-output anomalies are skipped.")
+        inputs = [self.stack(part, "buy", defer_features=not enchanted) for part in buy_parts]
+        rewards = [self.stack(part, "reward", defer_features=not enchanted) for part in reward_parts]
+        if enchanted:
+            return {"type": "villagertradingplus:sell_enchanted_tool", "basePriceIn": inputs[0], "sell": rewards[0]}
+        trade = {"type": "villagertradingplus:buy_item" if len(inputs) == 1 else "villagertradingplus:multi_input"}
         if len(inputs) == 1:
             trade.update(buy=inputs[0], reward=rewards[0])
         else:
             trade.update(input_a=inputs[0], input_b=inputs[1], sell=rewards[0])
+        return trade
+
+    def validate(self) -> tuple[str, int | None, dict, list[Issue]]:
+        profession, level, stats = self.common_stats()
+        raw_kind = self.row["type"].strip()
+        kind = raw_kind.removeprefix("villagertradingplus:")
+        if raw_kind and kind not in ENCHANTED_TYPES:
+            self.report("type", "unsupported_type", "Leave type empty for ordinary trades, or use sell_enchanted_tool / sell_enchanted_book (optionally prefixed with villagertradingplus:).")
+        if kind == "sell_enchanted_book":
+            trade = {"type": "villagertradingplus:sell_enchanted_book", "currency": self.currency()}
+            for item_id in ("minecraft:book", "minecraft:enchanted_book"):
+                self.registered_item(item_id, "type")
+        else:
+            trade = self.item_trade(kind)
+        trade.update(stats)
         return profession, level, trade, self.issues
 
 
 def convert_csv(path: Path, registry: set[str]) -> tuple[dict, list[Issue], dict]:
-    contents = read_dependency(path, "trade CSV", "--csv")
+    contents = read_dependency(path, "trade CSV", "supply the correct file with --csv PATH")
     reader = csv.reader(io.StringIO(contents, newline=""), strict=True)
     documents: dict[str, dict] = {}
     issues: list[Issue] = []
@@ -290,7 +334,7 @@ def check_directory(path: Path) -> None:
         except FileNotFoundError:
             continue
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0):
-            raise GenerationError(f"Output path '{candidate}' is a link or junction. Choose regular directories with --output-dir / --report-dir.")
+            raise GenerationError(f"Output path '{candidate}' is a link or junction. Choose regular directories by editing OUTPUT_DIR / REPORT_DIR in generate_villager_trades.py.")
         if not stat.S_ISDIR(info.st_mode):
             raise GenerationError(f"Output parent '{candidate}' is not a directory. Move the conflicting file or select another output/report directory.")
 
@@ -315,7 +359,7 @@ class OutputLayout:
             return self.trade_dir / filename
         if filename in REPORT_FILES:
             return self.report_dir / filename
-        raise GenerationError(f"Unsafe or unknown owned filename {filename!r}. Restore summary.txt or use a fresh --report-dir.")
+        raise GenerationError(f"Unsafe or unknown owned filename {filename!r}. Restore summary.txt or use a fresh REPORT_DIR in generate_villager_trades.py.")
 
 
 def one_line(value: object) -> str:
@@ -334,11 +378,11 @@ def read_ownership(layout: OutputLayout) -> set[Path]:
             except (OSError, ValueError, UnicodeError, RecursionError):
                 data = None
             if isinstance(data, dict) and data.get("generator") == GENERATOR_NAME:
-                raise GenerationError(f"Legacy CVT report '{legacy}' was found. Archive the old reports or choose a fresh --report-dir; CVT outputs are not migrated.")
+                raise GenerationError(f"Legacy CVT report '{legacy}' was found. Archive the old reports or choose a fresh REPORT_DIR in generate_villager_trades.py; CVT outputs are not migrated.")
         return set()
     lines = summary.read_text(encoding="utf-8-sig").splitlines()
     if any(line.startswith("cvt source commit:") for line in lines):
-        raise GenerationError(f"Legacy CVT report '{summary}' was found. Archive the old reports or choose a fresh --report-dir; CVT outputs are not migrated.")
+        raise GenerationError(f"Legacy CVT report '{summary}' was found. Archive the old reports or choose a fresh REPORT_DIR in generate_villager_trades.py; CVT outputs are not migrated.")
     required = (
         f"generator: {GENERATOR_NAME}", f"ownership format: {OWNERSHIP_FORMAT}",
         f"target mod: {TARGET_MOD}",
@@ -348,16 +392,16 @@ def read_ownership(layout: OutputLayout) -> set[Path]:
     for entry in required:
         label = entry.split(":", 1)[0] + ":"
         if [line for line in lines if line.startswith(label)] != [entry]:
-            raise GenerationError(f"Ownership report '{summary}' is invalid or describes different output directories/backend. Restore its matching VTP summary or choose a fresh --report-dir.")
+            raise GenerationError(f"Ownership report '{summary}' is invalid or describes different output directories/backend. Restore its matching VTP summary or choose a fresh REPORT_DIR in generate_villager_trades.py.")
     marker = "generated files:"
     if not lines or lines[0] != required[0] or lines.count(marker) != 1:
-        raise GenerationError(f"Ownership report '{summary}' has an invalid generated-files section. Restore it or choose a fresh --report-dir.")
+        raise GenerationError(f"Ownership report '{summary}' has an invalid generated-files section. Restore it or choose a fresh REPORT_DIR in generate_villager_trades.py.")
     entries = [line for line in lines[lines.index(marker) + 1:] if line]
     if not entries or any(not line.startswith("  ") for line in entries):
-        raise GenerationError(f"Ownership report '{summary}' has malformed filenames. Restore it or choose a fresh --report-dir.")
+        raise GenerationError(f"Ownership report '{summary}' has malformed filenames. Restore it or choose a fresh REPORT_DIR in generate_villager_trades.py.")
     names = [line[2:] for line in entries]
     if len(names) != len(set(names)) or not REPORT_FILES.issubset(names):
-        raise GenerationError(f"Ownership report '{summary}' has missing or duplicate owned files. Restore it or choose a fresh --report-dir.")
+        raise GenerationError(f"Ownership report '{summary}' has missing or duplicate owned files. Restore it or choose a fresh REPORT_DIR in generate_villager_trades.py.")
     return {layout.destination(name) for name in names}
 
 
@@ -377,7 +421,7 @@ def commit_outputs(layout: OutputLayout, payloads: dict[str, bytes], inputs: set
             active_path = path
             check_file(path)
             if path.resolve() in inputs:
-                raise GenerationError(f"Output '{path}' would replace an input file. Select another --output-dir / --report-dir.")
+                raise GenerationError(f"Output '{path}' would replace an input file. Select OUTPUT_DIR / REPORT_DIR in generate_villager_trades.py.")
             if path.exists() and path in destinations and path not in owned:
                 raise GenerationError(f"Output '{path}' already exists and is not generator-owned. Preserve it and select another output/report directory, or restore its matching VTP summary.")
 
@@ -441,10 +485,10 @@ def commit_outputs(layout: OutputLayout, payloads: dict[str, bytes], inputs: set
                 retain_backups = True
                 folders = ", ".join(str(folder / "original") for folder in workspaces.values())
                 raise GenerationError(f"Could not commit '{failed_path}' ({error}); some originals could not be restored. Backups remain in {folders}. Restore them before rerunning. Details: {'; '.join(restoration_errors)}") from error
-            raise GenerationError(f"Could not commit '{failed_path}' ({error}). Existing output files were restored. Check write permissions, free space and open files, or choose another --output-dir / --report-dir.") from error
+            raise GenerationError(f"Could not commit '{failed_path}' ({error}). Existing output files were restored. Check write permissions, free space and open files, or choose OUTPUT_DIR / REPORT_DIR in generate_villager_trades.py.") from error
         succeeded = True
     except (OSError, UnicodeError, ValueError) as error:
-        raise GenerationError(f"Cannot prepare output '{active_path}' ({error}). Existing output files were not changed. Check permissions, free space and open files, or choose another --output-dir / --report-dir.") from error
+        raise GenerationError(f"Cannot prepare output '{active_path}' ({error}). Existing output files were not changed. Check permissions, free space and open files, or choose OUTPUT_DIR / REPORT_DIR in generate_villager_trades.py.") from error
     finally:
         if not retain_backups:
             for parent, workspace in workspaces.items():
@@ -486,8 +530,11 @@ def render_summary(summary: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def generate(csv_path: Path, item_ids_path: Path = DEFAULT_ITEM_IDS, output_dir: Path = DEFAULT_OUTPUT_DIR,
-             report_dir: Path = DEFAULT_REPORT_DIR) -> dict:
+def generate(csv_path: Path, item_ids_path: Path | None = None, output_dir: Path | None = None,
+             report_dir: Path | None = None) -> dict:
+    item_ids_path = ITEM_IDS_PATH if item_ids_path is None else item_ids_path
+    output_dir = OUTPUT_DIR if output_dir is None else output_dir
+    report_dir = REPORT_DIR if report_dir is None else report_dir
     csv_path, item_ids_path, output_dir, report_dir = map(absolute_path, (csv_path, item_ids_path, output_dir, report_dir))
     registry = load_item_ids(item_ids_path)
     documents, issues, counts = convert_csv(csv_path, registry)
@@ -515,12 +562,9 @@ def generate(csv_path: Path, item_ids_path: Path = DEFAULT_ITEM_IDS, output_dir:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, required=True, help="Required trade CSV, UTF-8 with optional BOM.")
-    parser.add_argument("--item-ids", type=Path, default=DEFAULT_ITEM_IDS, help=f"Required item registry JSON (default: {DEFAULT_ITEM_IDS}).")
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help=f"Final profession JSON directory (default: {DEFAULT_OUTPUT_DIR}).")
-    parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR, help=f"Report directory (default: {DEFAULT_REPORT_DIR}).")
     args = parser.parse_args(argv)
     try:
-        summary = generate(args.csv, args.item_ids, args.output_dir, args.report_dir)
+        summary = generate(args.csv)
     except GenerationError as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

@@ -1,0 +1,158 @@
+{
+  "profession": "minecraft:librarian",
+  "trades": {
+    "novice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:paper",
+          "count": 25
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_book",
+        "currency": {
+          "item": "minecraft:emerald"
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:ink_sac",
+          "count": 5
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      }
+    ],
+    "apprentice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:copper_lantern",
+          "count": 4
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:book",
+          "count": 15
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_book",
+        "currency": {
+          "item": "minecraft:emerald"
+        },
+        "max_uses": 1,
+        "villager_experience": 10,
+        "price_multiplier": 0.2
+      }
+    ],
+    "journeyman": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:bookshelf",
+          "count": 6
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_book",
+        "currency": {
+          "item": "minecraft:emerald"
+        },
+        "max_uses": 1,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:candle",
+          "count": 10
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      }
+    ],
+    "expert": [
+      {
+        "type": "villagertradingplus:sell_enchanted_book",
+        "currency": {
+          "item": "minecraft:emerald"
+        },
+        "max_uses": 1,
+        "villager_experience": 20,
+        "price_multiplier": 0.2
+      }
+    ],
+    "master": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        "reward": {
+          "item": "minecraft:name_tag",
+          "count": 1
+        },
+        "max_uses": 3,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_book",
+        "currency": {
+          "item": "minecraft:emerald"
+        },
+        "max_uses": 1,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      }
+    ]
+  }
+}

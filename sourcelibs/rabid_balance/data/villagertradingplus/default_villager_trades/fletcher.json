@@ -1,0 +1,144 @@
+{
+  "profession": "minecraft:fletcher",
+  "trades": {
+    "novice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:stick",
+          "count": 39
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:arrow",
+          "count": 16
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.5
+      },
+      {
+        "type": "villagertradingplus:multi_input",
+        "input_a": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "input_b": {
+          "item": "minecraft:gravel",
+          "count": 10
+        },
+        "sell": {
+          "item": "minecraft:flint",
+          "count": 6
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.5
+      }
+    ],
+    "apprentice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:flint",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:bow",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      }
+    ],
+    "journeyman": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:string",
+          "count": 12
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:crossbow",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      }
+    ],
+    "expert": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:feather",
+          "count": 17
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:tripwire_hook",
+          "count": 10
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      }
+    ],
+    "master": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "profession": "minecraft:cleric",
+  "trades": {
+    "novice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:rotten_flesh",
+          "count": 12
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      }
+    ],
+    "apprentice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:gold_ingot",
+          "count": 3
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:lapis_lazuli",
+          "count": 5
+        },
+        "max_uses": 3,
+        "villager_experience": 4,
+        "price_multiplier": 0.5
+      }
+    ],
+    "journeyman": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "reward": {
+          "item": "minecraft:glowstone",
+          "count": 1
+        },
+        "max_uses": 3,
+        "villager_experience": 6,
+        "price_multiplier": 0.5
+      }
+    ],
+    "expert": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:glass_bottle",
+          "count": 6
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "reward": {
+          "item": "minecraft:ender_pearl",
+          "count": 1
+        },
+        "max_uses": 3,
+        "villager_experience": 20,
+        "price_multiplier": 0.2
+      }
+    ],
+    "master": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:nether_wart",
+          "count": 19
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 5,
+        "price_multiplier": 0.2
+      }
+    ]
+  }
+}

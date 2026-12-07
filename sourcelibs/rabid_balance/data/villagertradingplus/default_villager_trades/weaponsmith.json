@@ -1,0 +1,183 @@
+{
+  "profession": "minecraft:weaponsmith",
+  "trades": {
+    "novice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:coal",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:copper_ingot",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        "reward": {
+          "item": "minecraft:copper_sword",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 5,
+        "price_multiplier": 0.2
+      }
+    ],
+    "apprentice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:iron_ingot",
+          "count": 5
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
+      }
+    ],
+    "journeyman": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        "reward": {
+          "item": "minecraft:iron_sword",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:flint",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:water_bucket",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      }
+    ],
+    "expert": [
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        "sell": {
+          "item": "minecraft:iron_sword",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 20,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:diamond",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:lava_bucket",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      }
+    ],
+    "master": [
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 12
+        },
+        "sell": {
+          "item": "minecraft:diamond_axe",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 20,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        "sell": {
+          "item": "minecraft:diamond_sword",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      }
+    ]
+  }
+}

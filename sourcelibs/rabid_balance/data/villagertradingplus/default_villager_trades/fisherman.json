@@ -1,0 +1,54 @@
+{
+  "profession": "minecraft:fisherman",
+  "trades": {
+    "novice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:string",
+          "count": 12
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:fishing_rod",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      }
+    ],
+    "apprentice": [],
+    "journeyman": [],
+    "expert": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:tropical_fish",
+          "count": 2
+        },
+        "max_uses": 3,
+        "villager_experience": 8,
+        "price_multiplier": 0.5
+      }
+    ],
+    "master": []
+  }
+}
