@@ -28,7 +28,7 @@
         },
         "max_uses": 3,
         "villager_experience": 2,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "apprentice": [
@@ -58,7 +58,7 @@
         },
         "max_uses": 3,
         "villager_experience": 4,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "journeyman": [
@@ -116,7 +116,7 @@
         },
         "max_uses": 3,
         "villager_experience": 6,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       },
       {
         "type": "villagertradingplus:buy_item",
@@ -130,10 +130,53 @@
         },
         "max_uses": 3,
         "villager_experience": 6,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
-    "expert": [],
+    "expert": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:quartz",
+          "count": 12
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 8,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_tagged_item",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "sell": {
+          "tag": "minecraft:terracotta",
+          "count": 5
+        },
+        "max_uses": 3,
+        "villager_experience": 8,
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:sell_tagged_item",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "sell": {
+          "tag": "c:glazed_terracottas",
+          "count": 3
+        },
+        "max_uses": 3,
+        "villager_experience": 8,
+        "price_multiplier": 0.05
+      }
+    ],
     "master": [
       {
         "type": "villagertradingplus:buy_item",
@@ -147,7 +190,21 @@
         },
         "max_uses": 3,
         "villager_experience": 10,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "reward": {
+          "item": "minecraft:quartz_block",
+          "count": 5
+        },
+        "max_uses": 3,
+        "villager_experience": 10,
+        "price_multiplier": 0.05
       }
     ]
   }

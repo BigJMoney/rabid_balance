@@ -170,7 +170,7 @@
         },
         "max_uses": 2,
         "villager_experience": 6,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "journeyman": [

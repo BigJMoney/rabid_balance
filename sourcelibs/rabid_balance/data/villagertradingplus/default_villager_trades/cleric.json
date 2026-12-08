@@ -15,6 +15,20 @@
         "max_uses": 10,
         "villager_experience": 1,
         "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:redstone",
+          "count": 4
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.05
       }
     ],
     "apprentice": [
@@ -44,10 +58,24 @@
         },
         "max_uses": 3,
         "villager_experience": 4,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "journeyman": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:rabbit_foot",
+          "count": 6
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      },
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
@@ -60,7 +88,7 @@
         },
         "max_uses": 3,
         "villager_experience": 6,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "expert": [
@@ -91,6 +119,20 @@
         "max_uses": 3,
         "villager_experience": 20,
         "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:ominous_bottle",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.05
       }
     ],
     "master": [
@@ -106,6 +148,38 @@
         },
         "max_uses": 10,
         "villager_experience": 5,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:experience_bottle",
+          "count": 2
+        },
+        "max_uses": 3,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_potion",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        "convertible": {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        },
+        "sell": {
+          "item": "minecraft:potion",
+          "count": 1
+        },
+        "max_uses": 3,
+        "villager_experience": 25,
         "price_multiplier": 0.2
       }
     ]

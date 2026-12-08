@@ -44,7 +44,7 @@
         },
         "max_uses": 10,
         "villager_experience": 2,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       },
       {
         "type": "villagertradingplus:buy_item",
@@ -58,10 +58,41 @@
         },
         "max_uses": 3,
         "villager_experience": 4,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "chalk:chalk",
+          "count": 5
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 2,
+        "price_multiplier": 0.2
       }
     ],
     "journeyman": [
+      {
+        "type": "villagertradingplus:sell_map",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 10
+        },
+        "buy": {
+          "item": "minecraft:map",
+          "count": 1
+        },
+        "structure_id": "minecraft:on_woodland_explorer_maps",
+        "name": "filled_map.mansion",
+        "decoration": "minecraft:mansion",
+        "max_uses": 1,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
@@ -78,6 +109,23 @@
       }
     ],
     "expert": [
+      {
+        "type": "villagertradingplus:sell_map",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 15
+        },
+        "buy": {
+          "item": "minecraft:map",
+          "count": 1
+        },
+        "structure_id": "minecraft:on_ocean_explorer_maps",
+        "name": "filled_map.monument",
+        "decoration": "minecraft:monument",
+        "max_uses": 1,
+        "villager_experience": 20,
+        "price_multiplier": 0.2
+      },
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
@@ -106,6 +154,23 @@
         },
         "max_uses": 10,
         "villager_experience": 4,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_map",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 20
+        },
+        "buy": {
+          "item": "minecraft:map",
+          "count": 1
+        },
+        "structure_id": "minecraft:on_trial_chambers_maps",
+        "name": "filled_map.trial_chambers",
+        "decoration": "minecraft:trial_chambers",
+        "max_uses": 1,
+        "villager_experience": 25,
         "price_multiplier": 0.2
       }
     ]

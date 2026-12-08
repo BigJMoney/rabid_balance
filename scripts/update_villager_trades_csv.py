@@ -37,10 +37,10 @@ DEFAULT_URL = (
 )
 REQUIRED_COLUMNS = (
     "profession", "trade_level", "buy", "reward", "type", "max_uses",
-    "villager_experience", "price_multiplier",
+    "villager_experience", "price_multiplier", "reward components",
 )
 TIMEOUT = 30
-TRADE_COLUMNS = ("buy", "reward", "max_uses", "villager_experience", "price_multiplier")
+TRADE_COLUMNS = ("buy", "reward", "max_uses", "villager_experience", "price_multiplier", "reward components")
 
 
 class UpdateError(Exception):
@@ -157,10 +157,12 @@ def main(argv: list[str] | None = None) -> int:
         protected = {Path(__file__).resolve(), GENERATOR_SCRIPT.resolve()}
         if generator is not None:
             protected.add(generator.ITEM_IDS_PATH.resolve())
+            protected.add(generator.ITEM_TAGS_PATH.resolve())
+            protected.add(generator.SELL_MAP_CONFIG_PATH.resolve())
         check_destination(dest)
         check_destination(backup)
         if any(path.resolve() in protected for path in (dest, backup)):
-            raise UpdateError(f"Destination '{dest}' or its backup would replace a script or registry input. Choose another --dest.")
+            raise UpdateError(f"Destination '{dest}' or its backup would replace a script, registry or trade-config input. Choose another --dest.")
         if args.generate and (generator is None or not GENERATOR_SCRIPT.is_file()):
             raise UpdateError(f"Generator script '{GENERATOR_SCRIPT}' is missing. Restore it before using --generate.")
         data = download(args.url)

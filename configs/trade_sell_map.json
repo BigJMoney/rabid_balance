@@ -1,0 +1,33 @@
+[
+  {
+    "item": "minecraft:woodland_explorer_map",
+    "structure_id": "minecraft:on_woodland_explorer_maps",
+    "name": "filled_map.mansion",
+    "decoration": "mansion"
+  },
+  {
+    "item": "minecraft:trial_explorer_map",
+    "structure_id": "minecraft:on_trial_chambers_maps",
+    "name": "filled_map.trial_chambers",
+    "decoration": "trial_chambers"
+  },
+  {
+    "item": "minecraft:ocean_explorer_map",
+    "structure_id": "minecraft:on_ocean_explorer_maps",
+    "name": "filled_map.monument",
+    "decoration": "monument"
+  },
+
+  {
+    "item": "minecraft:stronghold_explorer_map",
+    "structure_id": "minecraft:on_stronghold_explorer_maps",
+    "name": "",
+    "decoration": "minecraft:red_x"
+  },
+  {
+    "item": "minecraft:desert_pyramid_explorer_map",
+    "structure_id": "minecraft:on_desert_pyramid_explorer_maps",
+    "name": "",
+    "decoration": "desert_pyramid"
+  }
+]

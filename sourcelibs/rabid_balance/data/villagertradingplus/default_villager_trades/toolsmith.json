@@ -5,6 +5,48 @@
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
+          "item": "minecraft:copper_ingot",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:copper_lantern",
+          "count": 2
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:lantern",
+          "count": 1
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
           "item": "minecraft:coal",
           "count": 8
         },
@@ -29,48 +71,6 @@
         "max_uses": 2,
         "villager_experience": 5,
         "price_multiplier": 0.2
-      },
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:copper_ingot",
-          "count": 8
-        },
-        "reward": {
-          "item": "minecraft:emerald",
-          "count": 1
-        },
-        "max_uses": 10,
-        "villager_experience": 1,
-        "price_multiplier": 0.2
-      },
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:emerald",
-          "count": 1
-        },
-        "reward": {
-          "item": "minecraft:copper_lantern",
-          "count": 2
-        },
-        "max_uses": 3,
-        "villager_experience": 2,
-        "price_multiplier": 0.5
-      },
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:emerald",
-          "count": 1
-        },
-        "reward": {
-          "item": "minecraft:lantern",
-          "count": 1
-        },
-        "max_uses": 3,
-        "villager_experience": 2,
-        "price_multiplier": 0.5
       },
       {
         "type": "villagertradingplus:buy_item",
@@ -148,20 +148,6 @@
         "type": "villagertradingplus:buy_item",
         "buy": {
           "item": "minecraft:emerald",
-          "count": 5
-        },
-        "reward": {
-          "item": "minecraft:bell",
-          "count": 1
-        },
-        "max_uses": 1,
-        "villager_experience": 10,
-        "price_multiplier": 0.2
-      },
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:emerald",
           "count": 2
         },
         "reward": {
@@ -184,7 +170,21 @@
         },
         "max_uses": 3,
         "villager_experience": 4,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        "reward": {
+          "item": "minecraft:bell",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 10,
+        "price_multiplier": 0.2
       },
       {
         "type": "villagertradingplus:buy_item",
@@ -202,20 +202,6 @@
       }
     ],
     "journeyman": [
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:flint",
-          "count": 8
-        },
-        "reward": {
-          "item": "minecraft:emerald",
-          "count": 1
-        },
-        "max_uses": 10,
-        "villager_experience": 3,
-        "price_multiplier": 0.2
-      },
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
@@ -270,6 +256,20 @@
         },
         "max_uses": 2,
         "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:flint",
+          "count": 8
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
         "price_multiplier": 0.2
       },
       {

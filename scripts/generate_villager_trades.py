@@ -1,4 +1,4 @@
-"""Generate VillagersTradingPlus V2 profession definitions from a trade CSV.
+"""Generate VillagersTradingPlus V5 profession definitions from a trade CSV.
 
 Python 3.10+, standard library only. See docs/trade/README.md for the contract.
 """
@@ -24,10 +24,12 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Project paths: edit these declarations to change the registry or destinations.
 ITEM_IDS_PATH = PROJECT_ROOT / "docs/loot_docs/minecraft_item_ids.json"
+ITEM_TAGS_PATH = PROJECT_ROOT / "docs/loot_docs/item_tags_by_item-with_loot_tags.json"
+SELL_MAP_CONFIG_PATH = PROJECT_ROOT / "configs/trade_sell_map.json"
 OUTPUT_DIR = PROJECT_ROOT / "sourcelibs/rabid_balance/data/villagertradingplus/default_villager_trades"
 REPORT_DIR = PROJECT_ROOT / "docs/trade"
 GENERATOR_NAME = "generate_villager_trades"
-VERSION = "2.0"
+VERSION = "5.0"
 TARGET_MOD = "VillagersTradingPlus"
 TARGET_VERSION = "1.1.1"
 SOURCE_COMMIT = "eb1913f721dd9c0b7f349098d71f342ed164d6f8"
@@ -36,10 +38,11 @@ SUMMARY_FILENAME = "summary.txt"
 ISSUES_FILENAME = "skipped_rows.csv"
 REQUIRED_COLUMNS = (
     "profession", "trade_level", "buy", "reward", "type", "max_uses",
-    "villager_experience", "price_multiplier",
+    "villager_experience", "price_multiplier", "reward components",
 )
-TRADE_COLUMNS = ("buy", "reward", "max_uses", "villager_experience", "price_multiplier")
+TRADE_COLUMNS = ("buy", "reward", "max_uses", "villager_experience", "price_multiplier", "reward components")
 ENCHANTED_TYPES = frozenset(("sell_enchanted_tool", "sell_enchanted_book"))
+EXPLICIT_TYPES = ENCHANTED_TYPES | {"sell_dyed_armor", "sell_potion", "sell_map"}
 TIERS = ("novice", "apprentice", "journeyman", "expert", "master")
 PROFESSIONS = frozenset(
     "armorer butcher cartographer cleric farmer fisherman fletcher leatherworker "
@@ -52,7 +55,7 @@ FLOAT_MAX = 3.4028234663852886e38
 RESOURCE_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+\Z")
 ITEM_ID = r"(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+"
 STACK = re.compile(
-    rf"(?:(?P<count>[0-9]+)(?:\s*[-\u2013]\s*(?P<upper>[0-9]+))?\s+)?(?P<item>{ITEM_ID})\Z"
+    rf"(?:(?P<count>[0-9]+)(?:\s*[-\u2013]\s*(?P<upper>[0-9]+))?\s+)?(?P<item>#?{ITEM_ID})\Z"
 )
 DECIMAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
 DEFERRED_ITEMS = {
@@ -62,13 +65,128 @@ DEFERRED_ITEMS = {
     "minecraft:splash_potion": "potion data",
     "minecraft:lingering_potion": "potion data",
     "minecraft:tipped_arrow": "arrow effects",
-    "minecraft:ominous_bottle": "ominous-bottle amplifier data",
     "minecraft:filled_map": "map destinations",
 }
 
 
 class GenerationError(Exception):
     """An expected failure with a corrective action suitable for CLI users."""
+
+
+class ComponentSyntaxError(ValueError):
+    """A reward-component cell cannot be converted unambiguously to JSON."""
+
+
+class ComponentParser:
+    """Parse assignment shorthand, without interpreting Minecraft component data."""
+
+    NUMBER = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\Z")
+
+    def __init__(self, text: str):
+        self.text = text
+        self.position = 0
+        self.decoder = json.JSONDecoder()
+
+    def fail(self, message: str) -> None:
+        raise ComponentSyntaxError(f"{message} (character {self.position + 1}).")
+
+    def peek(self) -> str:
+        while self.position < len(self.text) and self.text[self.position].isspace():
+            self.position += 1
+        return self.text[self.position:self.position + 1]
+
+    def take(self, expected: str) -> None:
+        if self.peek() != expected:
+            self.fail(f"Expected '{expected}'")
+        self.position += 1
+
+    def word(self) -> str:
+        self.peek()
+        start = self.position
+        while self.position < len(self.text):
+            char = self.text[self.position]
+            if char.isspace() or char in '=,{}[]"':
+                break
+            self.position += 1
+        if start == self.position:
+            self.fail('Expected a value or key; use double quotes for strings containing delimiters')
+        return self.text[start:self.position]
+
+    def string(self) -> str:
+        try:
+            value, end = self.decoder.raw_decode(self.text, self.position)
+        except ValueError as error:
+            self.fail(f"Invalid double-quoted string: {error}")
+        self.position = end
+        return value
+
+    def pairs(self, closing: str = "") -> dict:
+        result = {}
+        if closing and self.peek() == closing:
+            self.position += 1
+            return result
+        while True:
+            key = self.string() if self.peek() == '"' else self.word()
+            if key in result:
+                self.fail(f"Duplicate key {key!r}")
+            self.take("=")
+            result[key] = self.value()
+            char = self.peek()
+            if char == closing:
+                if closing:
+                    self.position += 1
+                return result
+            self.take(",")
+
+    def value(self):
+        char = self.peek()
+        if char == '"':
+            return self.string()
+        if char == "{":
+            self.position += 1
+            return self.pairs("}")
+        if char == "[":
+            self.position += 1
+            values = []
+            if self.peek() == "]":
+                self.position += 1
+                return values
+            while True:
+                values.append(self.value())
+                if self.peek() == "]":
+                    self.position += 1
+                    return values
+                self.take(",")
+        token = self.word()
+        if token in ("true", "false", "null"):
+            return json.loads(token)
+        if token.lower().lstrip("+-") in ("nan", "inf", "infinity"):
+            self.fail("Nonfinite numbers are not valid JSON; quote this value to use it as a string")
+        if self.NUMBER.fullmatch(token):
+            try:
+                number = json.loads(token)
+            except ValueError:
+                self.fail("Number cannot be represented by this Python interpreter")
+            if isinstance(number, float) and not math.isfinite(number):
+                self.fail("Nonfinite numbers are not valid JSON")
+            return number
+        return token
+
+    def parse(self) -> dict:
+        if not self.peek():
+            return {}
+        if self.peek() == "(":
+            self.fail("Use top-level key=value assignments without enclosing parentheses")
+        try:
+            result = self.pairs()
+            # Also check JSON string escapes and encoder limits, without validating
+            # component names, types, registry references or applicability.
+            json.dumps(result, ensure_ascii=False, allow_nan=False).encode("utf-8")
+            return result
+        except (RecursionError, UnicodeError, ValueError) as error:
+            if isinstance(error, ComponentSyntaxError):
+                raise
+            self.fail(f"Cannot convert component shorthand to JSON: {error}")
 
 
 @dataclass(frozen=True)
@@ -138,11 +256,102 @@ def load_item_ids(path: Path) -> set[str]:
     return set(entries)
 
 
+class ItemTags:
+    """Load the snapshot only when a tagged or dyed trade needs it."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.index: dict[str, set[str]] | None = None
+
+    def load(self) -> dict[str, set[str]]:
+        if self.index is not None:
+            return self.index
+        contents = read_dependency(self.path, "item-tag export", "restore the export or edit ITEM_TAGS_PATH in generate_villager_trades.py")
+        correction = "Supply a nonempty JSON object mapping namespaced item IDs to lists of namespaced item-tag IDs at ITEM_TAGS_PATH."
+        try:
+            entries = json.loads(contents)
+        except (ValueError, RecursionError) as error:
+            raise GenerationError(f"The item-tag export '{self.path}' is empty or malformed JSON. {correction}") from error
+        if not isinstance(entries, dict) or not entries:
+            raise GenerationError(f"The item-tag export '{self.path}' has the wrong structure. {correction}")
+        index: dict[str, set[str]] = {}
+        for item, tags in entries.items():
+            if (not RESOURCE_ID.fullmatch(item) or not isinstance(tags, list)
+                    or any(not isinstance(tag, str) or not RESOURCE_ID.fullmatch(tag) for tag in tags)):
+                raise GenerationError(f"The item-tag export '{self.path}' has an invalid entry for {item!r}. {correction}")
+            for tag in tags:
+                index.setdefault(tag, set()).add(item)
+        self.index = index
+        return index
+
+    def members(self, tag: str) -> set[str]:
+        return self.load().get(tag, set())
+
+
+class SellMapConfig:
+    """Load map presets only for explicit map trades; check syntax, not registries."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.index: dict[str, dict[str, str]] | None = None
+
+    @staticmethod
+    def unique_fields(pairs: list[tuple]) -> dict:
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key {key!r}")
+            result[key] = value
+        return result
+
+    def load(self) -> dict[str, dict[str, str]]:
+        if self.index is not None:
+            return self.index
+        correction = "Fix the lookup file or edit SELL_MAP_CONFIG_PATH in generate_villager_trades.py."
+        contents = read_dependency(self.path, "sell-map config", "restore the lookup file or edit SELL_MAP_CONFIG_PATH in generate_villager_trades.py")
+        try:
+            entries = json.loads(contents, object_pairs_hook=self.unique_fields)
+        except (ValueError, RecursionError) as error:
+            raise GenerationError(f"The sell-map config '{self.path}' is empty or malformed JSON ({error}). {correction}") from error
+        if not isinstance(entries, list) or not entries:
+            raise GenerationError(f"The sell-map config '{self.path}' must be a nonempty JSON array. {correction}")
+        index = {}
+        fields = {"item", "structure_id", "name", "decoration"}
+        for number, entry in enumerate(entries, 1):
+            problem = None
+            if not isinstance(entry, dict) or set(entry) != fields:
+                problem = "must contain exactly item, structure_id, name and decoration"
+            elif any(not isinstance(entry[key], str) for key in fields):
+                bad = ", ".join(sorted(key for key in fields if not isinstance(entry[key], str)))
+                problem = f"requires string values for {bad}"
+            else:
+                for key in ("item", "structure_id", "decoration"):
+                    pattern = RESOURCE_ID if key == "item" else re.compile(ITEM_ID + r"\Z")
+                    if not pattern.fullmatch(entry[key]):
+                        problem = f"has an invalid {key}: {entry[key]!r}; use lowercase identifiers without #" + (" and include the namespace" if key == "item" else "")
+                        break
+                if problem is None:
+                    try:
+                        entry["name"].encode("utf-8")
+                    except UnicodeError:
+                        problem = "has an invalid Unicode string in name"
+                if problem is None and entry["item"] in index:
+                    problem = f"duplicates lookup item {entry['item']!r}"
+            if problem:
+                raise GenerationError(f"Entry {number} in sell-map config '{self.path}' {problem}. {correction}")
+            index[entry["item"]] = {"structure_id": full_id(entry["structure_id"]),
+                                    "name": entry["name"], "decoration": full_id(entry["decoration"])}
+        self.index = index
+        return index
+
+
 class RowValidator:
-    def __init__(self, row: dict[str, str], row_number: int, registry: set[str]):
+    def __init__(self, row: dict[str, str], row_number: int, registry: set[str], tags: ItemTags, maps: SellMapConfig):
         self.row = row
         self.row_number = row_number
         self.registry = registry
+        self.tags = tags
+        self.maps = maps
         self.issues: list[Issue] = []
 
     def report(self, field: str, code: str, explanation: str, original: str | None = None) -> None:
@@ -170,7 +379,34 @@ class RowValidator:
         if item_id == "minecraft:air":
             self.report(field, "empty_item", "Air cannot be used as a trade item.")
 
-    def stack(self, expression: str, field: str, *, defer_features: bool = True) -> dict | None:
+    def ordinary_item(self, item_id: str, field: str, *, defer_features: bool = True) -> None:
+        self.registered_item(item_id, field)
+        if not defer_features:
+            return
+        feature = DEFERRED_ITEMS.get(item_id)
+        if item_id.startswith("minecraft:") and item_id not in self.registry:
+            name = item_id.split(":", 1)[1]
+            if name.startswith("enchanted_"):
+                feature = "enchantments and native pricing"
+            elif name.startswith("dyed_"):
+                feature = "dyed equipment"
+            elif name.endswith("_explorer_map"):
+                feature = "explorer maps"
+        if feature:
+            explanation = ("Random enchantments require an explicit enchanted trade type and real item IDs. Explicit enchantments remain deferred."
+                           if feature == "enchantments and native pricing"
+                           else f"This entry requires {feature}, which this generator does not generate as an ordinary item.")
+            self.report(field, "unsupported_feature", f"Item '{item_id}': {explanation}")
+
+    def referenced_tag(self, tag: str, field: str, *, defer_features: bool = True) -> None:
+        members = self.tags.members(tag)
+        if not members:
+            self.report(field, "unknown_or_empty_tag", f"Item tag '#{tag}' is absent or empty in '{self.tags.path}'. Check its name or refresh ITEM_TAGS_PATH.")
+        for item_id in sorted(members):
+            self.ordinary_item(item_id, field, defer_features=defer_features)
+
+    def stack(self, expression: str, field: str, *, defer_features: bool = True, allow_tags: bool = False,
+              map_lookup: dict[str, dict[str, str]] | None = None) -> dict | None:
         text = expression.strip()
         if not text:
             self.report(field, "missing_item", "An item is required; use '[positive integer] item_id'.")
@@ -186,22 +422,22 @@ class RowValidator:
             self.report(field, "malformed_item", "Cannot parse this entry; use an item ID with an optional positive integer count.")
             candidate = base.split()[-1] if base.split() else ""
 
-        if re.fullmatch(ITEM_ID, candidate):
-            item_id = full_id(candidate)
-            self.registered_item(item_id, field)
-            feature = DEFERRED_ITEMS.get(item_id)
-            if item_id.startswith("minecraft:") and item_id not in self.registry:
-                if candidate.split(":")[-1].startswith("enchanted_"):
-                    feature = "enchantments and native pricing"
-                elif candidate.split(":")[-1].startswith("dyed_"):
-                    feature = "dyed equipment"
-                elif candidate.endswith("_explorer_map"):
-                    feature = "explorer maps"
-            if feature and defer_features:
-                explanation = ("Random enchantments require an explicit enchanted trade type and real item IDs. Explicit enchantments remain deferred."
-                               if feature == "enchantments and native pricing"
-                               else f"This entry requires {feature}, which this generator does not generate.")
-                self.report(field, "unsupported_feature", explanation)
+        tagged = candidate.startswith("#")
+        candidate_id = candidate[1:] if tagged else candidate
+        if re.fullmatch(ITEM_ID, candidate_id):
+            item_id = full_id(candidate_id)
+            if tagged:
+                if allow_tags:
+                    self.referenced_tag(item_id, field, defer_features=defer_features)
+                else:
+                    self.report(field, "unsupported_tag", "Tags require an empty type and one input/output stack; they cannot replace stacks in explicit enchanted, dyed, potion or map trades.")
+            elif map_lookup is not None:
+                if item_id not in map_lookup:
+                    self.report(field, "unknown_map", f"Map lookup key '{item_id}' is absent from '{self.maps.path}'. Correct the reward or add its definition to SELL_MAP_CONFIG_PATH.")
+            elif defer_features:
+                self.ordinary_item(item_id, field)
+            else:
+                self.registered_item(item_id, field)
         else:
             item_id = None
 
@@ -214,7 +450,7 @@ class RowValidator:
                 self.report(field, "reversed_range", "The range maximum is below its minimum.")
             self.report(field, "unsupported_range", "A fixed count is required. No quantity or equipment base price is inferred from pricing ranges.")
             return None
-        return {"item": item_id, "count": count} if item_id is not None and count is not None else None
+        return {"tag" if tagged else "item": item_id, "count": count} if item_id is not None and count is not None else None
 
     def currency(self) -> dict | None:
         text = self.row["buy"].strip()
@@ -251,19 +487,41 @@ class RowValidator:
             "price_multiplier": multiplier,
         }
 
-    def item_trade(self, kind: str) -> dict:
+    def item_trade(self, kind: str, components: dict | None) -> dict:
         buy_parts = self.row["buy"].split("+")
         reward_parts = self.row["reward"].split("+")
         enchanted = kind == "sell_enchanted_tool"
-        max_inputs = 1 if enchanted else 2
+        dyed = kind == "sell_dyed_armor"
+        tagged_buy = any("#" in part.partition("(")[0] for part in buy_parts)
+        tagged_reward = any("#" in part.partition("(")[0] for part in reward_parts)
+        tagged = not kind and (tagged_buy or tagged_reward)
+        if tagged:
+            self.tags.load()
+        if dyed:
+            dyeable = self.tags.members("minecraft:dyeable")
+        max_inputs = 1 if enchanted or dyed or tagged else 2
         if len(buy_parts) > max_inputs:
-            self.report("buy", "too_many_inputs", "Enchanted equipment requires one base-cost stack." if enchanted else "A trade supports at most two input stacks.")
+            self.report("buy", "too_many_inputs", "Tagged, enchanted-equipment and dyed trades require exactly one input stack." if max_inputs == 1 else "A trade supports at most two input stacks.")
+        if tagged and tagged_buy and tagged_reward:
+            self.report("reward", "two_sided_tags", "Tags on both input and output sides are unsupported; use one tagged side and one concrete stack.")
         if len(reward_parts) > 1:
             self.report("reward", "multiple_outputs", "A trade can give only one output stack; multiple-output anomalies are skipped.")
-        inputs = [self.stack(part, "buy", defer_features=not enchanted) for part in buy_parts]
-        rewards = [self.stack(part, "reward", defer_features=not enchanted) for part in reward_parts]
+        inputs = [self.stack(part, "buy", defer_features=not (enchanted or dyed), allow_tags=not kind) for part in buy_parts]
+        rewards = [self.stack(part, "reward", defer_features=not (enchanted or dyed or components is not None), allow_tags=not kind) for part in reward_parts]
+        for reward in rewards:
+            if reward is not None and components is not None:
+                reward["components"] = components
         if enchanted:
             return {"type": "villagertradingplus:sell_enchanted_tool", "basePriceIn": inputs[0], "sell": rewards[0]}
+        if dyed:
+            for reward in rewards:
+                if reward is not None and "item" in reward and reward["item"] not in dyeable:
+                    self.report("reward", "not_dyeable", f"Item '{reward['item']}' is not in minecraft:dyeable in '{self.tags.path}'. Correct the item ID or refresh ITEM_TAGS_PATH.")
+            return {"type": "villagertradingplus:sell_dyed_armor", "priceIn": inputs[0], "sell": rewards[0]}
+        if tagged and tagged_reward:
+            return {"type": "villagertradingplus:sell_tagged_item", "priceIn": inputs[0], "sell": rewards[0]}
+        if tagged:
+            return {"type": "villagertradingplus:buy_tagged_item", "buy": inputs[0], "reward": rewards[0]}
         trade = {"type": "villagertradingplus:buy_item" if len(inputs) == 1 else "villagertradingplus:multi_input"}
         if len(inputs) == 1:
             trade.update(buy=inputs[0], reward=rewards[0])
@@ -271,23 +529,68 @@ class RowValidator:
             trade.update(input_a=inputs[0], input_b=inputs[1], sell=rewards[0])
         return trade
 
+    def potion_trade(self) -> dict:
+        buy_parts = self.row["buy"].split("+")
+        reward_parts = self.row["reward"].split("+")
+        if len(buy_parts) != 2:
+            self.report("buy", "invalid_input_count", "sell_potion requires exactly two concrete stacks in order: priceIn + convertible; for example, '2 emerald + 4 arrow'.")
+        if len(reward_parts) > 1:
+            self.report("reward", "multiple_outputs", "A trade can give only one output stack; multiple-output anomalies are skipped.")
+        inputs = [self.stack(part, "buy", defer_features=False) for part in buy_parts]
+        rewards = [self.stack(part, "reward", defer_features=False) for part in reward_parts]
+        return {"type": "villagertradingplus:sell_potion", "priceIn": inputs[0],
+                "convertible": inputs[1] if len(inputs) > 1 else None, "sell": rewards[0]}
+
+    def map_trade(self) -> dict:
+        entries = self.maps.load()
+        buy_parts = self.row["buy"].split("+")
+        reward_parts = self.row["reward"].split("+")
+        if len(buy_parts) != 2:
+            self.report("buy", "invalid_input_count", "sell_map requires exactly two concrete stacks in order: priceIn + buy; for example, '10 emerald + map'.")
+        if len(reward_parts) > 1:
+            self.report("reward", "multiple_outputs", "A trade can give only one output stack; multiple-output anomalies are skipped.")
+        inputs = [self.stack(part, "buy", defer_features=False) for part in buy_parts]
+        rewards = [self.stack(part, "reward", map_lookup=entries) for part in reward_parts]
+        for reward in rewards:
+            if reward is not None and reward["count"] != 1:
+                self.report("reward", "invalid_map_count", "sell_map creates exactly one explorer map; use an omitted quantity or 1.")
+        self.registered_item("minecraft:filled_map", "type")
+        preset = entries.get(rewards[0].get("item"), {}) if rewards[0] is not None else {}
+        return {"type": "villagertradingplus:sell_map", "priceIn": inputs[0],
+                "buy": inputs[1] if len(inputs) > 1 else None, **preset}
+
     def validate(self) -> tuple[str, int | None, dict, list[Issue]]:
         profession, level, stats = self.common_stats()
+        components = None
+        if self.row["reward components"].strip():
+            try:
+                components = ComponentParser(self.row["reward components"]).parse()
+            except ComponentSyntaxError as error:
+                self.report("reward components", "invalid_components", f"{error} Use comma-separated key=value assignments, {{...}} objects, [...] lists and double-quoted strings.")
         raw_kind = self.row["type"].strip()
         kind = raw_kind.removeprefix("villagertradingplus:")
-        if raw_kind and kind not in ENCHANTED_TYPES:
-            self.report("type", "unsupported_type", "Leave type empty for ordinary trades, or use sell_enchanted_tool / sell_enchanted_book (optionally prefixed with villagertradingplus:).")
+        if raw_kind and kind not in EXPLICIT_TYPES:
+            self.report("type", "unsupported_type", "Leave type empty for ordinary/tagged trades, or use sell_enchanted_tool / sell_enchanted_book / sell_dyed_armor / sell_potion / sell_map (optionally prefixed with villagertradingplus:).")
+        if kind in ("sell_enchanted_book", "sell_potion", "sell_map") and self.row["reward components"].strip():
+            self.report("reward components", "component_conflict", f"{kind} constructs its own output and cannot preserve reward components. Leave this cell empty or use an ordinary trade for a fixed component-bearing reward.")
         if kind == "sell_enchanted_book":
             trade = {"type": "villagertradingplus:sell_enchanted_book", "currency": self.currency()}
             for item_id in ("minecraft:book", "minecraft:enchanted_book"):
                 self.registered_item(item_id, "type")
+        elif kind == "sell_potion":
+            trade = self.potion_trade()
+        elif kind == "sell_map":
+            trade = self.map_trade()
         else:
-            trade = self.item_trade(kind)
+            trade = self.item_trade(kind, components)
         trade.update(stats)
         return profession, level, trade, self.issues
 
 
-def convert_csv(path: Path, registry: set[str]) -> tuple[dict, list[Issue], dict]:
+def convert_csv(path: Path, registry: set[str], tags: ItemTags | None = None,
+                maps: SellMapConfig | None = None) -> tuple[dict, list[Issue], dict]:
+    tags = ItemTags(absolute_path(ITEM_TAGS_PATH)) if tags is None else tags
+    maps = SellMapConfig(absolute_path(SELL_MAP_CONFIG_PATH)) if maps is None else maps
     contents = read_dependency(path, "trade CSV", "supply the correct file with --csv PATH")
     reader = csv.reader(io.StringIO(contents, newline=""), strict=True)
     documents: dict[str, dict] = {}
@@ -309,7 +612,7 @@ def convert_csv(path: Path, registry: set[str]) -> tuple[dict, list[Issue], dict
             if not values or (len(values) == len(header) and not any(row[name].strip() for name in TRADE_COLUMNS)):
                 counts["ignored_rows"] += 1
                 continue
-            validator = RowValidator(row, row_number, registry)
+            validator = RowValidator(row, row_number, registry, tags, maps)
             if len(values) != len(header):
                 validator.report("row", "column_count", f"Expected {len(header)} CSV cells, found {len(values)}. Check missing cells, extra commas and quoting.", json.dumps(values, ensure_ascii=False))
             profession, level, trade, row_issues = validator.validate()
@@ -514,6 +817,8 @@ def render_summary(summary: dict) -> str:
         ("target mod version", TARGET_VERSION), ("minecraft version", "1.21.1"),
         ("vtp source commit", SOURCE_COMMIT), ("input csv", summary["csv"]),
         ("item registry", summary["item_ids"]),
+        *((("item tags", summary["item_tags"]),) if "item_tags" in summary else ()),
+        *((("sell-map config", summary["sell_map_config"]),) if "sell_map_config" in summary else ()),
         ("trade definitions directory", summary["output_dir"]), ("reports directory", summary["report_dir"]),
         ("total rows", summary["counts"]["input_rows"]),
         ("generated trades", summary["counts"]["generated_trades"]),
@@ -531,13 +836,16 @@ def render_summary(summary: dict) -> str:
 
 
 def generate(csv_path: Path, item_ids_path: Path | None = None, output_dir: Path | None = None,
-             report_dir: Path | None = None) -> dict:
+             report_dir: Path | None = None, item_tags_path: Path | None = None,
+             sell_map_config_path: Path | None = None) -> dict:
     item_ids_path = ITEM_IDS_PATH if item_ids_path is None else item_ids_path
     output_dir = OUTPUT_DIR if output_dir is None else output_dir
     report_dir = REPORT_DIR if report_dir is None else report_dir
     csv_path, item_ids_path, output_dir, report_dir = map(absolute_path, (csv_path, item_ids_path, output_dir, report_dir))
     registry = load_item_ids(item_ids_path)
-    documents, issues, counts = convert_csv(csv_path, registry)
+    tags = ItemTags(absolute_path(ITEM_TAGS_PATH if item_tags_path is None else item_tags_path))
+    maps = SellMapConfig(absolute_path(SELL_MAP_CONFIG_PATH if sell_map_config_path is None else sell_map_config_path))
+    documents, issues, counts = convert_csv(csv_path, registry, tags, maps)
     payloads = {f"{profession.split(':')[1]}.json": encode_json(documents[profession]) for profession in sorted(documents)}
     report = io.StringIO(newline="")
     writer = csv.DictWriter(report, fieldnames=ISSUE_COLUMNS, lineterminator="\n")
@@ -554,8 +862,12 @@ def generate(csv_path: Path, item_ids_path: Path | None = None, output_dir: Path
         "issues_by_code": dict(sorted(Counter(issue.reason_code for issue in issues).items())),
         "generated_files": sorted((*payloads, SUMMARY_FILENAME)),
     }
+    if tags.index is not None:
+        summary["item_tags"] = str(tags.path.resolve())
+    if maps.index is not None:
+        summary["sell_map_config"] = str(maps.path.resolve())
     payloads[SUMMARY_FILENAME] = render_summary(summary).encode("utf-8")
-    commit_outputs(OutputLayout(output_dir, report_dir), payloads, {csv_path.resolve(), item_ids_path.resolve()})
+    commit_outputs(OutputLayout(output_dir, report_dir), payloads, {csv_path.resolve(), item_ids_path.resolve(), tags.path.resolve(), maps.path.resolve()})
     return summary
 
 

@@ -19,6 +19,20 @@
       {
         "type": "villagertradingplus:buy_item",
         "buy": {
+          "item": "alexsmobs:maggot",
+          "count": 14
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
           "item": "minecraft:fishing_rod",
           "count": 1
         },
@@ -31,8 +45,52 @@
         "price_multiplier": 0.2
       }
     ],
-    "apprentice": [],
-    "journeyman": [],
+    "apprentice": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:cod",
+          "count": 8
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.05
+      }
+    ],
+    "journeyman": [
+      {
+        "type": "villagertradingplus:buy_tagged_item",
+        "buy": {
+          "tag": "minecraft:boats",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "max_uses": 10,
+        "villager_experience": 3,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:salmon",
+          "count": 8
+        },
+        "max_uses": 3,
+        "villager_experience": 2,
+        "price_multiplier": 0.05
+      }
+    ],
     "expert": [
       {
         "type": "villagertradingplus:buy_item",
@@ -46,9 +104,38 @@
         },
         "max_uses": 3,
         "villager_experience": 8,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:pufferfish",
+          "count": 2
+        },
+        "max_uses": 3,
+        "villager_experience": 8,
+        "price_multiplier": 0.05
       }
     ],
-    "master": []
+    "master": [
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        "sell": {
+          "item": "minecraft:fishing_rod",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      }
+    ]
   }
 }

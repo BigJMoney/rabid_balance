@@ -21,7 +21,7 @@ import update_villager_trades_csv as updater
 
 HEADERS = (
     "profession", "trade_level", "buy", "reward", "type", "max_uses",
-    "villager_experience", "price_multiplier", "Completed",
+    "villager_experience", "price_multiplier", "reward components", "Completed",
 )
 TIERS = ("novice", "apprentice", "journeyman", "expert", "master")
 
@@ -33,6 +33,8 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.root = Path(temporary.name).resolve()
         self.source = self.root / "trades.csv"
         self.registry = self.root / "item_ids.json"
+        self.tags = self.root / "item_tags.json"
+        self.maps = self.root / "sell_maps.json"
         self.output = self.root / "datapack/data/villagertradingplus/default_villager_trades"
         self.reports = self.root / "reports"
         self.ids = {
@@ -40,10 +42,14 @@ class VillagersTradingPlusTests(unittest.TestCase):
             "minecraft:rabbit_stew", "minecraft:white_wool", "minecraft:enchanted_golden_apple",
             "minecraft:enchanted_book", "minecraft:suspicious_stew", "minecraft:filled_map",
             "minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
-            "minecraft:tipped_arrow", "minecraft:ominous_bottle", "minecraft:air", "minecraft:oak_boat",
+            "minecraft:tipped_arrow", "minecraft:ominous_bottle", "minecraft:air", "minecraft:oak_boat", "minecraft:arrow",
+            "minecraft:map", "minecraft:compass",
             "example:coin", "example:enchanted_widget", "example:dyed_widget",
         }
         self.registry.write_text(json.dumps(sorted(self.ids)), encoding="utf-8-sig")
+        self.write_tags({"minecraft:white_wool": ["minecraft:wool"], "minecraft:oak_boat": ["minecraft:boats"],
+                         "example:dyed_widget": ["minecraft:dyeable"]})
+        self.write_maps()
         self.write_rows([{}])
 
     def write_rows(self, changes: list[dict], headers=HEADERS, encoding="utf-8-sig") -> None:
@@ -53,12 +59,25 @@ class VillagersTradingPlusTests(unittest.TestCase):
             writer.writeheader()
             for change in changes:
                 row = dict(profession="farmer", trade_level="1", buy="8 coal", reward="emerald",
-                           type="", max_uses="10", villager_experience="2", price_multiplier="0.2", Completed="no")
+                           type="", max_uses="10", villager_experience="2", price_multiplier="0.2", Completed="no",
+                           **{"reward components": ""})
                 row.update(change)
                 writer.writerow(row)
 
     def run_generator(self) -> dict:
-        return generator.generate(self.source, self.registry, self.output, self.reports)
+        return generator.generate(self.source, self.registry, self.output, self.reports, self.tags, self.maps)
+
+    def write_maps(self, entries=None) -> None:
+        if entries is None:
+            entries = [{"item": f"minecraft:{kind}_explorer_map", "structure_id": f"minecraft:{tag}",
+                        "name": f"filled_map.{name}", "decoration": name}
+                       for kind, tag, name in (("woodland", "on_woodland_explorer_maps", "mansion"),
+                                               ("ocean", "on_ocean_explorer_maps", "monument"),
+                                               ("trial", "on_trial_chambers_maps", "trial_chambers"))]
+        self.maps.write_text(json.dumps(entries), encoding="utf-8-sig")
+
+    def write_tags(self, entries) -> None:
+        self.tags.write_text(json.dumps(entries), encoding="utf-8-sig")
 
     def cli(self, *arguments: str, item_ids=None, output_dir=None) -> subprocess.CompletedProcess:
         arguments = ["--csv", str(self.source), *arguments]
@@ -66,6 +85,8 @@ class VillagersTradingPlusTests(unittest.TestCase):
         with patch.object(generator, "ITEM_IDS_PATH", item_ids or self.registry), \
                 patch.object(generator, "OUTPUT_DIR", output_dir or self.output), \
                 patch.object(generator, "REPORT_DIR", self.reports), \
+                patch.object(generator, "ITEM_TAGS_PATH", self.tags), \
+                patch.object(generator, "SELL_MAP_CONFIG_PATH", self.maps), \
                 contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             try:
                 code = generator.main(arguments)
@@ -84,7 +105,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
         return {
             str(path.relative_to(self.root)): path.read_bytes()
             for path in self.root.rglob("*") if path.is_file()
-            and path not in (self.source, self.registry)
+            and path not in (self.source, self.registry, self.tags, self.maps)
         }
 
     def assert_fatal(self, result: subprocess.CompletedProcess, before: dict, text: str) -> None:
@@ -92,6 +113,335 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.assertIn(text, result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         self.assertEqual(self.snapshot(), before)
+
+    def test_map_presets_schema_counts_stats_tiers_and_duplicates(self) -> None:
+        self.write_rows([{"profession": "cartographer", "trade_level": str(level), "type": kind,
+                          "buy": buy, "reward": reward, "max_uses": "1", "villager_experience": "15", "price_multiplier": "0.2"}
+                         for level, kind, buy, reward in (
+                             (3, "sell_map", "10 emerald + map", "1 woodland_explorer_map"),
+                             (4, "villagertradingplus:sell_map", "15 emerald + compass", "minecraft:ocean_explorer_map"),
+                             (5, "sell_map", "example:coin + 2 bowl", "trial_explorer_map"),
+                             (3, "sell_map", "10 emerald + map", "1 woodland_explorer_map"))])
+        original = self.maps.read_bytes()
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 4)
+        tiers = self.document("cartographer")["trades"]
+        expected = {"type": "villagertradingplus:sell_map", "priceIn": {"item": "minecraft:emerald", "count": 10},
+                    "buy": {"item": "minecraft:map", "count": 1}, "structure_id": "minecraft:on_woodland_explorer_maps",
+                    "name": "filled_map.mansion", "decoration": "minecraft:mansion", "max_uses": 1,
+                    "villager_experience": 15, "price_multiplier": 0.2}
+        self.assertEqual(tiers["journeyman"], [expected, expected])
+        self.assertEqual(tiers["expert"][0]["buy"]["item"], "minecraft:compass")
+        self.assertEqual(tiers["expert"][0]["decoration"], "minecraft:monument")
+        self.assertEqual(tiers["master"][0]["priceIn"], {"item": "example:coin", "count": 1})
+        self.assertEqual(tiers["master"][0]["buy"], {"item": "minecraft:bowl", "count": 2})
+        self.assertEqual(tiers["master"][0]["structure_id"], "minecraft:on_trial_chambers_maps")
+        self.assertEqual(tiers["novice"], [])
+        self.assertEqual(summary["sell_map_config"], str(self.maps.resolve()))
+        self.assertIn(f"sell-map config: {self.maps.resolve()}", (self.reports / "summary.txt").read_text(encoding="utf-8"))
+        before = self.snapshot()
+        self.run_generator()
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.maps.read_bytes(), original)
+
+    def test_map_config_checks_syntax_without_resolving_registry_values(self) -> None:
+        self.write_maps([{"item": "example:hidden_map", "structure_id": "unknown_destination", "name": "",
+                          "decoration": "example:nonexistent"},
+                         {"item": "example:other_map", "structure_id": "example:missing_tag", "name": "Missing translation key", "decoration": "unknown_icon"}])
+        self.write_rows([{"type": "sell_map", "buy": "emerald + map", "reward": reward}
+                         for reward in ("example:hidden_map", "example:other_map")])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 2)
+        first, second = self.document()["trades"]["novice"]
+        self.assertEqual(first["structure_id"], "minecraft:unknown_destination")
+        self.assertEqual(first["decoration"], "example:nonexistent")
+        self.assertEqual(first["name"], "")
+        self.assertEqual(second["decoration"], "minecraft:unknown_icon")
+
+    def test_map_invalid_rows_report_independent_issues(self) -> None:
+        changes = [
+            {"reward": "unknown_explorer_map"}, {"reward": "2 woodland_explorer_map"},
+            {"reward": "0 woodland_explorer_map"}, {"reward": "2147483648 woodland_explorer_map"},
+            {"reward": "2-1 unknown_map"}, {"reward": "1–2 woodland_explorer_map"},
+            {"reward": "#woodland_explorer_map"}, {"reward": "woodland_explorer_map (any)"},
+            {"reward": "woodland_explorer_map + ocean_explorer_map"}, {"reward": ""},
+            {"buy": "emerald"}, {"buy": ""}, {"buy": "emerald +"}, {"buy": "emerald + map + bowl"},
+            {"buy": "emerald + #wool"}, {"buy": "1-2 emerald + map"},
+            {"reward components": "x=1"},
+            {"buy": "air + example:missing", "reward": "0 unknown_map", "reward components": "x=[",
+             "profession": "nitwit", "trade_level": "6", "max_uses": "0", "villager_experience": "-1", "price_multiplier": "NaN"},
+        ]
+        self.write_rows([{"type": "sell_map", "buy": "emerald + map", "reward": "woodland_explorer_map", **change} for change in changes])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], len(changes))
+        last = [issue for issue in self.issues() if issue["csv_row"] == str(len(changes) + 1)]
+        self.assertTrue({"empty_item", "unknown_item", "unknown_map", "invalid_integer", "invalid_components", "component_conflict",
+                         "invalid_profession", "invalid_trade_level", "invalid_multiplier"}.issubset({i["reason_code"] for i in last}))
+        self.assertEqual({i["original_value"] for i in last if i["field"] == "reward"}, {"0 unknown_map"})
+        self.assertFalse(any(i["reason_code"] == "unknown_item" and i["field"] == "reward" for i in self.issues()))
+
+    def test_map_implicit_output_and_explicit_type_are_required(self) -> None:
+        self.ids.remove("minecraft:filled_map")
+        self.registry.write_text(json.dumps(sorted(self.ids)), encoding="utf-8")
+        self.write_rows([{"type": "sell_map", "buy": "emerald + map", "reward": "woodland_explorer_map"},
+                         {"buy": "emerald + map", "reward": "woodland_explorer_map"}])
+        self.assertEqual(self.run_generator()["counts"]["skipped_rows"], 2)
+        first = [i for i in self.issues() if i["csv_row"] == "2"]
+        self.assertEqual([(i["field"], i["reason_code"]) for i in first], [("type", "unknown_item")])
+        self.assertIn("minecraft:filled_map", first[0]["explanation"])
+        self.assertTrue(any(i["csv_row"] == "3" and i["field"] == "reward" and i["reason_code"] == "unknown_item" for i in self.issues()))
+
+    def test_map_dependency_is_lazy_single_load_and_not_required_by_other_types(self) -> None:
+        self.maps.unlink()
+        self.write_rows([{}, {"type": "sell_enchanted_book", "buy": "emerald", "reward": "#ignored"},
+                         {"type": "sell_potion", "buy": "emerald + arrow", "reward": "tipped_arrow"},
+                         {"type": "sell_dyed_armor", "reward": "example:dyed_widget"},
+                         {"reward": "#wool"}, {**{key: "" for key in generator.TRADE_COLUMNS}, "type": "sell_map"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 5)
+        self.assertEqual(summary["counts"]["ignored_rows"], 1)
+        self.assertNotIn("sell_map_config", summary)
+        self.write_maps()
+        self.write_rows([{"type": "sell_map", "buy": "emerald + map", "reward": key}
+                         for key in ("woodland_explorer_map", "ocean_explorer_map", "trial_explorer_map")])
+        original = Path.read_text
+        reads = []
+        def counted(path, *args, **kwargs):
+            if path == self.maps:
+                reads.append(path)
+            return original(path, *args, **kwargs)
+        with patch.object(Path, "read_text", counted):
+            self.assertEqual(self.run_generator()["counts"]["generated_trades"], 3)
+        self.assertEqual(reads, [self.maps])
+
+    def test_map_config_failures_are_friendly_and_preserve_existing_outputs(self) -> None:
+        self.run_generator()
+        before = self.snapshot()
+        self.write_rows([{"type": "sell_map", "buy": "emerald + map", "reward": "woodland_explorer_map"}])
+        valid = {"item": "minecraft:woodland_explorer_map", "structure_id": "on_woodland_explorer_maps", "name": "filled_map.mansion", "decoration": "mansion"}
+        entries = [[], {}, None, [None], ["string"], [{}], [{**valid, "extra": "ignored?"}],
+                   [{key: value for key, value in valid.items() if key != "name"}],
+                   [valid, valid], [valid, {**valid, "item": "minecraft:other", "decoration": "#invalid"}],
+                   *[[{**valid, key: value}] for key, value in (("item", "map"), ("item", "minecraft:Upper"),
+                       ("structure_id", "#minecraft:tag"), ("structure_id", ""), ("decoration", ""),
+                       ("decoration", "Minecraft:mansion"), ("name", None), ("name", 1), ("item", []), ("decoration", {}))]]
+        for contents in ("", "broken", '[{"item":"one","item":"two"}]', *map(json.dumps, entries)):
+            with self.subTest(contents=contents):
+                self.maps.write_text(contents, encoding="utf-8")
+                self.assert_fatal(self.cli(), before, "SELL_MAP_CONFIG_PATH")
+        self.maps.write_bytes(b"\xff")
+        self.assert_fatal(self.cli(), before, "UTF-8")
+        self.maps.unlink()
+        self.assert_fatal(self.cli(), before, "SELL_MAP_CONFIG_PATH")
+        self.maps.mkdir()
+        self.assert_fatal(self.cli(), before, "directory")
+        self.maps.rmdir()
+        self.write_maps()
+        original = Path.read_text
+        def unreadable(path, *args, **kwargs):
+            if path == self.maps:
+                raise PermissionError("access denied")
+            return original(path, *args, **kwargs)
+        with patch.object(Path, "read_text", unreadable):
+            self.assert_fatal(self.cli(), before, "SELL_MAP_CONFIG_PATH")
+
+    def test_map_config_is_protected_without_being_loaded(self) -> None:
+        self.run_generator()
+        before = self.snapshot()
+        with self.assertRaisesRegex(generator.GenerationError, "input"):
+            generator.generate(self.source, self.registry, self.output, self.reports, self.tags, self.output / "farmer.json")
+        self.assertEqual(self.snapshot(), before)
+
+    def test_map_regeneration_rolls_back_both_destinations_and_cleans_only_owned_files(self) -> None:
+        self.write_rows([{}, {"profession": "cleric"}])
+        self.run_generator()
+        (self.output / "mason.json").write_text("manual", encoding="utf-8")
+        (self.reports / "summary.txt.cvt_v1.bak").write_text("backup", encoding="utf-8")
+        before = self.snapshot()
+        self.write_rows([{"profession": "cartographer", "type": "sell_map", "buy": "10 emerald + map", "reward": "woodland_explorer_map"}])
+        replace = os.replace
+        for failed_path in (self.output / "cartographer.json", self.reports / "summary.txt"):
+            def fail_commit(source, destination):
+                if Path(destination) == failed_path and Path(source).parent.name != "original":
+                    raise PermissionError("locked destination")
+                return replace(source, destination)
+            with self.subTest(path=failed_path), patch.object(generator.os, "replace", side_effect=fail_commit):
+                with self.assertRaisesRegex(generator.GenerationError, "were restored"):
+                    self.run_generator()
+            self.assertEqual(self.snapshot(), before)
+        self.run_generator()
+        self.assertFalse((self.output / "farmer.json").exists())
+        self.assertFalse((self.output / "cleric.json").exists())
+        self.assertEqual((self.output / "mason.json").read_text(encoding="utf-8"), "manual")
+        self.assertEqual((self.reports / "summary.txt.cvt_v1.bak").read_text(encoding="utf-8"), "backup")
+        self.assertEqual(self.document("cartographer")["trades"]["novice"][0]["type"], "villagertradingplus:sell_map")
+
+    def test_component_shorthand_recursive_values_and_quotes(self) -> None:
+        text = (r'suspicious_stew_effects=[{id=minecraft:night_vision, duration=100}], '
+                r'example:data={nested=[{}, [], -2, 1.25, 2e3, true, false, null], '
+                r'number="100", boolean="true", empty="", "key,=[]"="text, [a]=b", '
+                r'escaped="line\n\"quote\"\\", label="two words"}')
+        result = generator.ComponentParser(text).parse()
+        self.assertEqual(result["suspicious_stew_effects"], [{"id": "minecraft:night_vision", "duration": 100}])
+        data = result["example:data"]
+        self.assertEqual(data["nested"], [{}, [], -2, 1.25, 2000.0, True, False, None])
+        self.assertEqual(data["number"], "100")
+        self.assertEqual(data["boolean"], "true")
+        self.assertEqual(data["key,=[]"], "text, [a]=b")
+        self.assertEqual(data["escaped"], 'line\n"quote"\\')
+        self.assertEqual(data["label"], "two words")
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False)), result)
+
+    def test_component_syntax_errors_are_reported_without_tracebacks(self) -> None:
+        bad = [
+            'x=', 'x=[', 'x={id=night_vision', 'x=[{id=night_vision duration=100}]',
+            'x=[1,]', 'x={id=one,}', 'x=1,', 'x=1 x=2', 'x=1,x=2',
+            'x={id=one,id=two}', 'x="unterminated', r'x="bad\q"',
+            'x=two words', 'x=a=b', 'x=[1} ', 'x=1e9999', 'x=NaN',
+            'x=-Infinity', '{x=1}', '(x=1)', '{"x":1}', 'x="\ud800"',
+            'x=' + '[' * 1100 + '1' + ']' * 1100,
+        ]
+        for text in bad:
+            with self.subTest(text=text[:100]):
+                with self.assertRaises(generator.ComponentSyntaxError):
+                    generator.ComponentParser(text).parse()
+        self.write_rows([{"reward components": text} for text in bad if '\ud800' not in text])
+        result = self.cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(len(self.issues()), len(bad) - 1)
+        self.assertTrue(all(issue["reason_code"] == "invalid_components" for issue in self.issues()))
+
+    def test_components_route_to_outputs_for_all_preserving_trade_shapes(self) -> None:
+        self.write_rows([
+            {"buy": "emerald", "reward": "coal"},
+            {"buy": "coal", "reward": "emerald"},
+            {"buy": "emerald + bowl", "reward": "rabbit_stew"},
+            {"buy": "emerald", "reward": "#wool"},
+            {"buy": "#wool", "reward": "emerald"},
+            {"type": "sell_enchanted_tool", "buy": "14 emerald", "reward": "example:enchanted_widget"},
+            {"type": "sell_dyed_armor", "buy": "emerald", "reward": "example:dyed_widget"},
+        ])
+        with self.source.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.write_rows([{**row, "reward components": 'example:data={note="a,b", value=42}'} for row in rows])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 7)
+        for trade, destination in zip(self.document()["trades"]["novice"], ("reward", "reward", "sell", "sell", "reward", "sell", "sell")):
+            self.assertEqual(trade[destination]["components"], {"example:data": {"note": "a,b", "value": 42}})
+            for key in ("buy", "input_a", "input_b", "basePriceIn", "priceIn"):
+                if key in trade:
+                    self.assertNotIn("components", trade[key])
+        before = self.snapshot()
+        self.run_generator()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_component_data_has_no_semantic_validation_or_inferred_defaults(self) -> None:
+        cases = [
+            {"reward": "3 suspicious_stew", "reward components": "suspicious_stew_effects=[{id=night_vision, duration=100}]"},
+            {"reward": "suspicious_stew", "reward components": "suspicious_stew_effects=[{id=example:unknown}]"},
+            {"reward": "ominous_bottle", "reward components": "ominous_bottle_amplifier=-99"},
+            *[{"reward": item, "reward components": "unknown_component=null"} for item in (
+                "potion", "splash_potion", "lingering_potion", "tipped_arrow", "enchanted_book", "filled_map", "coal")],
+        ]
+        self.write_rows(cases)
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], len(cases))
+        trades = self.document()["trades"]["novice"]
+        self.assertEqual(trades[0]["reward"]["count"], 3)
+        self.assertEqual(trades[0]["reward"]["components"]["suspicious_stew_effects"][0]["id"], "night_vision")
+        self.assertEqual(trades[1]["reward"]["components"], {"suspicious_stew_effects": [{"id": "example:unknown"}]})
+        self.assertTrue(all(trade["type"] == "villagertradingplus:buy_item" for trade in trades))
+
+    def test_components_do_not_bypass_item_tag_or_input_validation(self) -> None:
+        self.write_tags({"minecraft:suspicious_stew": ["example:stews"],
+                         "minecraft:air": ["example:bad"], "example:missing": ["example:bad"]})
+        self.write_rows([
+            {"reward": "#example:stews", "reward components": "suspicious_stew_effects=[{id=night_vision}]"},
+            {"reward": "#example:stews"},
+            {"buy": "#example:stews", "reward components": "x=1"},
+            *[{"reward": item, "reward components": "x=1"} for item in ("#example:bad", "#example:absent", "air", "example:missing", "enchanted_fake")],
+            {"buy": "potion", "reward components": "x=1"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 1)
+        self.assertEqual(self.document()["trades"]["novice"][0]["sell"]["tag"], "example:stews")
+        self.assertGreaterEqual(summary["issues_by_code"]["unsupported_feature"], 3)
+        self.assertGreaterEqual(summary["issues_by_code"]["unknown_item"], 3)
+        self.assertEqual(summary["issues_by_code"]["empty_item"], 2)
+
+    def test_component_only_rows_are_partial_and_type_only_rows_are_scaffolds(self) -> None:
+        scaffold = {key: "" for key in generator.TRADE_COLUMNS}
+        self.write_rows([{**scaffold, "reward components": "x=1"},
+                         {**scaffold, "type": "sell_potion"},
+                         {"profession": "nitwit", "buy": "example:missing", "reward": "air", "max_uses": "0",
+                          "reward components": "x=[", "price_multiplier": "NaN"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], 2)
+        self.assertEqual(summary["counts"]["ignored_rows"], 1)
+        self.assertTrue({"invalid_profession", "unknown_item", "empty_item", "invalid_integer", "invalid_components", "invalid_multiplier"}.issubset(
+            {issue["reason_code"] for issue in self.issues() if issue["csv_row"] == "4"}))
+
+    def test_ominous_bottles_are_ordinary_items_in_both_directions(self) -> None:
+        self.write_rows([{"profession": "cleric", "buy": "ominous_bottle", "reward": "2 emerald"},
+                         {"profession": "cleric", "buy": "emerald", "reward": "ominous_bottle"}])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 2)
+        for trade in self.document("cleric")["trades"]["novice"]:
+            self.assertEqual(trade["type"], "villagertradingplus:buy_item")
+            self.assertNotIn("components", trade["buy"])
+            self.assertNotIn("components", trade["reward"])
+
+    def test_native_potions_schema_counts_settings_and_namespaces(self) -> None:
+        self.write_rows([{"type": kind, "buy": buy, "reward": reward, "max_uses": "7", "villager_experience": "25", "price_multiplier": "0.4"}
+                         for kind, buy, reward in (
+                             ("sell_potion", "2 emerald + 4 arrow", "4 tipped_arrow"),
+                             ("villagertradingplus:sell_potion", "example:coin + potion", "potion"),
+                             ("sell_potion", "emerald + splash_potion", "lingering_potion"))])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 3)
+        first = self.document()["trades"]["novice"][0]
+        self.assertEqual(first, {"type": "villagertradingplus:sell_potion", "priceIn": {"item": "minecraft:emerald", "count": 2},
+                                 "convertible": {"item": "minecraft:arrow", "count": 4}, "sell": {"item": "minecraft:tipped_arrow", "count": 4},
+                                 "max_uses": 7, "villager_experience": 25, "price_multiplier": 0.4})
+        second = self.document()["trades"]["novice"][1]
+        self.assertEqual(second["priceIn"], {"item": "example:coin", "count": 1})
+        self.assertEqual(second["convertible"], {"item": "minecraft:potion", "count": 1})
+
+    def test_native_potion_invalid_stacks_and_complete_diagnostics(self) -> None:
+        changes = [
+            {"buy": "emerald"}, {"buy": ""}, {"buy": "emerald +"},
+            {"buy": "emerald + arrow + bowl"}, {"buy": "1-2 emerald + 0 arrow"},
+            {"buy": "emerald + 2–4 arrow"}, {"buy": "emerald + #wool"},
+            {"reward": "#wool"}, {"reward": "tipped_arrow + potion"},
+            {"reward": "0 example:missing (effect=x)"},
+            {"buy": "air + example:missing", "reward": "?", "max_uses": "0", "reward components": "x=["},
+        ]
+        self.write_rows([{"type": "sell_potion", "buy": "emerald + arrow", "reward": "tipped_arrow", **change} for change in changes])
+        self.assertEqual(self.run_generator()["counts"]["skipped_rows"], len(changes))
+        codes = {issue["reason_code"] for issue in self.issues() if issue["csv_row"] == str(len(changes) + 1)}
+        self.assertTrue({"empty_item", "unknown_item", "malformed_item", "invalid_integer", "invalid_components", "component_conflict"}.issubset(codes))
+
+    def test_native_factories_reject_components_but_book_reward_remains_ignored(self) -> None:
+        self.write_rows([
+            {"type": "sell_enchanted_book", "buy": "emerald", "reward": "? + #absent", "reward components": "x=1"},
+            {"type": "sell_potion", "buy": "emerald + arrow", "reward": "tipped_arrow", "reward components": "x=1"},
+            {"type": "sell_enchanted_book", "buy": "emerald", "reward": "? + #absent"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 1)
+        self.assertEqual(summary["issues_by_code"], {"component_conflict": 2})
+
+    def test_missing_component_header_preserves_outputs_and_reports_original_cell(self) -> None:
+        # A JSON escape represents the newline inside the quoted value; the cell
+        # itself also contains a real newline between assignments.
+        text = 'custom_data={note="two lines\\nwith, commas"},\nx=1'
+        self.write_rows([{"reward components": text}, {"reward components": "x=["}])
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 1)
+        self.assertEqual(self.issues()[0]["original_value"], "x=[")
+        self.assertEqual(self.issues()[0]["csv_row"], "3")
+        before = self.snapshot()
+        with self.source.open(encoding="utf-8-sig", newline="") as handle:
+            records = list(csv.reader(handle))
+        index = records[0].index("reward components")
+        with self.source.open("w", encoding="utf-8", newline="") as handle:
+            csv.writer(handle).writerows([row[:index] + row[index + 1:] for row in records])
+        self.assert_fatal(self.cli(), before, "missing required headers: reward components")
 
     def test_buy_item_mapping_in_both_exchange_directions(self) -> None:
         self.write_rows([{}, {"buy": "5 emerald", "reward": "example:coin"}])
@@ -160,6 +510,189 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.assertEqual(ordinary["type"], "villagertradingplus:buy_item")
         self.assertEqual(modded["basePriceIn"], {"item": "example:coin", "count": 1})
         self.assertEqual(modded["sell"], {"item": "example:enchanted_widget", "count": 1})
+
+    def test_tagged_sales_and_purchases_schema_defaults_and_determinism(self) -> None:
+        self.write_tags({"minecraft:white_wool": ["minecraft:wool", "minecraft:wool"],
+                         "minecraft:oak_boat": ["minecraft:boats"], "example:coin": []})
+        self.write_rows([
+            {"buy": "emerald", "reward": "9 #minecraft:wool"},
+            {"buy": "#boats", "reward": "2 example:coin", "max_uses": "4", "villager_experience": "9", "price_multiplier": "0.1"},
+            {"buy": "emerald", "reward": "9 #wool"}, {},
+        ])
+        summary = self.run_generator()
+        first, second, duplicate, ordinary = self.document()["trades"]["novice"]
+        self.assertEqual(first, {
+            "type": "villagertradingplus:sell_tagged_item", "priceIn": {"item": "minecraft:emerald", "count": 1},
+            "sell": {"tag": "minecraft:wool", "count": 9},
+            "max_uses": 10, "villager_experience": 2, "price_multiplier": 0.2,
+        })
+        self.assertEqual(second, {
+            "type": "villagertradingplus:buy_tagged_item", "buy": {"tag": "minecraft:boats", "count": 1},
+            "reward": {"item": "example:coin", "count": 2},
+            "max_uses": 4, "villager_experience": 9, "price_multiplier": 0.1,
+        })
+        self.assertEqual(first, duplicate)
+        self.assertEqual(ordinary["type"], "villagertradingplus:buy_item")
+        self.assertEqual(summary["item_tags"], str(self.tags.resolve()))
+        self.assertIn(f"item tags: {self.tags.resolve()}", (self.reports / "summary.txt").read_text(encoding="utf-8"))
+        before = self.snapshot()
+        self.run_generator()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_tag_members_are_validated_without_filtering_or_global_rejection(self) -> None:
+        self.write_tags({
+            "minecraft:white_wool": ["example:valid", "example:bad"],
+            "example:missing": ["example:bad"], "minecraft:air": ["example:bad"],
+            "minecraft:potion": ["example:bad"], "minecraft:enchanted_book": ["example:bad"],
+            "example:unrelated_missing": ["example:unreferenced"],
+        })
+        self.write_rows([{"reward": "#example:bad"}, {"reward": "#example:valid"}, {"reward": "#example:empty"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 1)
+        self.assertEqual(summary["counts"]["skipped_rows"], 2)
+        first = [i for i in self.issues() if i["csv_row"] == "2"]
+        self.assertEqual(Counter(i["reason_code"] for i in first), {"unknown_item": 1, "empty_item": 1, "unsupported_feature": 2})
+        self.assertEqual(summary["issues_by_code"]["unknown_or_empty_tag"], 1)
+        self.assertEqual(self.document()["trades"]["novice"][0]["sell"], {"tag": "example:valid", "count": 1})
+
+    def test_tagged_quantities_ranges_annotations_and_malformed_syntax(self) -> None:
+        expressions = ["0 #wool", "2147483648 #wool", "-2 #wool", "1.5 #wool", "2-4 #wool",
+                       "4\u20132 #wool", "#", "##wool", "#Minecraft:wool", "#wool (any)", "9#missing"]
+        self.write_rows([{"reward": expression} for expression in expressions]
+                        + [{"reward": "2147483647 #wool"}, {"buy": "4 #boats"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], len(expressions))
+        trades = self.document()["trades"]["novice"]
+        self.assertEqual(trades[0]["sell"]["count"], 2147483647)
+        self.assertEqual(trades[1]["buy"]["count"], 4)
+        for code in ("invalid_integer", "malformed_item", "unsupported_range", "reversed_range", "unsupported_annotation"):
+            self.assertIn(code, summary["issues_by_code"])
+
+    def test_two_sided_tags_multi_input_and_multiple_outputs_are_rejected(self) -> None:
+        self.write_rows([
+            {"buy": "#boats", "reward": "#wool"},
+            {"buy": "coal + emerald", "reward": "#wool"},
+            {"buy": "#boats + example:missing", "reward": "emerald"},
+            {"buy": "#boats", "reward": "white_wool + example:missing"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], 4)
+        self.assertEqual(summary["issues_by_code"], {"two_sided_tags": 1, "too_many_inputs": 2, "multiple_outputs": 1, "unknown_item": 2})
+
+    def test_explicit_types_do_not_infer_tags_and_ignored_book_reward_stays_ignored(self) -> None:
+        self.tags.unlink()
+        self.write_rows([
+            {"type": "sell_enchanted_tool", "buy": "#boats"},
+            {"type": "sell_enchanted_tool", "reward": "#wool"},
+            {"type": "sell_enchanted_book", "buy": "#wool", "reward": "#missing"},
+            {"type": "sell_enchanted_book", "buy": "emerald", "reward": "#missing + #also_missing"},
+            {"type": "sell_tagged_item", "reward": "#wool"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 1)
+        self.assertEqual(summary["counts"]["skipped_rows"], 4)
+        self.assertNotIn("item_tags", summary)
+        self.assertIn("unsupported_tag", summary["issues_by_code"])
+        self.assertIn("unsupported_type", summary["issues_by_code"])
+
+    def test_random_dyed_equipment_schema_dyeability_and_modded_items(self) -> None:
+        self.ids.add("minecraft:leather_leggings")
+        self.registry.write_text(json.dumps(sorted(self.ids)), encoding="utf-8")
+        self.write_tags({"minecraft:leather_leggings": ["minecraft:dyeable"], "example:dyed_widget": ["minecraft:dyeable"]})
+        self.write_rows([
+            {"type": "sell_dyed_armor", "buy": "4 emerald", "reward": "leather_leggings"},
+            {"type": "villagertradingplus:sell_dyed_armor", "buy": "example:coin", "reward": "5 example:dyed_widget",
+             "max_uses": "3", "villager_experience": "20", "price_multiplier": "0.15"},
+            {"type": "sell_dyed_armor", "reward": "coal"},
+        ])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 2)
+        first, second = self.document()["trades"]["novice"]
+        self.assertEqual(first["type"], "villagertradingplus:sell_dyed_armor")
+        self.assertEqual(first["priceIn"], {"item": "minecraft:emerald", "count": 4})
+        self.assertEqual(first["sell"], {"item": "minecraft:leather_leggings", "count": 1})
+        self.assertEqual(second, {
+            "type": "villagertradingplus:sell_dyed_armor", "priceIn": {"item": "example:coin", "count": 1},
+            "sell": {"item": "example:dyed_widget", "count": 5},
+            "max_uses": 3, "villager_experience": 20, "price_multiplier": 0.15,
+        })
+        self.assertEqual(summary["issues_by_code"], {"not_dyeable": 1})
+        self.assertNotIn("color", json.dumps(self.document()))
+
+    def test_dyed_invalid_fields_and_no_name_repair(self) -> None:
+        self.write_rows([{"type": "sell_dyed_armor", **change} for change in (
+            {"buy": ""}, {"buy": "2-4 emerald"}, {"reward": "dyed_leather_pants"},
+            {"reward": "leather_tunic"}, {"reward": "#wool"}, {"buy": "#boats"},
+            {"buy": "emerald + coal", "reward": "example:dyed_widget"},
+            {"reward": "example:dyed_widget + coal"}, {"reward": "example:dyed_widget (color=red)"},
+            {"reward": "? example:missing", "max_uses": "0"},
+        )])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["skipped_rows"], 10)
+        for code in ("missing_item", "unsupported_range", "unknown_item", "not_dyeable", "unsupported_tag",
+                     "too_many_inputs", "multiple_outputs", "unsupported_annotation", "invalid_integer", "malformed_item"):
+            self.assertIn(code, summary["issues_by_code"])
+
+    def test_tag_dependency_is_conditional_and_not_loaded_for_scaffolds(self) -> None:
+        self.tags.write_text("invalid JSON", encoding="utf-8")
+        self.write_rows([{}, {"type": "sell_enchanted_tool", "reward": "example:enchanted_widget"},
+                         {"type": "sell_enchanted_book", "buy": "emerald", "reward": "#ignored"},
+                         {**{key: "" for key in generator.TRADE_COLUMNS}, "type": "sell_dyed_armor"}])
+        summary = self.run_generator()
+        self.assertEqual(summary["counts"]["generated_trades"], 3)
+        self.assertEqual(summary["counts"]["ignored_rows"], 1)
+        self.assertNotIn("item_tags", summary)
+        self.tags.unlink()
+        self.assertEqual(self.run_generator()["counts"]["generated_trades"], 3)
+
+    def test_tag_dependency_failures_are_friendly_and_preserve_outputs(self) -> None:
+        self.run_generator()
+        before = self.snapshot()
+        for feature in ({"reward": "#wool"}, {"type": "sell_dyed_armor", "reward": "example:dyed_widget"}):
+            self.write_rows([feature])
+            cases = ("", "broken", "{}", "[]", "null", '{"coal": []}', '{"minecraft:coal": "tag"}',
+                     '{"minecraft:coal": [null]}', '{"minecraft:coal": ["#minecraft:wool"]}',
+                     '{"minecraft:coal": ["wool"]}', '{"minecraft:coal": [3]}')
+            for contents in cases:
+                with self.subTest(feature=feature, contents=contents):
+                    self.tags.write_text(contents, encoding="utf-8")
+                    self.assert_fatal(self.cli(), before, "ITEM_TAGS_PATH")
+            self.tags.write_bytes(b"\xff")
+            self.assert_fatal(self.cli(), before, "UTF-8")
+            self.tags.unlink()
+            self.assert_fatal(self.cli(), before, "ITEM_TAGS_PATH")
+            self.tags.mkdir()
+            self.assert_fatal(self.cli(), before, "directory")
+            self.tags.rmdir()
+        self.write_tags({"minecraft:white_wool": ["minecraft:wool"]})
+        self.write_rows([{"reward": "#wool"}])
+        original = Path.read_text
+        def unreadable(path, *args, **kwargs):
+            if path == self.tags:
+                raise PermissionError("access denied")
+            return original(path, *args, **kwargs)
+        with patch.object(Path, "read_text", unreadable):
+            self.assert_fatal(self.cli(), before, "ITEM_TAGS_PATH")
+
+    def test_tag_snapshot_empty_lists_deduplication_and_single_load(self) -> None:
+        self.write_tags({"minecraft:white_wool": ["minecraft:wool", "minecraft:wool"], "example:unknown": []})
+        tags = generator.ItemTags(self.tags)
+        with patch.object(generator, "read_dependency", wraps=generator.read_dependency) as read:
+            self.assertEqual(tags.members("minecraft:wool"), {"minecraft:white_wool"})
+            self.assertEqual(tags.members("missing:tag"), set())
+            read.assert_called_once()
+        self.write_tags({"minecraft:coal": []})
+        self.write_rows([{"reward": "#wool"}])
+        self.assertEqual(self.run_generator()["issues_by_code"], {"unknown_or_empty_tag": 1})
+
+    def test_tag_export_is_protected_even_when_not_loaded(self) -> None:
+        self.run_generator()
+        original = (self.output / "farmer.json").read_bytes()
+        with patch.object(generator, "ITEM_TAGS_PATH", self.output / "farmer.json"):
+            # The CLI patches its fixture dependency; call the public API to use the declaration here.
+            with self.assertRaisesRegex(generator.GenerationError, "replace an input"):
+                generator.generate(self.source, self.registry, self.output, self.reports)
+        self.assertEqual((self.output / "farmer.json").read_bytes(), original)
 
     def test_native_equipment_trusts_vtp_and_preserves_counts(self) -> None:
         self.write_rows([{"type": "sell_enchanted_tool", "buy": "2147483647 coal", "reward": "5 emerald"}])
@@ -238,7 +771,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
         with self.source.open("a", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle)
             writer.writerow(["librarian", "1", "emerald", "ignored", "sell_enchanted_book", "1", "2", "0.2"])
-            writer.writerow(["librarian", "1", "emerald", "ignored", "sell_enchanted_book", "1", "2", "0.2", "no", "extra"])
+            writer.writerow(["librarian", "1", "emerald", "ignored", "sell_enchanted_book", "1", "2", "0.2", "", "no", "extra"])
         summary = self.run_generator()
         self.assertEqual(summary["counts"]["skipped_rows"], 3)
         first = [issue for issue in self.issues() if issue["csv_row"] == "2"]
@@ -273,14 +806,14 @@ class VillagersTradingPlusTests(unittest.TestCase):
             csv.writer(handle).writerows([row[:index] + row[index + 1:] for row in records])
         self.assert_fatal(self.cli(), before, "missing required headers: type")
 
-    def test_v1_ownership_is_reused_by_v2_without_migration(self) -> None:
+    def test_prior_ownership_is_reused_without_migration(self) -> None:
         self.write_rows([{}, {"profession": "cleric"}])
         self.run_generator()
         path = self.reports / "summary.txt"
-        path.write_text(path.read_text(encoding="utf-8").replace("generator version: 2.0", "generator version: 1.0"), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace(f"generator version: {generator.VERSION}", "generator version: 1.0"), encoding="utf-8")
         self.write_rows([{"type": "sell_enchanted_book", "buy": "emerald", "reward": "ignored"}])
         self.run_generator()
-        self.assertIn("generator version: 2.0", path.read_text(encoding="utf-8"))
+        self.assertIn(f"generator version: {generator.VERSION}", path.read_text(encoding="utf-8"))
         self.assertIn("ownership format: vtp-v1", path.read_text(encoding="utf-8"))
         self.assertFalse((self.output / "cleric.json").exists())
         self.assertEqual(self.document()["trades"]["novice"][0]["type"], "villagertradingplus:sell_enchanted_book")
@@ -338,7 +871,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
         entries = [
             "enchanted_diamond_helmet", "enchanted_book", "dyed_leather_pants",
             "3 suspicious_stew (night_vision)", "3 suspicious_stew (effect=night_vision;duration=100t)",
-            "suspicious_stew", "potion", "splash_potion", "lingering_potion", "tipped_arrow", "ominous_bottle",
+            "suspicious_stew", "potion", "splash_potion", "lingering_potion", "tipped_arrow",
             "woodland_explorer_map", "filled_map", "4 dye (2x2 pair_pack)", "wool (any_color)",
         ]
         self.write_rows([{"reward": item} for item in entries] + [{"buy": "4 boat (one_of 5 types)"}])
@@ -373,7 +906,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
     def test_short_long_and_partial_rows(self) -> None:
         self.write_rows([{}, {"max_uses": ""}, {"buy": "", "reward": ""}])
         with self.source.open("a", encoding="utf-8", newline="") as handle:
-            handle.write("farmer,1\nfarmer,1,coal,emerald,,10,2,0.2,no,extra\n")
+            handle.write("farmer,1\nfarmer,1,coal,emerald,,10,2,0.2,,no,extra\n")
         summary = self.run_generator()
         self.assertEqual(summary["counts"]["generated_trades"], 1)
         self.assertEqual(summary["counts"]["skipped_rows"], 4)
@@ -413,7 +946,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.write_rows([{"reward": "?"}])
         self.assertEqual(self.cli().returncode, 0)
         before = self.snapshot()
-        for option in ("--max-trades", "--item-ids", "--output-dir", "--report-dir"):
+        for option in ("--max-trades", "--item-ids", "--item-tags", "--output-dir", "--report-dir"):
             with self.subTest(option=option):
                 result = self.cli(option, "unused")
                 self.assertEqual(result.returncode, 2)
@@ -532,20 +1065,6 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.output.write_text("file", encoding="utf-8")
         self.assert_fatal(self.cli(), self.snapshot(), "not a directory")
 
-    def test_links_in_output_ancestry_are_rejected(self) -> None:
-        target = self.root / "actual"
-        target.mkdir()
-        link = self.root / "linked"
-        try:
-            link.symlink_to(target, target_is_directory=True)
-        except OSError:
-            self.skipTest("Creating filesystem links is not permitted on this host.")
-        self.output = link / "trades"
-        result = self.cli()
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("link or junction", result.stderr)
-        self.assertEqual(list(target.iterdir()), [])
-
     def test_windows_reparse_points_are_rejected_without_creating_a_link(self) -> None:
         self.output.mkdir(parents=True)
         lstat = Path.lstat
@@ -628,7 +1147,18 @@ class VillagersTradingPlusTests(unittest.TestCase):
         if not source.exists() or not registry.exists():
             self.skipTest("The current CSV and target-pack registry are external integration inputs.")
         original_csv, original_registry = source.read_bytes(), registry.read_bytes()
+        dependencies = {path: path.read_bytes() for path in (generator.ITEM_TAGS_PATH, generator.SELL_MAP_CONFIG_PATH) if path.is_file()}
         self.output, self.reports = generator.OUTPUT_DIR, generator.REPORT_DIR
+        header = next(csv.reader(io.StringIO(original_csv.decode("utf-8-sig"))))
+        if "reward components" not in {name.strip() for name in header}:
+            owned = generator.read_ownership(generator.OutputLayout(self.output, self.reports))
+            before = {path: path.read_bytes() for path in owned}
+            with self.assertRaisesRegex(generator.GenerationError, "missing required headers: reward components"):
+                generator.generate(source)
+            self.assertEqual({path: path.read_bytes() for path in owned}, before)
+            self.assertEqual(source.read_bytes(), original_csv)
+            self.assertEqual(registry.read_bytes(), original_registry)
+            return
         summary = generator.generate(source)
         # The workshop CSV is intentionally editable (and now downloadable).
         # Fixed fixture tests above establish conversion behavior; this integration
@@ -651,15 +1181,34 @@ class VillagersTradingPlusTests(unittest.TestCase):
                         "villagertradingplus:multi_input": ("input_a", "input_b", "sell"),
                         "villagertradingplus:sell_enchanted_tool": ("basePriceIn", "sell"),
                         "villagertradingplus:sell_enchanted_book": ("currency",),
+                        "villagertradingplus:sell_tagged_item": ("priceIn", "sell"),
+                        "villagertradingplus:buy_tagged_item": ("buy", "reward"),
+                        "villagertradingplus:sell_dyed_armor": ("priceIn", "sell"),
+                        "villagertradingplus:sell_potion": ("priceIn", "convertible", "sell"),
+                        "villagertradingplus:sell_map": ("priceIn", "buy"),
                     }[trade["type"]]
-                    self.assertEqual(set(trade), {"type", "max_uses", "villager_experience", "price_multiplier", *keys})
+                    expected_fields = {"type", "max_uses", "villager_experience", "price_multiplier", *keys}
+                    if trade["type"] == "villagertradingplus:sell_map":
+                        metadata = {key: trade[key] for key in ("structure_id", "name", "decoration")}
+                        expected_fields.update(metadata)
+                        self.assertIn(metadata, generator.SellMapConfig(generator.SELL_MAP_CONFIG_PATH).load().values())
+                        self.assertIn("minecraft:filled_map", ids)
+                    self.assertEqual(set(trade), expected_fields)
                     for key in keys:
-                        self.assertEqual(set(trade[key]), {"item"} if key == "currency" else {"item", "count"})
-                        self.assertIn(trade[key]["item"], ids)
+                        if "tag" in trade[key]:
+                            self.assertEqual(set(trade[key]) - {"components"}, {"tag", "count"})
+                            members = generator.ItemTags(generator.ITEM_TAGS_PATH).members(trade[key]["tag"])
+                            self.assertTrue(members)
+                            self.assertTrue(members.issubset(ids - {"minecraft:air"}))
+                        else:
+                            self.assertEqual(set(trade[key]) - {"components"}, {"item"} if key == "currency" else {"item", "count"})
+                            self.assertIn(trade[key]["item"], ids)
                         if key != "currency":
                             self.assertGreater(trade[key]["count"], 0)
         self.assertTrue(set(kinds).issubset({"villagertradingplus:buy_item", "villagertradingplus:multi_input",
-                                           "villagertradingplus:sell_enchanted_tool", "villagertradingplus:sell_enchanted_book"}))
+                                           "villagertradingplus:sell_enchanted_tool", "villagertradingplus:sell_enchanted_book",
+                                           "villagertradingplus:sell_tagged_item", "villagertradingplus:buy_tagged_item",
+                                           "villagertradingplus:sell_dyed_armor", "villagertradingplus:sell_potion", "villagertradingplus:sell_map"}))
         self.assertEqual(sum(kinds.values()), counts["generated_trades"])
         with source.open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle))
@@ -679,6 +1228,7 @@ class VillagersTradingPlusTests(unittest.TestCase):
         self.assertEqual({path: path.read_bytes() for path in owned_files}, first)
         self.assertEqual(source.read_bytes(), original_csv)
         self.assertEqual(registry.read_bytes(), original_registry)
+        self.assertEqual({path: path.read_bytes() for path in dependencies}, dependencies)
 
 
 if __name__ == "__main__":

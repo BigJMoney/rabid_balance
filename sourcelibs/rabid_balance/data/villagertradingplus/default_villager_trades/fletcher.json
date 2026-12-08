@@ -28,7 +28,7 @@
         },
         "max_uses": 3,
         "villager_experience": 2,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       },
       {
         "type": "villagertradingplus:multi_input",
@@ -46,7 +46,7 @@
         },
         "max_uses": 3,
         "villager_experience": 2,
-        "price_multiplier": 0.5
+        "price_multiplier": 0.05
       }
     ],
     "apprentice": [
@@ -139,6 +139,53 @@
         "price_multiplier": 0.2
       }
     ],
-    "master": []
+    "master": [
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "sell": {
+          "item": "minecraft:bow",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_enchanted_tool",
+        "basePriceIn": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "sell": {
+          "item": "minecraft:crossbow",
+          "count": 1
+        },
+        "max_uses": 1,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_potion",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "convertible": {
+          "item": "minecraft:arrow",
+          "count": 4
+        },
+        "sell": {
+          "item": "minecraft:tipped_arrow",
+          "count": 4
+        },
+        "max_uses": 3,
+        "villager_experience": 25,
+        "price_multiplier": 0.2
+      }
+    ]
   }
 }

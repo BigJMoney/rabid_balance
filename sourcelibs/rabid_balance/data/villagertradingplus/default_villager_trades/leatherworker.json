@@ -6,6 +6,48 @@
         "type": "villagertradingplus:buy_item",
         "buy": {
           "item": "minecraft:emerald",
+          "count": 2
+        },
+        "reward": {
+          "item": "minecraft:leather_leggings",
+          "count": 1
+        },
+        "max_uses": 5,
+        "villager_experience": 5,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        "reward": {
+          "item": "minecraft:leather_chestplate",
+          "count": 1
+        },
+        "max_uses": 5,
+        "villager_experience": 5,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:leather_helmet",
+          "count": 1
+        },
+        "max_uses": 5,
+        "villager_experience": 5,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
           "count": 1
         },
         "reward": {
@@ -89,9 +131,108 @@
         "max_uses": 10,
         "villager_experience": 3,
         "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_dyed_armor",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        "sell": {
+          "item": "minecraft:leather_horse_armor",
+          "count": 1
+        },
+        "max_uses": 15,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_dyed_armor",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        "sell": {
+          "item": "minecraft:leather_leggings",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_dyed_armor",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "sell": {
+          "item": "minecraft:leather_boots",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_dyed_armor",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "sell": {
+          "item": "minecraft:leather_helmet",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_dyed_armor",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        "sell": {
+          "item": "minecraft:leather_chestplate",
+          "count": 1
+        },
+        "max_uses": 2,
+        "villager_experience": 15,
+        "price_multiplier": 0.2
       }
     ],
-    "expert": [],
+    "expert": [
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:armadillo_scute",
+          "count": 3
+        },
+        "reward": {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        "max_uses": 10,
+        "villager_experience": 4,
+        "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:sell_tagged_item",
+        "priceIn": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "sell": {
+          "tag": "c:dyes",
+          "count": 2
+        },
+        "max_uses": 3,
+        "villager_experience": 8,
+        "price_multiplier": 0.05
+      }
+    ],
     "master": [
       {
         "type": "villagertradingplus:sell_enchanted_tool",
