@@ -1,4 +1,5 @@
 {
+  "replace": true,
   "values": [
     { "id": "#c:is_stony_shores", "required": false }
   ]
