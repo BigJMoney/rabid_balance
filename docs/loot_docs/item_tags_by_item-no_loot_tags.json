@@ -321,6 +321,7 @@
   "alexsmobs:fedora":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -355,6 +356,7 @@
   "alexsmobs:flying_fish_boots":
   [
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -369,6 +371,7 @@
   "alexsmobs:frontier_cap":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -379,6 +382,7 @@
   "alexsmobs:froststalker_helmet":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -547,6 +551,7 @@
   "alexsmobs:moose_headgear":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -623,6 +628,7 @@
   "alexsmobs:novelty_hat":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -689,6 +695,7 @@
   "alexsmobs:roadrunner_boots":
   [
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -776,6 +783,7 @@
   "alexsmobs:sombrero":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -980,6 +988,7 @@
   "alexsmobs:spiked_turtle_shell":
   [
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/enchanting_table",
@@ -1099,6 +1108,137 @@
     "rabbal:loot/amount/small",
     "rabbal:loot/value/filler"
   ],
+  "betterbeginnings:copper_axe":
+  [],
+  "betterbeginnings:copper_hoe":
+  [],
+  "betterbeginnings:copper_pickaxe":
+  [],
+  "betterbeginnings:copper_shovel":
+  [],
+  "betterbeginnings:copper_sword":
+  [],
+  "betterbeginnings:firestarter":
+  [],
+  "betterbeginnings:rock_block":
+  [
+    "betterbeginnings:rocks",
+    "overgeared:knappables",
+    "quark:stone_tool_materials"
+  ],
+  "betterbeginnings:stone_hatchet":
+  [
+    "c:enchantables",
+    "c:tools",
+    "enchanting_overhauled:enchantable/all_melee",
+    "enchantment_core:enchantable/all_melee",
+    "kobolds:kobold_warrior_weapons",
+    "kobolds:prospector_weapons",
+    "minecraft:axes",
+    "minecraft:breaks_decorated_pots",
+    "minecraft:enchantable/axe",
+    "minecraft:enchantable/durability",
+    "minecraft:enchantable/mining",
+    "minecraft:enchantable/mining_loot",
+    "minecraft:enchantable/sharp_weapon",
+    "minecraft:enchantable/vanishing",
+    "minecraft:enchantable/weapon",
+    "twilightforest:lower_on_drying_rack"
+  ],
+  "betterinventory:advanced_crafting_upgrade":
+  [
+    "betterinventory:aux_upgrades"
+  ],
+  "betterinventory:armor_pack":
+  [],
+  "betterinventory:backpack_1":
+  [],
+  "betterinventory:backpack_2":
+  [],
+  "betterinventory:backpack_3":
+  [],
+  "betterinventory:backpack_4":
+  [],
+  "betterinventory:backpack_5":
+  [],
+  "betterinventory:crafting_upgrade":
+  [
+    "betterinventory:aux_upgrades"
+  ],
+  "betterinventory:furnace_crafting_upgrade":
+  [],
+  "betterinventory:furnace_upgrade":
+  [],
+  "betterinventory:jukebox_upgrade":
+  [],
+  "betterinventory:quiver_1":
+  [],
+  "betterinventory:quiver_2":
+  [],
+  "betterinventory:quiver_3":
+  [],
+  "betterinventory:stack_upgrade_1":
+  [],
+  "betterinventory:stack_upgrade_2":
+  [],
+  "betterinventory:stack_upgrade_3":
+  [],
+  "betterinventory:stack_upgrade_4":
+  [],
+  "betterinventory:stack_upgrade_5":
+  [],
+  "betterinventory:stack_upgrade_6":
+  [],
+  "betterinventory:stack_upgrade_7":
+  [],
+  "betterinventory:tool_belt_1":
+  [],
+  "betterinventory:tool_belt_2":
+  [],
+  "betterinventory:tool_belt_3":
+  [],
+  "betterinventory:trash_upgrade":
+  [],
+  "betterinventory:travelers_knot":
+  [],
+  "betterinventory:upgrade_feeding":
+  [],
+  "betterinventory:upgrade_feeding_2":
+  [],
+  "betterinventory:upgrade_feeding_3":
+  [],
+  "betterinventory:upgrade_feeding_4":
+  [],
+  "betterinventory:upgrade_feeding_5":
+  [],
+  "betterinventory:upgrade_magnet":
+  [],
+  "betterinventory:upgrade_magnet_2":
+  [],
+  "betterinventory:upgrade_magnet_3":
+  [],
+  "betterinventory:upgrade_magnet_4":
+  [],
+  "betterinventory:upgrade_magnet_5":
+  [],
+  "betterinventory:upgrade_pickup":
+  [],
+  "betterinventory:upgrade_pickup_2":
+  [],
+  "betterinventory:upgrade_pickup_3":
+  [],
+  "betterinventory:upgrade_refill":
+  [],
+  "betterinventory:upgrade_refill_2":
+  [],
+  "betterinventory:upgrade_refill_3":
+  [],
+  "betterinventory:upgrade_void":
+  [],
+  "betterinventory:upgrade_void_2":
+  [],
+  "betterinventory:upgrade_void_3":
+  [],
   "bettertridents:trident_fragment":
   [
     "rabbal:function/item_material",
@@ -1161,6 +1301,8 @@
   "burnt:blazing_fence":
   [],
   "burnt:blazing_fence_gate":
+  [],
+  "burnt:blazing_hollow_log":
   [],
   "burnt:blazing_log":
   [],
@@ -1258,6 +1400,10 @@
   [],
   "burnt:burnt_dirt":
   [],
+  "burnt:burnt_dirt_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:burnt_door":
   [],
   "burnt:burnt_envelope":
@@ -1280,6 +1426,10 @@
   [],
   "burnt:burnt_grass":
   [],
+  "burnt:burnt_grass_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:burnt_grassy_earthen_clay":
   [],
   "burnt:burnt_grassy_sandy_d_irt":
@@ -1287,6 +1437,8 @@
   "burnt:burnt_hay":
   [],
   "burnt:burnt_high_grass":
+  [],
+  "burnt:burnt_hollow_log":
   [],
   "burnt:burnt_ivy":
   [],
@@ -1301,7 +1453,9 @@
   "burnt:burnt_leaves":
   [],
   "burnt:burnt_log":
-  [],
+  [
+    "burnt:burnt_logs"
+  ],
   "burnt:burnt_mangrove_door":
   [],
   "burnt:burnt_mangrove_roots":
@@ -1318,9 +1472,17 @@
   [],
   "burnt:burnt_moss_carpet":
   [],
+  "burnt:burnt_moss_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:burnt_oak_door":
   [],
   "burnt:burnt_oak_trapdoor":
+  [],
+  "burnt:burnt_pale_oak_door":
+  [],
+  "burnt:burnt_pale_oak_trapdoor":
   [],
   "burnt:burnt_path":
   [],
@@ -1352,10 +1514,16 @@
   [],
   "burnt:burnt_trapdoor":
   [],
+  "burnt:burnt_vertical_slab":
+  [],
   "burnt:burnt_vine":
   [],
-  "burnt:burnt_wood":
+  "burnt:burnt_wall":
   [],
+  "burnt:burnt_wood":
+  [
+    "burnt:burnt_logs"
+  ],
   "burnt:burnt_wool":
   [],
   "burnt:charred_mycelium":
@@ -1398,6 +1566,8 @@
   [],
   "burnt:cracked_lime_terracotta":
   [],
+  "burnt:cracked_magenta_terracotta":
+  [],
   "burnt:cracked_orange_terracotta":
   [],
   "burnt:cracked_pink_terracotta":
@@ -1412,9 +1582,9 @@
   [],
   "burnt:cracked_yellow_terracotta":
   [],
-  "burnt:cracket_magenta_terracotta":
-  [],
   "burnt:creeking_burnt_log":
+  [],
+  "burnt:creeper_flag":
   [],
   "burnt:cyan_flag":
   [],
@@ -1432,8 +1602,12 @@
   [],
   "burnt:ember_fence_gate":
   [],
-  "burnt:ember_log":
+  "burnt:ember_hollow_log":
   [],
+  "burnt:ember_log":
+  [
+    "burnt:burnt_logs"
+  ],
   "burnt:ember_planks":
   [],
   "burnt:ember_projectile_item":
@@ -1441,6 +1615,10 @@
   "burnt:ember_slab":
   [],
   "burnt:ember_stairs":
+  [],
+  "burnt:ember_vertical_slab":
+  [],
+  "burnt:ember_wall":
   [],
   "burnt:ember_wood":
   [],
@@ -1451,7 +1629,9 @@
     "minecraft:enchantable/vanishing"
   ],
   "burnt:extinguisher_spray":
-  [],
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:fallen_burnt_slab":
   [],
   "burnt:falling_burnt_slab":
@@ -1463,6 +1643,8 @@
   "burnt:fire_barrel_active":
   [],
   "burnt:fire_barrel_blast_block":
+  [],
+  "burnt:fire_flag":
   [],
   "burnt:fire_set_block":
   [],
@@ -1506,6 +1688,10 @@
   [],
   "burnt:recovering_grass":
   [],
+  "burnt:recovering_grass_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:red_flag":
   [],
   "burnt:semi_burnt_dirt":
@@ -1604,11 +1790,17 @@
   [],
   "burnt:smoldering_grass":
   [],
+  "burnt:smoldering_grass_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:smoldering_grass_start":
   [],
   "burnt:smoldering_hay":
   [],
   "burnt:smoldering_high_grass":
+  [],
+  "burnt:smoldering_hollow_log":
   [],
   "burnt:smoldering_jungle_door":
   [],
@@ -1648,11 +1840,21 @@
   [],
   "burnt:smoldering_moss_carpet":
   [],
+  "burnt:smoldering_moss_slab":
+  [
+    "c:hidden_from_recipe_viewers"
+  ],
   "burnt:smoldering_oak_door":
   [],
   "burnt:smoldering_oak_leaves":
   [],
   "burnt:smoldering_oak_trapdoor":
+  [],
+  "burnt:smoldering_pale_oak_door":
+  [],
+  "burnt:smoldering_pale_oak_leaves":
+  [],
+  "burnt:smoldering_pale_oak_trapdoor":
   [],
   "burnt:smoldering_planks":
   [],
@@ -1685,6 +1887,10 @@
   "burnt:smoldering_symmetric_sail":
   [],
   "burnt:smoldering_trapdoor":
+  [],
+  "burnt:smoldering_vertical_slab":
+  [],
+  "burnt:smoldering_wall":
   [],
   "burnt:smoldering_wheat":
   [],
@@ -1892,6 +2098,22 @@
   [],
   "burnt:sooty_oak_wood":
   [],
+  "burnt:sooty_pale_oak_fence":
+  [],
+  "burnt:sooty_pale_oak_fence_gate":
+  [],
+  "burnt:sooty_pale_oak_log":
+  [],
+  "burnt:sooty_pale_oak_planks":
+  [],
+  "burnt:sooty_pale_oak_slab":
+  [],
+  "burnt:sooty_pale_oak_stairs":
+  [],
+  "burnt:sooty_pale_oak_stripped_wood":
+  [],
+  "burnt:sooty_pale_oak_wood":
+  [],
   "burnt:sooty_small_log":
   [],
   "burnt:sooty_spruce_fence":
@@ -1942,6 +2164,8 @@
   [],
   "burnt:sooty_stripped_oak_log":
   [],
+  "burnt:sooty_stripped_pale_oak_log":
+  [],
   "burnt:sooty_stripped_spruce_log":
   [],
   "burnt:splash":
@@ -1961,9 +2185,13 @@
   "burnt:stripped_broken_burnt_log_2":
   [],
   "burnt:stripped_burnt_log":
-  [],
+  [
+    "burnt:burnt_logs"
+  ],
   "burnt:stripped_burnt_wood":
-  [],
+  [
+    "burnt:burnt_logs"
+  ],
   "burnt:stripped_ember_log":
   [],
   "burnt:tall_flames":
@@ -1977,6 +2205,8 @@
   "burnt:tall_smoke_sprite_2":
   [],
   "burnt:white_flag":
+  [],
+  "burnt:wilderness_flag":
   [],
   "burnt:wind_flag":
   [],
@@ -2000,6 +2230,44 @@
   [],
   "burnt:yellow_flag":
   [],
+  "chalk:black_chalk":
+  [],
+  "chalk:blue_chalk":
+  [],
+  "chalk:brown_chalk":
+  [],
+  "chalk:chalk":
+  [
+    "minecraft:dyeable"
+  ],
+  "chalk:chalk_box":
+  [],
+  "chalk:cyan_chalk":
+  [],
+  "chalk:gray_chalk":
+  [],
+  "chalk:green_chalk":
+  [],
+  "chalk:light_blue_chalk":
+  [],
+  "chalk:light_gray_chalk":
+  [],
+  "chalk:lime_chalk":
+  [],
+  "chalk:magenta_chalk":
+  [],
+  "chalk:orange_chalk":
+  [],
+  "chalk:pink_chalk":
+  [],
+  "chalk:purple_chalk":
+  [],
+  "chalk:red_chalk":
+  [],
+  "chalk:white_chalk":
+  [],
+  "chalk:yellow_chalk":
+  [],
   "citadel:citadel_book":
   [],
   "citadel:debug":
@@ -2016,6 +2284,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2023,6 +2292,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:foot_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:chameleon_chestplate":
@@ -2036,12 +2308,16 @@
     "minecraft:enchantable/equippable",
     "minecraft:enchantable/vanishing",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:chameleon_helmet":
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2049,6 +2325,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:head_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:chameleon_leggings":
@@ -2062,6 +2341,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:leg_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:chameleon_molt":
@@ -2069,7 +2351,11 @@
     "c:scales/chameleon"
   ],
   "cold_sweat:chameleon_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "cold_sweat:filled_waterskin":
   [
     "cold_sweat:boiler_valid",
@@ -2084,6 +2370,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2092,6 +2379,9 @@
     "minecraft:foot_armor",
     "minecraft:freeze_immune_wearables",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:goat_fur_chestplate":
@@ -2106,12 +2396,16 @@
     "minecraft:enchantable/vanishing",
     "minecraft:freeze_immune_wearables",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:goat_fur_helmet":
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2120,6 +2414,9 @@
     "minecraft:freeze_immune_wearables",
     "minecraft:head_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:goat_fur_leggings":
@@ -2134,6 +2431,9 @@
     "minecraft:freeze_immune_wearables",
     "minecraft:leg_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:hearth":
@@ -2142,6 +2442,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2149,6 +2450,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:foot_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:hoglin_chestplate":
@@ -2162,12 +2466,16 @@
     "minecraft:enchantable/equippable",
     "minecraft:enchantable/vanishing",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:hoglin_helmet":
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -2175,6 +2483,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:head_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:hoglin_hide":
@@ -2192,12 +2503,20 @@
     "minecraft:enchantable/vanishing",
     "minecraft:leg_armor",
     "minecraft:trimmable_armor",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:emperors_cloth_applicable"
   ],
   "cold_sweat:icebox":
   [],
   "cold_sweat:insulated_minecart":
-  [],
+  [
+    "rabbal:affinity/underground",
+    "rabbal:function/block_technical",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
+  ],
   "cold_sweat:minecart_insulation":
   [],
   "cold_sweat:sewing_table":
@@ -2209,7 +2528,13 @@
   "cold_sweat:soul_sprout":
   [
     "c:foods",
-    "cold_sweat:icebox_valid"
+    "cold_sweat:icebox_valid",
+    "rabbal:affinity/food",
+    "rabbal:affinity/household",
+    "rabbal:affinity/nether",
+    "rabbal:function/consumable",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/common"
   ],
   "cold_sweat:soulspring_lamp":
   [],
@@ -2349,7 +2674,11 @@
   "curiouschests:resonant_chest":
   [],
   "curiouschests:sculk_sentinel_chest":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "curiouschests:trappers_chest":
   [],
   "curiouschests:witchs_chest":
@@ -2373,7 +2702,11 @@
     "rabbal:loot/value/legendary"
   ],
   "enchanting_overhauled:enchanted_book_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "enchanting_overhauled:enchanted_page":
   [
     "enchanting_overhauled:enchantment_source/fleeting"
@@ -2387,7 +2720,11 @@
     "rabbal:loot/value/rare"
   ],
   "enchanting_overhauled:enchanted_tome_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "endermanoverhaul:ancient_pearl":
   [
     "c:ender_pearls",
@@ -2598,7 +2935,11 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none"
   ],
+  "examplemod:saddle_pack":
+  [],
   "fdlib:test_multiblock":
+  [],
+  "fieldguide:page":
   [],
   "flimsytorches:burnt_out_torch":
   [
@@ -3131,6 +3472,65 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none"
   ],
+  "icys-better-horses:american_paint_horse_spawn_egg":
+  [],
+  "icys-better-horses:andalusian_horse_spawn_egg":
+  [],
+  "icys-better-horses:appaloosa_horse_spawn_egg":
+  [],
+  "icys-better-horses:arabian_horse_spawn_egg":
+  [],
+  "icys-better-horses:belgian_horse_spawn_egg":
+  [],
+  "icys-better-horses:canister":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:clydesdale_horse_spawn_egg":
+  [],
+  "icys-better-horses:friesian_horse_spawn_egg":
+  [],
+  "icys-better-horses:haflinger_horse_spawn_egg":
+  [],
+  "icys-better-horses:horse_cart_gear":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:horse_hooves_gear":
+  [
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:horse_medkit_gear":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:horse_stabilizer_gear":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:icelandic_horse_spawn_egg":
+  [],
+  "icys-better-horses:morgan_horse_spawn_egg":
+  [],
+  "icys-better-horses:mustang_horse_spawn_egg":
+  [],
+  "icys-better-horses:percheron_horse_spawn_egg":
+  [],
+  "icys-better-horses:quarter_horse_spawn_egg":
+  [],
+  "icys-better-horses:shire_horse_spawn_egg":
+  [],
+  "icys-better-horses:thoroughbred_horse_spawn_egg":
+  [],
+  "icys-better-horses:upgraded_saddle":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
+  "icys-better-horses:wheel":
+  [
+    "icys-better-horses:stable_handbook_ingredients"
+  ],
   "immersive_aircraft:airship":
   [
     "immersive_aircraft:aircraft",
@@ -3277,15 +3677,27 @@
     "immersive_melodies:instruments"
   ],
   "immersive_pillagers:crude_totem_of_undying":
-  [],
+  [
+    "rabbal:function/consumable",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/epic"
+  ],
   "immersive_pillagers:raiders_horn":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
+  ],
   "immersive_pillagers:reinforced_chest":
   [],
   "immersive_pillagers:research_note":
   [],
   "immersive_pillagers:rusty_key":
-  [],
+  [
+    "rabbal:function/consumable",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
+  ],
   "immersive_pillagers:wanted_poster":
   [],
   "incubation:chicken_egg_crate":
@@ -3388,7 +3800,8 @@
     "rabbal:function/weapon",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "kobolds:kobold_iron_pickaxe":
   [
@@ -3406,7 +3819,8 @@
     "rabbal:function/weapon",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "kobolds:kobold_iron_shovel":
   [
@@ -3543,6 +3957,28 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none"
   ],
+  "legendaryshrines:shrine":
+  [],
+  "mazusfurnaces:bloomery":
+  [],
+  "mazusfurnaces:clay_kiln":
+  [],
+  "mazusfurnaces:earth_lining":
+  [],
+  "mazusfurnaces:fertilizer":
+  [],
+  "mazusfurnaces:iron_furnace":
+  [],
+  "mazusfurnaces:nether_forge":
+  [],
+  "mazusfurnaces:obsidian_lining":
+  [
+    "mazusfurnaces:furnace_upgrades"
+  ],
+  "mazusfurnaces:sulfur_powder":
+  [],
+  "mazusfurnaces:sulfur_slag":
+  [],
   "merchant_orders:order_board_debug_stick":
   [],
   "merchant_orders:order_sack":
@@ -3707,6 +4143,7 @@
   ],
   "minecraft:acacia_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:acacia_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -3777,8 +4214,7 @@
     "rabbal:affinity/underground",
     "rabbal:function/item_material",
     "rabbal:loot/amount/small",
-    "rabbal:loot/value/uncommon",
-    "twilightforest:portal/activator"
+    "rabbal:loot/value/uncommon"
   ],
   "minecraft:ancient_debris":
   [
@@ -3856,6 +4292,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/fruit",
+    "c:foods/fruits",
     "cold_sweat:icebox_valid",
     "minecraft:horse_food",
     "nvr:farmer_trades",
@@ -3908,6 +4345,7 @@
   ],
   "minecraft:arrow":
   [
+    "betterinventory:quiver_ammo",
     "enchanting_overhauled:all_ammunition",
     "minecraft:arrows",
     "nvr:fletcher_trades",
@@ -4227,6 +4665,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_meat",
+    "c:foods/raw_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -4256,9 +4695,11 @@
     "c:crops/beetroot",
     "c:foods",
     "c:foods/vegetable",
+    "c:foods/vegetables",
     "cold_sweat:chameleon/find_cold_biomes",
     "cold_sweat:icebox_valid",
     "enhancedai:villager/healing_food",
+    "icys-better-horses:horse_snacks",
     "minecraft:pig_food",
     "nvr:farmer_trades",
     "nvr:low_value_trades",
@@ -4296,6 +4737,7 @@
   [
     "c:foods",
     "c:foods/soup",
+    "c:foods/soups",
     "cold_sweat:icebox_valid",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
@@ -4492,6 +4934,7 @@
   ],
   "minecraft:birch_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:birch_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -4576,6 +5019,7 @@
   ],
   "minecraft:black_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/black",
@@ -4885,6 +5329,7 @@
   ],
   "minecraft:blue_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/blue",
@@ -5098,8 +5543,7 @@
     "rabbal:affinity/leatherworking",
     "rabbal:function/item_material",
     "rabbal:loot/amount/medium",
-    "rabbal:loot/value/common",
-    "rabidbalance:leather_joinery"
+    "rabbal:loot/value/common"
   ],
   "minecraft:bone_block":
   [
@@ -5148,7 +5592,9 @@
     "c:enchantables",
     "c:tools",
     "c:tools/bow",
+    "c:tools/bows",
     "c:tools/ranged_weapon",
+    "c:tools/ranged_weapons",
     "enchanting_overhauled:enchantable/all_ranged",
     "enchantment_core:enchantable/all_ranged",
     "kobolds:kobold_warrior_weapons",
@@ -5205,6 +5651,7 @@
     "alexsmobs:raccoon_breedables",
     "c:foods",
     "c:foods/bread",
+    "c:foods/breads",
     "cold_sweat:icebox_valid",
     "enhancedai:villager/healing_food",
     "rabbal:affinity/food",
@@ -5363,6 +5810,7 @@
   ],
   "minecraft:brown_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/brown",
@@ -5559,6 +6007,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/brush",
+    "c:tools/brushes",
     "goblins_tyranny:wanderer",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/vanishing",
@@ -5727,8 +6176,10 @@
     "c:crops/carrot",
     "c:foods",
     "c:foods/vegetable",
+    "c:foods/vegetables",
     "cold_sweat:icebox_valid",
     "enhancedai:villager/healing_food",
+    "icys-better-horses:horse_snacks",
     "minecraft:pig_food",
     "minecraft:rabbit_food",
     "minecraft:villager_plantable_seeds",
@@ -5797,6 +6248,10 @@
   "minecraft:chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -5814,6 +6269,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/chainmail",
     "insanelib:equipment/chainmail",
     "kobolds:kobold_armor",
@@ -5858,6 +6314,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/chainmail",
     "insanelib:equipment/chainmail",
     "kobolds:kobold_armor",
@@ -5900,6 +6357,7 @@
   ],
   "minecraft:charcoal":
   [
+    "c:coal",
     "minecraft:coals",
     "nvr:butcher_trades",
     "nvr:low_value_trades",
@@ -6070,6 +6528,7 @@
   ],
   "minecraft:cherry_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:cherry_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -6085,6 +6544,8 @@
   [
     "c:chests",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
+    "icys-better-horses:stable_handbook_ingredients",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/common"
@@ -6104,6 +6565,7 @@
     "c:foods",
     "c:foods/food_poisoning",
     "c:foods/raw_meat",
+    "c:foods/raw_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -6403,6 +6865,7 @@
   ],
   "minecraft:coal":
   [
+    "c:coal",
     "minecraft:coals",
     "nvr:butcher_trades",
     "nvr:low_value_trades",
@@ -6566,6 +7029,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_fish",
+    "c:foods/raw_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:cat_food",
@@ -6658,6 +7122,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/cooked_meat",
+    "c:foods/cooked_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -6679,6 +7144,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/cooked_meat",
+    "c:foods/cooked_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -6702,6 +7168,7 @@
     "alexsmobs:shoebill_foodstuffs",
     "c:foods",
     "c:foods/cooked_fish",
+    "c:foods/cooked_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:fishes",
@@ -6723,6 +7190,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/cooked_meat",
+    "c:foods/cooked_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -6743,6 +7211,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/cooked_meat",
+    "c:foods/cooked_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:piglin_food",
@@ -6764,6 +7233,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/cooked_meat",
+    "c:foods/cooked_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -6787,6 +7257,7 @@
     "alexsmobs:shoebill_foodstuffs",
     "c:foods",
     "c:foods/cooked_fish",
+    "c:foods/cooked_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:fishes",
@@ -6807,6 +7278,7 @@
   [
     "c:foods",
     "c:foods/cookie",
+    "c:foods/cookies",
     "cold_sweat:icebox_valid",
     "minecraft:parrot_poisonous_food",
     "rabbal:affinity/food",
@@ -6864,6 +7336,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/copper",
     "insanelib:equipment/copper",
     "kobolds:kobold_armor",
@@ -6890,6 +7363,10 @@
   "minecraft:copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -6953,6 +7430,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/copper",
     "insanelib:equipment/copper",
     "kobolds:kobold_armor",
@@ -6986,7 +7464,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:copper_horse_armor":
   [
@@ -7007,6 +7486,7 @@
   ],
   "minecraft:copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -7042,7 +7522,6 @@
   [
     "c:nuggets",
     "c:nuggets/copper",
-    "rabbal:affinity/leatherworking",
     "rabbal:function/item_material",
     "rabbal:loot/amount/medium",
     "rabbal:loot/value/rare"
@@ -7083,7 +7562,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:copper_shovel":
   [
@@ -7464,7 +7944,9 @@
     "c:enchantables",
     "c:tools",
     "c:tools/crossbow",
+    "c:tools/crossbows",
     "c:tools/ranged_weapon",
+    "c:tools/ranged_weapons",
     "enchanting_overhauled:enchantable/all_ranged",
     "enchantment_core:enchantable/all_ranged",
     "guardvillagers:convertible_guard_items",
@@ -7633,6 +8115,7 @@
   ],
   "minecraft:cyan_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/cyan",
@@ -7980,6 +8463,7 @@
   ],
   "minecraft:dark_oak_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:dark_oak_logs",
     "minecraft:logs",
@@ -8429,6 +8913,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/diamond",
@@ -8468,6 +8953,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/diamond",
     "insanelib:equipment/diamond",
     "kobolds:kobold_armor",
@@ -8506,6 +8992,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/diamond",
     "insanelib:equipment/diamond",
     "kobolds:kobold_armor",
@@ -8542,13 +9029,17 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/epic",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:diamond_horse_armor":
   [
     "allurement:enchantable/animal_armor",
     "c:enchantables",
     "c:horse_armor",
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:horse_armor",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/chest_armor",
     "minecraft:enchantable/equippable",
@@ -8611,6 +9102,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/diamond",
     "insanelib:equipment/hand/diamond",
@@ -8629,7 +9121,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/epic",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:diamond_shovel":
   [
@@ -8679,6 +9172,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -8817,7 +9311,6 @@
   [
     "c:foods",
     "cold_sweat:icebox_valid",
-    "primity:tinder",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
     "rabbal:affinity/sea",
@@ -8920,7 +9413,8 @@
     "rabbal:affinity/underground",
     "rabbal:function/item_material",
     "rabbal:loot/amount/small",
-    "rabbal:loot/value/rare"
+    "rabbal:loot/value/rare",
+    "thief:villager_gifts"
   ],
   "minecraft:emerald_block":
   [
@@ -8968,6 +9462,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/fruit",
+    "c:foods/fruits",
     "c:foods/golden",
     "cold_sweat:icebox_valid",
     "hordes:infection_cures",
@@ -9156,6 +9651,10 @@
   "minecraft:exposed_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -9192,6 +9691,7 @@
   ],
   "minecraft:exposed_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -9339,6 +9839,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/fishing_rod",
+    "c:tools/fishing_rods",
     "enhancedai:valid_fisher_rods",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/fishing",
@@ -9584,8 +10085,10 @@
     "alexsmobs:raccoon_teaming_foods",
     "c:animal_foods",
     "c:foods",
+    "c:foods/berries",
     "c:foods/berry",
     "cold_sweat:icebox_valid",
+    "icys-better-horses:horse_snacks",
     "minecraft:fox_food",
     "nvr:farmer_trades",
     "nvr:low_value_trades",
@@ -9599,6 +10102,7 @@
   ],
   "minecraft:glow_ink_sac":
   [
+    "chalk:glowings",
     "nvr:fisherman_trades",
     "nvr:low_value_trades",
     "rabbal:function/item_material",
@@ -9639,6 +10143,7 @@
   [
     "c:dusts",
     "c:dusts/glowstone",
+    "chalk:glowings",
     "cold_sweat:grows_soul_stalk",
     "nvr:cleric_trades",
     "nvr:low_value_trades",
@@ -9722,6 +10227,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/fruit",
+    "c:foods/fruits",
     "c:foods/golden",
     "cold_sweat:icebox_valid",
     "goblins_tyranny:wanderer",
@@ -9745,6 +10251,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/golden",
@@ -9777,6 +10284,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/golden",
     "insanelib:equipment/golden",
     "kobolds:kobold_armor",
@@ -9806,6 +10314,7 @@
     "c:foods",
     "c:foods/golden",
     "c:foods/vegetable",
+    "c:foods/vegetables",
     "cold_sweat:icebox_valid",
     "kobolds:kobold_captain_desirables",
     "minecraft:horse_food",
@@ -9850,6 +10359,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/golden",
     "insanelib:equipment/golden",
     "kobolds:kobold_armor",
@@ -9895,13 +10405,17 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:golden_horse_armor":
   [
     "allurement:enchantable/animal_armor",
     "c:enchantables",
     "c:horse_armor",
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:horse_armor",
+    "icys-better-horses:respiration_supported",
     "kobolds:kobold_captain_desirables",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/chest_armor",
@@ -9957,6 +10471,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/golden",
     "insanelib:equipment/hand/golden",
@@ -9978,7 +10493,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:golden_shovel":
   [
@@ -10032,6 +10548,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -10184,6 +10701,7 @@
   ],
   "minecraft:gray_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/gray",
@@ -10414,6 +10932,7 @@
   ],
   "minecraft:green_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/green",
@@ -10694,6 +11213,7 @@
   [
     "alexsmobs:grizzly_foodstuffs",
     "alexsmobs:grizzly_honey",
+    "c:drink_containing/bottle",
     "c:drinks",
     "c:drinks/honey",
     "c:foods",
@@ -10868,6 +11388,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/hand/iron",
@@ -10919,6 +11440,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/iron",
     "insanelib:equipment/iron",
     "kobolds:kobold_armor",
@@ -10980,6 +11502,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/iron",
     "insanelib:equipment/iron",
     "kobolds:kobold_armor",
@@ -11021,13 +11544,17 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/rare",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:iron_horse_armor":
   [
     "allurement:enchantable/animal_armor",
     "c:enchantables",
     "c:horse_armor",
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:horse_armor",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/chest_armor",
     "minecraft:enchantable/equippable",
@@ -11094,7 +11621,6 @@
     "c:nuggets/metal",
     "primity:iron_nuggets",
     "rabbal:affinity/fortification",
-    "rabbal:affinity/leatherworking",
     "rabbal:function/item_material",
     "rabbal:loot/amount/medium",
     "rabbal:loot/value/uncommon",
@@ -11123,6 +11649,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/hand/iron",
     "insanelib:equipment/iron",
@@ -11142,7 +11669,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/rare",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:iron_shovel":
   [
@@ -11194,6 +11722,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -11433,6 +11962,7 @@
   ],
   "minecraft:jungle_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:jungle_logs",
     "minecraft:logs",
@@ -11472,6 +12002,7 @@
   ],
   "minecraft:lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "nvr:librarian_trades",
     "nvr:mid_value_trades",
@@ -11546,6 +12077,12 @@
   ],
   "minecraft:lead":
   [
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:bunting_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
+    "connectiblechains:ropes",
     "nvr:invalid_for_talking",
     "nvr:leatherworker_trades",
     "nvr:mid_value_trades",
@@ -11578,6 +12115,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/leather",
     "insanelib:equipment/leather",
     "kobolds:kobold_armor",
@@ -11628,6 +12166,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/leather",
     "insanelib:equipment/leather",
     "kobolds:kobold_armor",
@@ -11654,6 +12193,9 @@
     "allurement:enchantable/animal_armor",
     "c:enchantables",
     "c:horse_armor",
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:horse_armor",
+    "icys-better-horses:respiration_supported",
     "minecraft:dyeable",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/chest_armor",
@@ -11784,6 +12326,7 @@
   ],
   "minecraft:light_blue_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/light_blue",
@@ -12013,6 +12556,7 @@
   ],
   "minecraft:light_gray_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/light_gray",
@@ -12290,6 +12834,7 @@
   ],
   "minecraft:lime_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/lime",
@@ -12571,6 +13116,7 @@
   ],
   "minecraft:magenta_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/magenta",
@@ -12941,6 +13487,7 @@
   ],
   "minecraft:mangrove_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
     "minecraft:logs_that_burn",
@@ -13004,7 +13551,9 @@
     "alexsmobs:elephant_foodstuffs",
     "c:foods",
     "c:foods/fruit",
+    "c:foods/fruits",
     "cold_sweat:icebox_valid",
+    "icys-better-horses:horse_snacks",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
     "rabbal:function/consumable",
@@ -13016,6 +13565,7 @@
   [
     "c:buckets",
     "c:buckets/milk",
+    "c:drink_containing/bucket",
     "c:drinks",
     "c:drinks/milk",
     "c:milk",
@@ -13222,6 +13772,7 @@
   [
     "c:foods",
     "c:foods/soup",
+    "c:foods/soups",
     "cold_sweat:icebox_valid",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
@@ -13423,6 +13974,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_meat",
+    "c:foods/raw_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -13595,6 +14147,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/hand/netherite",
@@ -13632,6 +14185,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "insanelib:equipment/armor/netherite",
     "insanelib:equipment/netherite",
     "kobolds:kobold_armor",
@@ -13672,6 +14226,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/netherite",
     "insanelib:equipment/netherite",
     "kobolds:kobold_armor",
@@ -13707,7 +14262,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/legendary",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:netherite_horse_armor":
   [
@@ -13762,6 +14318,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/hand/netherite",
     "insanelib:equipment/netherite",
@@ -13778,7 +14335,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/legendary",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:netherite_scrap":
   [
@@ -13834,6 +14392,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -14071,6 +14630,7 @@
   ],
   "minecraft:oak_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
     "minecraft:logs_that_burn",
@@ -14120,6 +14680,7 @@
   ],
   "minecraft:ominous_bottle":
   [
+    "c:drink_containing/bottle",
     "c:drinks",
     "c:drinks/magic",
     "c:drinks/ominous",
@@ -14225,6 +14786,7 @@
   ],
   "minecraft:orange_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/orange",
@@ -14377,7 +14939,6 @@
     "minecraft:wool",
     "nvr:mid_value_trades",
     "nvr:shepherd_trades",
-    "primity:tinder",
     "rabbal:affinity/woolworking",
     "rabbal:function/item_material",
     "rabbal:loot/amount/small",
@@ -14454,6 +15015,10 @@
   "minecraft:oxidized_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -14490,6 +15055,7 @@
   ],
   "minecraft:oxidized_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -14604,6 +15170,7 @@
   ],
   "minecraft:pale_oak_door":
   [
+    "burnt:drops/pale_oak_door",
     "minecraft:doors",
     "minecraft:wooden_doors",
     "rabbal:function/block_misc_use",
@@ -14612,6 +15179,7 @@
   ],
   "minecraft:pale_oak_fence":
   [
+    "burnt:drops/pale_oak_fence",
     "c:fences",
     "c:fences/wooden",
     "minecraft:fences",
@@ -14623,6 +15191,7 @@
   ],
   "minecraft:pale_oak_fence_gate":
   [
+    "burnt:drops/pale_oak_fence_gate",
     "c:fence_gates",
     "c:fence_gates/wooden",
     "minecraft:fence_gates",
@@ -14651,6 +15220,7 @@
   ],
   "minecraft:pale_oak_log":
   [
+    "burnt:drops/pale_oak_log",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
     "minecraft:logs_that_burn",
@@ -14664,6 +15234,7 @@
   ],
   "minecraft:pale_oak_planks":
   [
+    "burnt:drops/pale_oak_planks",
     "minecraft:planks",
     "minecraft:sulfur_cube_archetype/bouncy",
     "minecraft:sulfur_cube_swallowable",
@@ -14703,6 +15274,7 @@
   ],
   "minecraft:pale_oak_slab":
   [
+    "burnt:drops/pale_oak_slab",
     "minecraft:slabs",
     "minecraft:wooden_slabs",
     "rabbal:function/block_building",
@@ -14711,6 +15283,7 @@
   ],
   "minecraft:pale_oak_stairs":
   [
+    "burnt:drops/pale_oak_stairs",
     "minecraft:stairs",
     "minecraft:wooden_stairs",
     "rabbal:function/block_building",
@@ -14719,6 +15292,7 @@
   ],
   "minecraft:pale_oak_trapdoor":
   [
+    "burnt:drops/pale_oak_trapdoor",
     "minecraft:trapdoors",
     "minecraft:wooden_trapdoors",
     "rabbal:function/block_misc_use",
@@ -14727,6 +15301,8 @@
   ],
   "minecraft:pale_oak_wood":
   [
+    "burnt:drops/pale_oak_wood",
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
     "minecraft:logs_that_burn",
@@ -14925,6 +15501,7 @@
   ],
   "minecraft:pink_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/pink",
@@ -15692,6 +16269,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_meat",
+    "c:foods/raw_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:piglin_food",
@@ -15714,8 +16292,10 @@
     "c:crops/potato",
     "c:foods",
     "c:foods/vegetable",
+    "c:foods/vegetables",
     "cold_sweat:icebox_valid",
     "enhancedai:villager/healing_food",
+    "icys-better-horses:horse_snacks",
     "minecraft:pig_food",
     "minecraft:villager_plantable_seeds",
     "nvr:farmer_trades",
@@ -15737,6 +16317,7 @@
   ],
   "minecraft:potion":
   [
+    "c:drink_containing/bottle",
     "c:drinks",
     "c:drinks/magic",
     "c:drinks/watery",
@@ -15868,6 +16449,7 @@
     "c:foods",
     "c:foods/food_poisoning",
     "c:foods/raw_fish",
+    "c:foods/raw_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:fishes",
@@ -16028,6 +16610,7 @@
   ],
   "minecraft:purple_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/purple",
@@ -16275,6 +16858,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_meat",
+    "c:foods/raw_meats",
     "cold_sweat:icebox_valid",
     "minecraft:meat",
     "minecraft:wolf_food",
@@ -16317,6 +16901,7 @@
   [
     "c:foods",
     "c:foods/soup",
+    "c:foods/soups",
     "cold_sweat:icebox_valid",
     "nvr:butcher_trades",
     "nvr:mid_value_trades",
@@ -16361,6 +16946,8 @@
   ],
   "minecraft:raw_copper_block":
   [
+    "c:raw_blocks",
+    "c:raw_blocks/copper",
     "c:storage_blocks",
     "c:storage_blocks/raw_copper",
     "minecraft:sulfur_cube_archetype/slow_flat",
@@ -16381,6 +16968,8 @@
   ],
   "minecraft:raw_gold_block":
   [
+    "c:raw_blocks",
+    "c:raw_blocks/gold",
     "c:storage_blocks",
     "c:storage_blocks/raw_gold",
     "minecraft:piglin_loved",
@@ -16402,6 +16991,8 @@
   ],
   "minecraft:raw_iron_block":
   [
+    "c:raw_blocks",
+    "c:raw_blocks/iron",
     "c:storage_blocks",
     "c:storage_blocks/raw_iron",
     "minecraft:sulfur_cube_archetype/slow_flat",
@@ -16495,6 +17086,7 @@
   ],
   "minecraft:red_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/red",
@@ -16998,6 +17590,7 @@
     "c:animal_foods",
     "c:foods",
     "c:foods/raw_fish",
+    "c:foods/raw_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:cat_food",
@@ -17191,6 +17784,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/shear",
+    "c:tools/shears",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/mining",
     "minecraft:enchantable/vanishing",
@@ -17231,6 +17825,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/shield",
+    "c:tools/shields",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/vanishing",
     "nvr:armorer_trades",
@@ -17593,6 +18188,7 @@
   ],
   "minecraft:soul_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "minecraft:piglin_repellents",
     "nvr:librarian_trades",
@@ -17639,6 +18235,7 @@
   ],
   "minecraft:spectral_arrow":
   [
+    "betterinventory:quiver_ammo",
     "enchanting_overhauled:all_ammunition",
     "minecraft:arrows",
     "nvr:fletcher_trades",
@@ -17885,6 +18482,7 @@
   ],
   "minecraft:spruce_wood":
   [
+    "burnt:wood_blocks",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
     "minecraft:logs_that_burn",
@@ -17899,6 +18497,7 @@
   ],
   "minecraft:spyglass":
   [
+    "fieldguide:spyglasses",
     "goblins_tyranny:wanderer",
     "rabbal:function/misc_tool",
     "rabbal:loot/amount/singleton",
@@ -17916,6 +18515,7 @@
     "c:rods",
     "c:rods/wooden",
     "c:wood_sticks",
+    "primity:tinder",
     "rabbal:affinity/fletching",
     "rabbal:affinity/wooden",
     "rabbal:function/item_material",
@@ -17945,6 +18545,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/hand/stone",
@@ -18027,13 +18628,15 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/common",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:stone_pickaxe":
   [
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/hand/stone",
     "insanelib:equipment/stone",
@@ -18050,7 +18653,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:stone_pressure_plate":
   [
@@ -18119,6 +18723,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -18175,11 +18780,11 @@
     "rabbal:affinity/leatherworking",
     "rabbal:function/item_material",
     "rabbal:loot/amount/small",
-    "rabbal:loot/value/common",
-    "rabidbalance:leather_joinery"
+    "rabbal:loot/value/common"
   ],
   "minecraft:stripped_acacia_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:acacia_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18194,6 +18799,7 @@
   ],
   "minecraft:stripped_acacia_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:acacia_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18218,6 +18824,7 @@
   ],
   "minecraft:stripped_birch_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:birch_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18232,6 +18839,7 @@
   ],
   "minecraft:stripped_birch_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:birch_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18246,6 +18854,7 @@
   ],
   "minecraft:stripped_cherry_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:cherry_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18260,6 +18869,7 @@
   ],
   "minecraft:stripped_cherry_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:cherry_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18300,6 +18910,7 @@
   ],
   "minecraft:stripped_dark_oak_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:dark_oak_logs",
@@ -18314,6 +18925,7 @@
   ],
   "minecraft:stripped_dark_oak_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:dark_oak_logs",
@@ -18328,6 +18940,7 @@
   ],
   "minecraft:stripped_jungle_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:jungle_logs",
@@ -18342,6 +18955,7 @@
   ],
   "minecraft:stripped_jungle_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:jungle_logs",
@@ -18356,6 +18970,7 @@
   ],
   "minecraft:stripped_mangrove_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18370,6 +18985,7 @@
   ],
   "minecraft:stripped_mangrove_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18384,6 +19000,7 @@
   ],
   "minecraft:stripped_oak_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18398,6 +19015,7 @@
   ],
   "minecraft:stripped_oak_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18412,6 +19030,8 @@
   ],
   "minecraft:stripped_pale_oak_log":
   [
+    "burnt:drops/stripped_pale_oak_log",
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "create:modded_stripped_logs",
     "minecraft:completes_find_tree_tutorial",
@@ -18427,6 +19047,8 @@
   ],
   "minecraft:stripped_pale_oak_wood":
   [
+    "burnt:drops/stripped_pale_oak_wood",
+    "burnt:stripped_wood",
     "c:stripped_wood",
     "create:modded_stripped_wood",
     "minecraft:completes_find_tree_tutorial",
@@ -18472,6 +19094,7 @@
   ],
   "minecraft:stripped_spruce_log":
   [
+    "burnt:stripped_logs",
     "c:stripped_logs",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18486,6 +19109,7 @@
   ],
   "minecraft:stripped_spruce_wood":
   [
+    "burnt:stripped_wood",
     "c:stripped_woods",
     "minecraft:completes_find_tree_tutorial",
     "minecraft:logs",
@@ -18562,6 +19186,7 @@
     "alexsmobs:gorilla_foodstuffs",
     "c:crops",
     "c:crops/sugar_cane",
+    "icys-better-horses:horse_snacks",
     "nvr:farmer_trades",
     "nvr:mid_value_trades",
     "rabbal:affinity/farming",
@@ -18675,6 +19300,7 @@
   [
     "c:foods",
     "c:foods/soup",
+    "c:foods/soups",
     "cold_sweat:icebox_valid",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
@@ -18689,9 +19315,11 @@
     "alexsmobs:sugar_glider_tameables",
     "c:animal_foods",
     "c:foods",
+    "c:foods/berries",
     "c:foods/berry",
     "cold_sweat:chameleon/find_cold_biomes",
     "cold_sweat:icebox_valid",
+    "icys-better-horses:horse_snacks",
     "minecraft:fox_food",
     "rabbal:affinity/food",
     "rabbal:affinity/household",
@@ -18767,6 +19395,7 @@
   ],
   "minecraft:tipped_arrow":
   [
+    "betterinventory:quiver_ammo",
     "enchanting_overhauled:all_ammunition",
     "minecraft:arrows",
     "rabbal:affinity/fletching",
@@ -18855,6 +19484,7 @@
     "c:chests",
     "c:chests/trapped",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/rare"
@@ -18877,7 +19507,9 @@
     "c:tools",
     "c:tools/melee_weapon",
     "c:tools/ranged_weapon",
+    "c:tools/ranged_weapons",
     "c:tools/spear",
+    "c:tools/spears",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "enchantment_core:enchantable/all_ranged",
@@ -18914,6 +19546,7 @@
     "alexsmobs:shoebill_foodstuffs",
     "c:foods",
     "c:foods/raw_fish",
+    "c:foods/raw_fishes",
     "cold_sweat:chameleon/taming",
     "cold_sweat:icebox_valid",
     "minecraft:fishes",
@@ -19053,6 +19686,7 @@
     "c:armors",
     "c:enchantables",
     "dummmmmmy:aquatic_mob_heads",
+    "icys-better-horses:respiration_supported",
     "insanelib:equipment/armor/turtle",
     "insanelib:equipment/turtle",
     "kobolds:kobold_armor",
@@ -19135,6 +19769,12 @@
   ],
   "minecraft:vine":
   [
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:bunting_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
+    "connectiblechains:ropes",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
     "rabbal:loot/value/uncommon"
@@ -19403,6 +20043,10 @@
   "minecraft:waxed_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -19439,6 +20083,7 @@
   ],
   "minecraft:waxed_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -19508,6 +20153,10 @@
   "minecraft:waxed_exposed_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -19544,6 +20193,7 @@
   ],
   "minecraft:waxed_exposed_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -19627,6 +20277,10 @@
   "minecraft:waxed_oxidized_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -19663,6 +20317,7 @@
   ],
   "minecraft:waxed_oxidized_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -19739,6 +20394,10 @@
   "minecraft:waxed_weathered_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -19775,6 +20434,7 @@
   ],
   "minecraft:waxed_weathered_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -19859,6 +20519,10 @@
   "minecraft:weathered_copper_chain":
   [
     "c:chains",
+    "connectiblechains:banner_chain_sources",
+    "connectiblechains:catenary_items",
+    "connectiblechains:glow_lights_chain_sources",
+    "connectiblechains:hanging_chain_sources",
     "minecraft:chains",
     "rabbal:affinity/smithing",
     "rabbal:function/block_building",
@@ -19895,6 +20559,7 @@
   ],
   "minecraft:weathered_copper_lantern":
   [
+    "connectiblechains:hangable_items",
     "minecraft:lanterns",
     "rabbal:function/block_misc_use",
     "rabbal:loot/amount/small",
@@ -20072,6 +20737,7 @@
   ],
   "minecraft:white_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/white",
@@ -20325,6 +20991,8 @@
   [
     "allurement:enchantable/animal_armor",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
+    "icys-better-horses:respiration_supported",
     "minecraft:dyeable",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/chest_armor",
@@ -20352,6 +21020,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "insanelib:equipment/hand/wooden",
@@ -20395,13 +21064,15 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:wooden_pickaxe":
   [
     "c:enchantables",
     "c:tools",
     "c:tools/mining_tool",
+    "c:tools/mining_tools",
     "enchanting_overhauled:enchantable/all_melee",
     "insanelib:equipment/hand/wooden",
     "insanelib:equipment/tools/wooden",
@@ -20419,7 +21090,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "minecraft:wooden_shovel":
   [
@@ -20470,6 +21142,7 @@
     "c:enchantables",
     "c:tools",
     "c:tools/melee_weapon",
+    "c:tools/melee_weapons",
     "enchanting_overhauled:enchantable/all_melee",
     "enchantment_core:enchantable/all_melee",
     "guardvillagers:convertible_guard_items",
@@ -20586,6 +21259,7 @@
   ],
   "minecraft:yellow_concrete_powder":
   [
+    "c:concrete_powder",
     "c:concrete_powders",
     "c:dyed",
     "c:dyed/yellow",
@@ -20802,6 +21476,21 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/none"
   ],
+  "modonomicon:leaflet":
+  [],
+  "modonomicon:modonomicon":
+  [
+    "minecraft:bookshelf_books",
+    "minecraft:lectern_books"
+  ],
+  "modonomicon:modonomicon_blue":
+  [],
+  "modonomicon:modonomicon_green":
+  [],
+  "modonomicon:modonomicon_purple":
+  [],
+  "modonomicon:modonomicon_red":
+  [],
   "modopedia:book":
   [],
   "moonlight:placeable_item":
@@ -20813,6 +21502,66 @@
   ],
   "moonlight:spawn_box":
   [],
+  "paraglider:anti_vessel":
+  [],
+  "paraglider:deku_leaf":
+  [
+    "minecraft:dyeable",
+    "paraglider:paragliders"
+  ],
+  "paraglider:enduring_elixir_1":
+  [],
+  "paraglider:enduring_elixir_2":
+  [],
+  "paraglider:enduring_elixir_3":
+  [],
+  "paraglider:enduring_mixture":
+  [],
+  "paraglider:energizing_elixir_1":
+  [],
+  "paraglider:energizing_elixir_2":
+  [],
+  "paraglider:energizing_elixir_3":
+  [],
+  "paraglider:energizing_mixture":
+  [],
+  "paraglider:essence":
+  [],
+  "paraglider:goddess_statue":
+  [
+    "paraglider:statues",
+    "paraglider:statues/goddess"
+  ],
+  "paraglider:goron_goddess_statue":
+  [
+    "paraglider:statues",
+    "paraglider:statues/goddess"
+  ],
+  "paraglider:heart_container":
+  [],
+  "paraglider:horned_statue":
+  [
+    "paraglider:statues"
+  ],
+  "paraglider:kakariko_goddess_statue":
+  [
+    "paraglider:statues",
+    "paraglider:statues/goddess"
+  ],
+  "paraglider:paraglider":
+  [
+    "minecraft:dyeable",
+    "paraglider:paragliders"
+  ],
+  "paraglider:rito_goddess_statue":
+  [
+    "paraglider:statues",
+    "paraglider:statues/goddess"
+  ],
+  "paraglider:spirit_orb":
+  [],
+  "paraglider:stamina_vessel":
+  [],
   "patchouli:guide_book":
   [
     "minecraft:bookshelf_books",
@@ -20822,29 +21571,45 @@
   [
     "c:storage_blocks",
     "c:storage_blocks/cast_iron",
-    "primity:iron_blocks"
+    "primity:iron_blocks",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
   ],
   "primity:cast_iron_ingot":
   [
     "c:ingots",
     "c:ingots/cast_iron",
-    "primity:iron_ingots"
+    "primity:iron_ingots",
+    "rabbal:affinity/smithing",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
   ],
   "primity:cast_iron_nugget":
   [
     "c:nuggets",
     "c:nuggets/cast_iron",
-    "primity:iron_nuggets"
+    "primity:iron_nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare"
   ],
   "primity:cast_iron_sheet":
   [
     "c:plates",
     "c:plates/cast_iron",
-    "primity:iron_sheets"
+    "primity:iron_sheets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon"
   ],
   "primity:fire_starter":
   [
-    "ignity:igniter_tools"
+    "ignity:igniter_tools",
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon"
   ],
   "primity:flint_axe":
   [
@@ -20863,15 +21628,24 @@
     "minecraft:enchantable/sharp_weapon",
     "minecraft:enchantable/vanishing",
     "minecraft:enchantable/weapon",
+    "rabbal:function/gather_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack"
   ],
   "primity:flint_axe_head":
   [
-    "forgity:axe_heads"
+    "forgity:axe_heads",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
   ],
   "primity:flint_blade":
   [
-    "forgity:blades"
+    "forgity:blades",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/common"
   ],
   "primity:flint_hoe":
   [
@@ -20884,11 +21658,19 @@
     "minecraft:enchantable/mining_loot",
     "minecraft:enchantable/vanishing",
     "minecraft:hoes",
-    "twilightforest:lower_on_drying_rack"
+    "rabbal:affinity/village",
+    "rabbal:function/gather_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "primity:flint_hoe_head":
   [
-    "forgity:hoe_heads"
+    "forgity:hoe_heads",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
   ],
   "primity:flint_pickaxe":
   [
@@ -20901,11 +21683,19 @@
     "minecraft:enchantable/mining_loot",
     "minecraft:enchantable/vanishing",
     "minecraft:pickaxes",
-    "twilightforest:lower_on_drying_rack"
+    "rabbal:affinity/underground",
+    "rabbal:function/gather_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "primity:flint_pickaxe_head":
   [
-    "forgity:pickaxe_heads"
+    "forgity:pickaxe_heads",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
   ],
   "primity:flint_shovel":
   [
@@ -20918,11 +21708,18 @@
     "minecraft:enchantable/mining_loot",
     "minecraft:enchantable/vanishing",
     "minecraft:shovels",
+    "rabbal:affinity/village",
+    "rabbal:function/gather_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack"
   ],
   "primity:flint_shovel_head":
   [
-    "forgity:shovel_heads"
+    "forgity:shovel_heads",
+    "rabbal:function/wearable",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
   ],
   "primity:flint_sword":
   [
@@ -20941,6 +21738,9 @@
     "minecraft:enchantable/vanishing",
     "minecraft:enchantable/weapon",
     "minecraft:swords",
+    "rabbal:function/weapon",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack"
   ],
   "primity:loose_flint":
@@ -20952,45 +21752,89 @@
   "raidsenhanced:debug_stick":
   [],
   "raidsenhanced:golem_of_last_resort_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "raidsenhanced:handcannon":
   [],
   "raidsenhanced:player_blimp":
   [],
   "raidsenhanced:raid_blimp_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "raidsenhanced:raid_drill_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "raidsenhanced:zapper_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "raidsenhanced:zapper_staff":
   [],
   "recruits:bowman_block":
   [],
   "recruits:bowman_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:crossbowman_block":
   [],
   "recruits:crossbowman_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:horseman_block":
   [],
   "recruits:horseman_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:nomad_block":
   [],
   "recruits:nomad_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:recruit_block":
   [],
   "recruits:recruit_shield_block":
   [],
   "recruits:recruit_shieldman_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:recruit_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "recruits:villager_noble_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "ribbits:brown_toadstool":
   [],
   "ribbits:giant_lilypad":
@@ -21117,7 +21961,10 @@
   [],
   "sawmill:sawmill":
   [
-    "c:villager_job_sites"
+    "c:villager_job_sites",
+    "rabbal:function/block_crafting",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
   ],
   "simply_traps:boundingboxtestblock":
   [],
@@ -24066,16 +24913,22 @@
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:acacia_caravel":
+  [],
   "smallships:acacia_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:acacia_dhow":
+  [],
   "smallships:acacia_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:acacia_galleon":
+  [],
   "smallships:acacia_galley":
   [
     "smallships:galleys",
@@ -24086,16 +24939,22 @@
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:bamboo_caravel":
+  [],
   "smallships:bamboo_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:bamboo_dhow":
+  [],
   "smallships:bamboo_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:bamboo_galleon":
+  [],
   "smallships:bamboo_galley":
   [
     "smallships:galleys",
@@ -24106,16 +24965,22 @@
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:birch_caravel":
+  [],
   "smallships:birch_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:birch_dhow":
+  [],
   "smallships:birch_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:birch_galleon":
+  [],
   "smallships:birch_galley":
   [
     "smallships:galleys",
@@ -24125,61 +24990,107 @@
   [],
   "smallships:cannon_ball":
   [],
+  "smallships:chained_shot":
+  [],
   "smallships:cherry_brigg":
   [
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:cherry_caravel":
+  [],
   "smallships:cherry_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:cherry_dhow":
+  [],
   "smallships:cherry_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:cherry_galleon":
+  [],
   "smallships:cherry_galley":
   [
     "smallships:galleys",
     "smallships:ships"
   ],
+  "smallships:copper_plating":
+  [],
+  "smallships:cotton_sails":
+  [],
+  "smallships:crimson_brigg":
+  [],
+  "smallships:crimson_caravel":
+  [],
+  "smallships:crimson_cog":
+  [],
+  "smallships:crimson_dhow":
+  [],
+  "smallships:crimson_drakkar":
+  [],
+  "smallships:crimson_galleon":
+  [],
+  "smallships:crimson_galley":
+  [],
   "smallships:dark_oak_brigg":
   [
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:dark_oak_caravel":
+  [],
   "smallships:dark_oak_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:dark_oak_dhow":
+  [],
   "smallships:dark_oak_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:dark_oak_galleon":
+  [],
   "smallships:dark_oak_galley":
   [
     "smallships:galleys",
     "smallships:ships"
   ],
+  "smallships:dockyard":
+  [],
+  "smallships:fine_grain_powder":
+  [],
+  "smallships:grape_shot":
+  [],
+  "smallships:iron_scantlings":
+  [],
   "smallships:jungle_brigg":
   [
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:jungle_caravel":
+  [],
   "smallships:jungle_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:jungle_dhow":
+  [],
   "smallships:jungle_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:jungle_galleon":
+  [],
   "smallships:jungle_galley":
   [
     "smallships:galleys",
@@ -24190,16 +25101,22 @@
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:mangrove_caravel":
+  [],
   "smallships:mangrove_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:mangrove_dhow":
+  [],
   "smallships:mangrove_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:mangrove_galleon":
+  [],
   "smallships:mangrove_galley":
   [
     "smallships:galleys",
@@ -24210,38 +25127,48 @@
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:oak_caravel":
+  [],
   "smallships:oak_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:oak_dhow":
+  [],
   "smallships:oak_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:oak_galleon":
+  [],
   "smallships:oak_galley":
   [
     "smallships:galleys",
     "smallships:ships"
   ],
-  "smallships:sail":
-  [],
   "smallships:spruce_brigg":
   [
     "smallships:briggs",
     "smallships:ships"
   ],
+  "smallships:spruce_caravel":
+  [],
   "smallships:spruce_cog":
   [
     "smallships:cogs",
     "smallships:ships"
   ],
+  "smallships:spruce_dhow":
+  [],
   "smallships:spruce_drakkar":
   [
     "smallships:drakkars",
     "smallships:ships"
   ],
+  "smallships:spruce_galleon":
+  [],
   "smallships:spruce_galley":
   [
     "smallships:galleys",
@@ -24249,105 +25176,518 @@
   ],
   "smallships:twilightforest_canopy_brigg":
   [],
+  "smallships:twilightforest_canopy_caravel":
+  [],
   "smallships:twilightforest_canopy_cog":
   [],
+  "smallships:twilightforest_canopy_dhow":
+  [],
   "smallships:twilightforest_canopy_drakkar":
+  [],
+  "smallships:twilightforest_canopy_galleon":
   [],
   "smallships:twilightforest_canopy_galley":
   [],
   "smallships:twilightforest_dark_brigg":
   [],
+  "smallships:twilightforest_dark_caravel":
+  [],
   "smallships:twilightforest_dark_cog":
   [],
+  "smallships:twilightforest_dark_dhow":
+  [],
   "smallships:twilightforest_dark_drakkar":
+  [],
+  "smallships:twilightforest_dark_galleon":
   [],
   "smallships:twilightforest_dark_galley":
   [],
   "smallships:twilightforest_mangrove_brigg":
   [],
+  "smallships:twilightforest_mangrove_caravel":
+  [],
   "smallships:twilightforest_mangrove_cog":
   [],
+  "smallships:twilightforest_mangrove_dhow":
+  [],
   "smallships:twilightforest_mangrove_drakkar":
+  [],
+  "smallships:twilightforest_mangrove_galleon":
   [],
   "smallships:twilightforest_mangrove_galley":
   [],
   "smallships:twilightforest_mining_brigg":
   [],
+  "smallships:twilightforest_mining_caravel":
+  [],
   "smallships:twilightforest_mining_cog":
   [],
+  "smallships:twilightforest_mining_dhow":
+  [],
   "smallships:twilightforest_mining_drakkar":
+  [],
+  "smallships:twilightforest_mining_galleon":
   [],
   "smallships:twilightforest_mining_galley":
   [],
   "smallships:twilightforest_sorting_brigg":
   [],
+  "smallships:twilightforest_sorting_caravel":
+  [],
   "smallships:twilightforest_sorting_cog":
   [],
+  "smallships:twilightforest_sorting_dhow":
+  [],
   "smallships:twilightforest_sorting_drakkar":
+  [],
+  "smallships:twilightforest_sorting_galleon":
   [],
   "smallships:twilightforest_sorting_galley":
   [],
   "smallships:twilightforest_time_brigg":
   [],
+  "smallships:twilightforest_time_caravel":
+  [],
   "smallships:twilightforest_time_cog":
   [],
+  "smallships:twilightforest_time_dhow":
+  [],
   "smallships:twilightforest_time_drakkar":
+  [],
+  "smallships:twilightforest_time_galleon":
   [],
   "smallships:twilightforest_time_galley":
   [],
   "smallships:twilightforest_transformation_brigg":
   [],
+  "smallships:twilightforest_transformation_caravel":
+  [],
   "smallships:twilightforest_transformation_cog":
   [],
+  "smallships:twilightforest_transformation_dhow":
+  [],
   "smallships:twilightforest_transformation_drakkar":
+  [],
+  "smallships:twilightforest_transformation_galleon":
   [],
   "smallships:twilightforest_transformation_galley":
   [],
   "smallships:twilightforest_twilight_oak_brigg":
   [],
+  "smallships:twilightforest_twilight_oak_caravel":
+  [],
   "smallships:twilightforest_twilight_oak_cog":
   [],
+  "smallships:twilightforest_twilight_oak_dhow":
+  [],
   "smallships:twilightforest_twilight_oak_drakkar":
+  [],
+  "smallships:twilightforest_twilight_oak_galleon":
   [],
   "smallships:twilightforest_twilight_oak_galley":
   [],
   "smallships:undergarden_ancient_root_brigg":
   [],
+  "smallships:undergarden_ancient_root_caravel":
+  [],
   "smallships:undergarden_ancient_root_cog":
   [],
+  "smallships:undergarden_ancient_root_dhow":
+  [],
   "smallships:undergarden_ancient_root_drakkar":
+  [],
+  "smallships:undergarden_ancient_root_galleon":
   [],
   "smallships:undergarden_ancient_root_galley":
   [],
   "smallships:undergarden_grongle_brigg":
   [],
+  "smallships:undergarden_grongle_caravel":
+  [],
   "smallships:undergarden_grongle_cog":
   [],
+  "smallships:undergarden_grongle_dhow":
+  [],
   "smallships:undergarden_grongle_drakkar":
+  [],
+  "smallships:undergarden_grongle_galleon":
   [],
   "smallships:undergarden_grongle_galley":
   [],
   "smallships:undergarden_smogstem_brigg":
   [],
+  "smallships:undergarden_smogstem_caravel":
+  [],
   "smallships:undergarden_smogstem_cog":
   [],
+  "smallships:undergarden_smogstem_dhow":
+  [],
   "smallships:undergarden_smogstem_drakkar":
+  [],
+  "smallships:undergarden_smogstem_galleon":
   [],
   "smallships:undergarden_smogstem_galley":
   [],
   "smallships:undergarden_wigglewood_brigg":
   [],
+  "smallships:undergarden_wigglewood_caravel":
+  [],
   "smallships:undergarden_wigglewood_cog":
+  [],
+  "smallships:undergarden_wigglewood_dhow":
   [],
   "smallships:undergarden_wigglewood_drakkar":
   [],
+  "smallships:undergarden_wigglewood_galleon":
+  [],
   "smallships:undergarden_wigglewood_galley":
+  [],
+  "smallships:warped_brigg":
+  [],
+  "smallships:warped_caravel":
+  [],
+  "smallships:warped_cog":
+  [],
+  "smallships:warped_dhow":
+  [],
+  "smallships:warped_drakkar":
+  [],
+  "smallships:warped_galleon":
+  [],
+  "smallships:warped_galley":
+  [],
+  "smallships_addon:acacia_early_caravel":
+  [],
+  "smallships_addon:acacia_early_cog":
+  [],
+  "smallships_addon:acacia_fishing_boat":
+  [],
+  "smallships_addon:acacia_rowing_boat":
+  [],
+  "smallships_addon:bamboo_early_caravel":
+  [],
+  "smallships_addon:bamboo_early_cog":
+  [],
+  "smallships_addon:bamboo_fishing_boat":
+  [],
+  "smallships_addon:bamboo_rowing_boat":
+  [],
+  "smallships_addon:birch_early_caravel":
+  [],
+  "smallships_addon:birch_early_cog":
+  [],
+  "smallships_addon:birch_fishing_boat":
+  [],
+  "smallships_addon:birch_rowing_boat":
+  [],
+  "smallships_addon:cherry_early_caravel":
+  [],
+  "smallships_addon:cherry_early_cog":
+  [],
+  "smallships_addon:cherry_fishing_boat":
+  [],
+  "smallships_addon:cherry_rowing_boat":
+  [],
+  "smallships_addon:crimson_early_caravel":
+  [],
+  "smallships_addon:crimson_early_cog":
+  [],
+  "smallships_addon:crimson_fishing_boat":
+  [],
+  "smallships_addon:crimson_rowing_boat":
+  [],
+  "smallships_addon:dark_oak_early_caravel":
+  [],
+  "smallships_addon:dark_oak_early_cog":
+  [],
+  "smallships_addon:dark_oak_fishing_boat":
+  [],
+  "smallships_addon:dark_oak_rowing_boat":
+  [],
+  "smallships_addon:jungle_early_caravel":
+  [],
+  "smallships_addon:jungle_early_cog":
+  [],
+  "smallships_addon:jungle_fishing_boat":
+  [],
+  "smallships_addon:jungle_rowing_boat":
+  [],
+  "smallships_addon:mangrove_early_caravel":
+  [],
+  "smallships_addon:mangrove_early_cog":
+  [],
+  "smallships_addon:mangrove_fishing_boat":
+  [],
+  "smallships_addon:mangrove_rowing_boat":
+  [],
+  "smallships_addon:oak_early_caravel":
+  [],
+  "smallships_addon:oak_early_cog":
+  [],
+  "smallships_addon:oak_fishing_boat":
+  [],
+  "smallships_addon:oak_rowing_boat":
+  [],
+  "smallships_addon:spruce_early_caravel":
+  [],
+  "smallships_addon:spruce_early_cog":
+  [],
+  "smallships_addon:spruce_fishing_boat":
+  [],
+  "smallships_addon:spruce_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_canopy_early_caravel":
+  [],
+  "smallships_addon:twilightforest_canopy_early_cog":
+  [],
+  "smallships_addon:twilightforest_canopy_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_canopy_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_dark_early_caravel":
+  [],
+  "smallships_addon:twilightforest_dark_early_cog":
+  [],
+  "smallships_addon:twilightforest_dark_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_dark_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_mangrove_early_caravel":
+  [],
+  "smallships_addon:twilightforest_mangrove_early_cog":
+  [],
+  "smallships_addon:twilightforest_mangrove_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_mangrove_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_mining_early_caravel":
+  [],
+  "smallships_addon:twilightforest_mining_early_cog":
+  [],
+  "smallships_addon:twilightforest_mining_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_mining_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_sorting_early_caravel":
+  [],
+  "smallships_addon:twilightforest_sorting_early_cog":
+  [],
+  "smallships_addon:twilightforest_sorting_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_sorting_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_time_early_caravel":
+  [],
+  "smallships_addon:twilightforest_time_early_cog":
+  [],
+  "smallships_addon:twilightforest_time_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_time_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_transformation_early_caravel":
+  [],
+  "smallships_addon:twilightforest_transformation_early_cog":
+  [],
+  "smallships_addon:twilightforest_transformation_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_transformation_rowing_boat":
+  [],
+  "smallships_addon:twilightforest_twilight_oak_early_caravel":
+  [],
+  "smallships_addon:twilightforest_twilight_oak_early_cog":
+  [],
+  "smallships_addon:twilightforest_twilight_oak_fishing_boat":
+  [],
+  "smallships_addon:twilightforest_twilight_oak_rowing_boat":
+  [],
+  "smallships_addon:undergarden_ancient_root_early_caravel":
+  [],
+  "smallships_addon:undergarden_ancient_root_early_cog":
+  [],
+  "smallships_addon:undergarden_ancient_root_fishing_boat":
+  [],
+  "smallships_addon:undergarden_ancient_root_rowing_boat":
+  [],
+  "smallships_addon:undergarden_grongle_early_caravel":
+  [],
+  "smallships_addon:undergarden_grongle_early_cog":
+  [],
+  "smallships_addon:undergarden_grongle_fishing_boat":
+  [],
+  "smallships_addon:undergarden_grongle_rowing_boat":
+  [],
+  "smallships_addon:undergarden_smogstem_early_caravel":
+  [],
+  "smallships_addon:undergarden_smogstem_early_cog":
+  [],
+  "smallships_addon:undergarden_smogstem_fishing_boat":
+  [],
+  "smallships_addon:undergarden_smogstem_rowing_boat":
+  [],
+  "smallships_addon:undergarden_wigglewood_early_caravel":
+  [],
+  "smallships_addon:undergarden_wigglewood_early_cog":
+  [],
+  "smallships_addon:undergarden_wigglewood_fishing_boat":
+  [],
+  "smallships_addon:undergarden_wigglewood_rowing_boat":
+  [],
+  "smallships_addon:warped_early_caravel":
+  [],
+  "smallships_addon:warped_early_cog":
+  [],
+  "smallships_addon:warped_fishing_boat":
+  [],
+  "smallships_addon:warped_rowing_boat":
+  [],
+  "smallships_viking_addon:acacia_knarr":
+  [],
+  "smallships_viking_addon:acacia_longship":
+  [],
+  "smallships_viking_addon:acacia_transport_drakkar":
+  [],
+  "smallships_viking_addon:bamboo_knarr":
+  [],
+  "smallships_viking_addon:bamboo_longship":
+  [],
+  "smallships_viking_addon:bamboo_transport_drakkar":
+  [],
+  "smallships_viking_addon:birch_knarr":
+  [],
+  "smallships_viking_addon:birch_longship":
+  [],
+  "smallships_viking_addon:birch_transport_drakkar":
+  [],
+  "smallships_viking_addon:cherry_knarr":
+  [],
+  "smallships_viking_addon:cherry_longship":
+  [],
+  "smallships_viking_addon:cherry_transport_drakkar":
+  [],
+  "smallships_viking_addon:crimson_knarr":
+  [],
+  "smallships_viking_addon:crimson_longship":
+  [],
+  "smallships_viking_addon:crimson_transport_drakkar":
+  [],
+  "smallships_viking_addon:dark_oak_knarr":
+  [],
+  "smallships_viking_addon:dark_oak_longship":
+  [],
+  "smallships_viking_addon:dark_oak_transport_drakkar":
+  [],
+  "smallships_viking_addon:jungle_knarr":
+  [],
+  "smallships_viking_addon:jungle_longship":
+  [],
+  "smallships_viking_addon:jungle_transport_drakkar":
+  [],
+  "smallships_viking_addon:mangrove_knarr":
+  [],
+  "smallships_viking_addon:mangrove_longship":
+  [],
+  "smallships_viking_addon:mangrove_transport_drakkar":
+  [],
+  "smallships_viking_addon:oak_knarr":
+  [],
+  "smallships_viking_addon:oak_longship":
+  [],
+  "smallships_viking_addon:oak_transport_drakkar":
+  [],
+  "smallships_viking_addon:spruce_knarr":
+  [],
+  "smallships_viking_addon:spruce_longship":
+  [],
+  "smallships_viking_addon:spruce_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_canopy_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_canopy_longship":
+  [],
+  "smallships_viking_addon:twilightforest_canopy_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_dark_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_dark_longship":
+  [],
+  "smallships_viking_addon:twilightforest_dark_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_mangrove_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_mangrove_longship":
+  [],
+  "smallships_viking_addon:twilightforest_mangrove_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_mining_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_mining_longship":
+  [],
+  "smallships_viking_addon:twilightforest_mining_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_sorting_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_sorting_longship":
+  [],
+  "smallships_viking_addon:twilightforest_sorting_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_time_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_time_longship":
+  [],
+  "smallships_viking_addon:twilightforest_time_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_transformation_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_transformation_longship":
+  [],
+  "smallships_viking_addon:twilightforest_transformation_transport_drakkar":
+  [],
+  "smallships_viking_addon:twilightforest_twilight_oak_knarr":
+  [],
+  "smallships_viking_addon:twilightforest_twilight_oak_longship":
+  [],
+  "smallships_viking_addon:twilightforest_twilight_oak_transport_drakkar":
+  [],
+  "smallships_viking_addon:undergarden_ancient_root_knarr":
+  [],
+  "smallships_viking_addon:undergarden_ancient_root_longship":
+  [],
+  "smallships_viking_addon:undergarden_ancient_root_transport_drakkar":
+  [],
+  "smallships_viking_addon:undergarden_grongle_knarr":
+  [],
+  "smallships_viking_addon:undergarden_grongle_longship":
+  [],
+  "smallships_viking_addon:undergarden_grongle_transport_drakkar":
+  [],
+  "smallships_viking_addon:undergarden_smogstem_knarr":
+  [],
+  "smallships_viking_addon:undergarden_smogstem_longship":
+  [],
+  "smallships_viking_addon:undergarden_smogstem_transport_drakkar":
+  [],
+  "smallships_viking_addon:undergarden_wigglewood_knarr":
+  [],
+  "smallships_viking_addon:undergarden_wigglewood_longship":
+  [],
+  "smallships_viking_addon:undergarden_wigglewood_transport_drakkar":
+  [],
+  "smallships_viking_addon:warped_knarr":
+  [],
+  "smallships_viking_addon:warped_longship":
+  [],
+  "smallships_viking_addon:warped_transport_drakkar":
   [],
   "spelunkery:andesite_coal_ore":
   [
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/coal",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:coal_ores"
   ],
   "spelunkery:andesite_copper_ore":
@@ -24355,6 +25695,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/copper",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/common",
     "spelunkery:copper_ores"
   ],
   "spelunkery:andesite_diamond_ore":
@@ -24362,6 +25707,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/diamond",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_ores"
   ],
   "spelunkery:andesite_emerald_ore":
@@ -24369,6 +25719,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/emerald",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:emerald_ores"
   ],
   "spelunkery:andesite_gold_ore":
@@ -24376,6 +25731,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/gold",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:gold_ores"
   ],
   "spelunkery:andesite_iron_ore":
@@ -24383,6 +25743,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/iron",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:iron_ores"
   ],
   "spelunkery:andesite_lapis_ore":
@@ -24390,6 +25755,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/lapis",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:lapis_ores"
   ],
   "spelunkery:andesite_redstone_ore":
@@ -24397,10 +25767,16 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/redstone",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:redstone_ores"
   ],
   "spelunkery:basalt_pebble":
   [
+    "betterbeginnings:rocks",
     "spelunkery:pebbles"
   ],
   "spelunkery:bismuth_nugget":
@@ -24430,6 +25806,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/redstone",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:redstone_ores"
   ],
   "spelunkery:carved_nephrite":
@@ -24446,6 +25827,9 @@
   "spelunkery:cinnabar_shard":
   [
     "c:nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:coal_lump":
@@ -24457,6 +25841,9 @@
     "c:nuggets",
     "c:nuggets/copper",
     "c:nuggets/metal",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:cyan_glowstick":
@@ -24465,16 +25852,24 @@
   ],
   "spelunkery:deepslate_pebble":
   [
+    "betterbeginnings:rocks",
     "spelunkery:pebbles"
   ],
   "spelunkery:depth_gauge":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon"
+  ],
   "spelunkery:diamond_grindstone":
   [],
   "spelunkery:diamond_shard":
   [
     "c:nuggets",
     "c:nuggets/diamond",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_shards",
     "spelunkery:grindstone_repair_item",
     "spelunkery:nuggets"
@@ -24484,6 +25879,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/coal",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:coal_ores"
   ],
   "spelunkery:diorite_copper_ore":
@@ -24491,6 +25891,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/copper",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/common",
     "spelunkery:copper_ores"
   ],
   "spelunkery:diorite_diamond_ore":
@@ -24498,6 +25903,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/diamond",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_ores"
   ],
   "spelunkery:diorite_emerald_ore":
@@ -24505,6 +25915,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/emerald",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:emerald_ores"
   ],
   "spelunkery:diorite_gold_ore":
@@ -24512,6 +25927,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/gold",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:gold_ores"
   ],
   "spelunkery:diorite_iron_ore":
@@ -24519,6 +25939,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/iron",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:iron_ores"
   ],
   "spelunkery:diorite_lapis_ore":
@@ -24526,6 +25951,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/lapis",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:lapis_ores"
   ],
   "spelunkery:diorite_redstone_ore":
@@ -24533,6 +25963,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/redstone",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:redstone_ores"
   ],
   "spelunkery:dust":
@@ -24546,15 +25981,26 @@
   "spelunkery:dust_bun":
   [],
   "spelunkery:dust_bunny_spawn_egg":
-  [],
+  [
+    "rabbal:function/nonloot",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/none"
+  ],
   "spelunkery:echo_fork":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
+  ],
   "spelunkery:eggplant":
   [],
   "spelunkery:emerald_shard":
   [
     "c:nuggets",
     "c:nuggets/emerald",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:end_stone_pebble":
@@ -24562,7 +26008,11 @@
     "spelunkery:pebbles"
   ],
   "spelunkery:flint_hammer_and_chisel":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon"
+  ],
   "spelunkery:glowstick":
   [
     "spelunkery:glowsticks"
@@ -24572,6 +26022,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/coal",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:coal_ores"
   ],
   "spelunkery:granite_copper_ore":
@@ -24579,6 +26034,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/copper",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/common",
     "spelunkery:copper_ores"
   ],
   "spelunkery:granite_diamond_ore":
@@ -24586,6 +26046,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/diamond",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_ores"
   ],
   "spelunkery:granite_emerald_ore":
@@ -24593,6 +26058,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/emerald",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:emerald_ores"
   ],
   "spelunkery:granite_gold_ore":
@@ -24600,6 +26070,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/gold",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:gold_ores"
   ],
   "spelunkery:granite_iron_ore":
@@ -24607,6 +26082,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/iron",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:iron_ores"
   ],
   "spelunkery:granite_lapis_ore":
@@ -24614,6 +26094,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/lapis",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:lapis_ores"
   ],
   "spelunkery:granite_redstone_ore":
@@ -24621,6 +26106,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/redstone",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:redstone_ores"
   ],
   "spelunkery:gray_glowstick":
@@ -24640,7 +26130,11 @@
     "spelunkery:wip_items"
   ],
   "spelunkery:item_magnet":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
+  ],
   "spelunkery:jade_shard":
   [],
   "spelunkery:lapis_lazuli_shard":
@@ -24648,6 +26142,9 @@
     "c:nuggets",
     "c:nuggets/lapis",
     "c:nuggets/lapis_lazuli",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:light_blue_glowstick":
@@ -24671,7 +26168,11 @@
     "spelunkery:pebbles"
   ],
   "spelunkery:magnetic_compass":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:mineomite":
   [],
   "spelunkery:nephrite":
@@ -24693,16 +26194,25 @@
   "spelunkery:nephrite_slab":
   [
     "minecraft:slabs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:nephrite_stairs":
   [
     "minecraft:stairs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:nephrite_wall":
   [
     "minecraft:walls",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:netherrack_pebble":
@@ -24710,62 +26220,125 @@
     "spelunkery:pebbles"
   ],
   "spelunkery:obsidian_hammer_and_chisel":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/epic"
+  ],
   "spelunkery:orange_glowstick":
   [
     "spelunkery:glowsticks"
   ],
   "spelunkery:parachute":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/uncommon"
+  ],
   "spelunkery:pink_glowstick":
   [
     "spelunkery:glowsticks"
   ],
   "spelunkery:polished_nephrite":
-  [],
+  [
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
+  ],
   "spelunkery:polished_nephrite_brick_slab":
   [
-    "minecraft:slabs"
+    "minecraft:slabs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_nephrite_brick_stairs":
   [
-    "minecraft:stairs"
+    "minecraft:stairs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_nephrite_brick_wall":
   [
-    "minecraft:walls"
+    "minecraft:walls",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_nephrite_bricks":
-  [],
+  [
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_material",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
+  ],
   "spelunkery:polished_nephrite_slab":
   [
-    "minecraft:slabs"
+    "minecraft:slabs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_nephrite_stairs":
   [
-    "minecraft:stairs"
+    "minecraft:stairs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_nephrite_wall":
   [
-    "minecraft:walls"
+    "minecraft:walls",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_quartz_block":
   [
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:wip_items"
   ],
   "spelunkery:polished_rock_salt":
-  [],
+  [
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
+  ],
   "spelunkery:polished_rock_salt_slab":
   [
-    "minecraft:slabs"
+    "minecraft:slabs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_rock_salt_stairs":
   [
-    "minecraft:stairs"
+    "minecraft:stairs",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:polished_rock_salt_wall":
   [
-    "minecraft:walls"
+    "minecraft:walls",
+    "rabbal:affinity/masonry",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:purple_glowstick":
   [
@@ -24773,12 +26346,18 @@
   ],
   "spelunkery:raw_bismuth_nugget":
   [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:raw_nuggets"
   ],
   "spelunkery:raw_copper_nugget":
   [
     "c:nuggets",
     "c:nuggets/metal",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets",
     "spelunkery:raw_nuggets"
   ],
@@ -24786,6 +26365,9 @@
   [
     "c:nuggets",
     "c:nuggets/metal",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets",
     "spelunkery:raw_nuggets"
   ],
@@ -24793,35 +26375,67 @@
   [
     "c:nuggets",
     "c:nuggets/metal",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets",
     "spelunkery:raw_nuggets"
   ],
   "spelunkery:raw_lead_nugget":
-  [],
+  [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:raw_magnetite":
   [
     "c:raw_materials",
-    "c:raw_materials/iron"
+    "c:raw_materials/iron",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare"
   ],
   "spelunkery:raw_magnetite_block":
   [
     "c:storage_blocks",
-    "c:storage_blocks/raw_iron"
+    "c:storage_blocks/raw_iron",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/legendary"
   ],
   "spelunkery:raw_magnetite_nugget":
   [
     "c:nuggets",
     "c:nuggets/metal",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:raw_nephrite":
-  [],
+  [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:raw_silver_nugget":
-  [],
+  [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:raw_tin_nugget":
-  [],
+  [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:raw_zinc_nugget":
   [
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:raw_nuggets"
   ],
   "spelunkery:red_glowstick":
@@ -24838,31 +26452,53 @@
   ],
   "spelunkery:rock_salt_brick_slab":
   [
-    "minecraft:slabs"
+    "minecraft:slabs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:rock_salt_brick_stairs":
   [
-    "minecraft:stairs"
+    "minecraft:stairs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:rock_salt_brick_wall":
   [
-    "minecraft:walls"
+    "minecraft:walls",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
   ],
   "spelunkery:rock_salt_bricks":
-  [],
+  [
+    "rabbal:function/block_material",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler"
+  ],
   "spelunkery:rock_salt_slab":
   [
     "minecraft:slabs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:rock_salt_stairs":
   [
     "minecraft:stairs",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:rock_salt_wall":
   [
     "minecraft:walls",
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/filler",
     "spelunkery:grindable"
   ],
   "spelunkery:rope_ladder":
@@ -24881,6 +26517,9 @@
   "spelunkery:rough_cinnabar_shard":
   [
     "c:nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:rough_diamond":
@@ -24897,6 +26536,9 @@
   "spelunkery:rough_diamond_shard":
   [
     "c:nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_shards",
     "spelunkery:grindstone_repair_item",
     "spelunkery:nuggets"
@@ -24915,6 +26557,9 @@
   "spelunkery:rough_emerald_shard":
   [
     "c:nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:rough_jade_shard":
@@ -24933,6 +26578,9 @@
   "spelunkery:rough_lazurite_shard":
   [
     "c:nuggets",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/medium",
+    "rabbal:loot/value/rare",
     "spelunkery:nuggets"
   ],
   "spelunkery:rough_quartz_block":
@@ -24973,26 +26621,46 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/lapis",
+    "rabbal:affinity/desert",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:lapis_ores"
   ],
   "spelunkery:sluice_grate":
-  [],
+  [
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/uncommon"
+  ],
   "spelunkery:smooth_basalt_diamond_ore":
   [
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/diamond",
+    "rabbal:affinity/masonry",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_ores"
   ],
   "spelunkery:spring_water_bucket":
   [
     "c:buckets",
-    "c:buckets/water"
+    "c:buckets/water",
+    "rabbal:function/gather_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
   ],
   "spelunkery:stone_channel":
   [],
   "spelunkery:stone_pebble":
   [
+    "betterbeginnings:rocks",
     "spelunkery:pebbles"
   ],
   "spelunkery:sulfur":
@@ -25010,7 +26678,11 @@
     "spelunkery:wip_items"
   ],
   "spelunkery:tangle_roots":
-  [],
+  [
+    "rabbal:function/block_building",
+    "rabbal:loot/amount/large",
+    "rabbal:loot/value/junk"
+  ],
   "spelunkery:tangle_roots_block":
   [
     "c:storage_blocks"
@@ -25022,6 +26694,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/coal",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:coal_ores"
   ],
   "spelunkery:tuff_copper_ore":
@@ -25029,6 +26706,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/copper",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/common",
     "spelunkery:copper_ores"
   ],
   "spelunkery:tuff_diamond_ore":
@@ -25036,6 +26718,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/diamond",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:diamond_ores"
   ],
   "spelunkery:tuff_emerald_ore":
@@ -25043,6 +26730,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/emerald",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:emerald_ores"
   ],
   "spelunkery:tuff_gold_ore":
@@ -25050,6 +26742,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/gold",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:gold_ores"
   ],
   "spelunkery:tuff_iron_ore":
@@ -25057,6 +26754,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/iron",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/uncommon",
     "spelunkery:iron_ores"
   ],
   "spelunkery:tuff_lapis_ore":
@@ -25064,6 +26766,11 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/lapis",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:lapis_ores"
   ],
   "spelunkery:tuff_redstone_ore":
@@ -25071,10 +26778,19 @@
     "alexsmobs:underminer_ores",
     "c:ores",
     "c:ores/redstone",
+    "rabbal:affinity/smithing",
+    "rabbal:affinity/underground",
+    "rabbal:function/item_material",
+    "rabbal:loot/amount/small",
+    "rabbal:loot/value/rare",
     "spelunkery:redstone_ores"
   ],
   "spelunkery:tuning_fork":
-  [],
+  [
+    "rabbal:function/misc_tool",
+    "rabbal:loot/amount/singleton",
+    "rabbal:loot/value/rare"
+  ],
   "spelunkery:white_glowstick":
   [
     "spelunkery:glowsticks"
@@ -25130,6 +26846,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:dyeable",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
@@ -25177,6 +26894,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:dyeable",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
@@ -25441,7 +27159,8 @@
   "twilightforest:canopy_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:canopy_chest_boat":
   [
@@ -25577,7 +27296,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:canopy_window":
   [],
@@ -25913,7 +27633,8 @@
   "twilightforest:dark_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:dark_chest_boat":
   [
@@ -26048,7 +27769,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:dark_wood":
   [
@@ -26208,6 +27930,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -26244,6 +27967,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -26305,7 +28029,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:fiery_sword":
   [
@@ -26440,7 +28165,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:giant_sword":
   [
@@ -26742,6 +28468,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -26776,6 +28503,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -26804,7 +28532,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:ironwood_ingot":
   [
@@ -26853,7 +28582,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:ironwood_shovel":
   [
@@ -26971,6 +28701,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -27005,6 +28736,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -27064,7 +28796,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:knightmetal_ring":
   [
@@ -27212,7 +28945,8 @@
   "twilightforest:mangrove_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:mangrove_chest_boat":
   [
@@ -27364,7 +29098,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:mangrove_wood":
   [
@@ -27433,7 +29168,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:mazestone":
   [],
@@ -27494,7 +29230,8 @@
   "twilightforest:mining_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:mining_chest_boat":
   [
@@ -27635,7 +29372,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:mining_wood":
   [
@@ -28024,6 +29762,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/head_armor",
@@ -28387,7 +30126,8 @@
   "twilightforest:sorting_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:sorting_chest_boat":
   [
@@ -28528,7 +30268,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:sorting_wood":
   [
@@ -28606,6 +30347,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -28640,6 +30382,7 @@
     "alexscaves:ferromagnetic_items",
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -28668,7 +30411,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:steeleaf_ingot":
   [
@@ -28717,7 +30461,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "twilightforest:steeleaf_shovel":
   [
@@ -29080,7 +30825,8 @@
   "twilightforest:time_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:time_chest_boat":
   [
@@ -29221,7 +30967,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:time_wood":
   [
@@ -29302,7 +31049,8 @@
   "twilightforest:transformation_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:transformation_chest_boat":
   [
@@ -29447,7 +31195,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:transformation_wood":
   [
@@ -29482,6 +31231,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -29513,6 +31263,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -29624,7 +31375,8 @@
   "twilightforest:twilight_oak_chest":
   [
     "c:chests",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:twilight_oak_chest_boat":
   [
@@ -29760,7 +31512,8 @@
   [
     "c:chests",
     "c:chests/trapped",
-    "c:chests/wooden"
+    "c:chests/wooden",
+    "icys-better-horses:gear/chest"
   ],
   "twilightforest:twilight_oak_wood":
   [
@@ -29935,6 +31688,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -29969,6 +31723,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -30057,6 +31812,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -30373,6 +32129,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -30414,6 +32171,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -30443,7 +32201,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:cloggrum_items"
+    "undergarden:cloggrum_items",
+    "zipline:attachment"
   ],
   "undergarden:cloggrum_ingot":
   [
@@ -30500,7 +32259,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:cloggrum_items"
+    "undergarden:cloggrum_items",
+    "zipline:attachment"
   ],
   "undergarden:cloggrum_shield":
   [
@@ -30789,6 +32549,7 @@
   [],
   "undergarden:ditchbulb_paste":
   [
+    "c:coal",
     "minecraft:coals"
   ],
   "undergarden:dreadrock":
@@ -30955,7 +32716,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "undergarden:forgotten_ingot":
   [
@@ -30992,7 +32754,8 @@
     "rabbal:function/gather_tool",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
-    "twilightforest:lower_on_drying_rack"
+    "twilightforest:lower_on_drying_rack",
+    "zipline:attachment"
   ],
   "undergarden:forgotten_shovel":
   [
@@ -31073,6 +32836,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -31107,6 +32871,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -31136,7 +32901,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:froststeel_items"
+    "undergarden:froststeel_items",
+    "zipline:attachment"
   ],
   "undergarden:froststeel_ingot":
   [
@@ -31191,7 +32957,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:froststeel_items"
+    "undergarden:froststeel_items",
+    "zipline:attachment"
   ],
   "undergarden:froststeel_shovel":
   [
@@ -32430,6 +34197,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:frost_walker_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -32474,6 +34242,7 @@
   [
     "c:armors",
     "c:enchantables",
+    "icys-better-horses:respiration_supported",
     "minecraft:enchantable/armor",
     "minecraft:enchantable/durability",
     "minecraft:enchantable/equippable",
@@ -32503,7 +34272,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:utherium_items"
+    "undergarden:utherium_items",
+    "zipline:attachment"
   ],
   "undergarden:utherium_leggings":
   [
@@ -32539,7 +34309,8 @@
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon",
     "twilightforest:lower_on_drying_rack",
-    "undergarden:utherium_items"
+    "undergarden:utherium_items",
+    "zipline:attachment"
   ],
   "undergarden:utherium_shovel":
   [
@@ -33614,6 +35385,7 @@
     "blueprint:wooden_chests",
     "c:chests",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon"
@@ -34635,6 +36407,7 @@
     "blueprint:wooden_chests",
     "c:chests",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/uncommon"
@@ -35152,6 +36925,7 @@
     "c:chests",
     "c:chests/trapped",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/common"
@@ -35162,6 +36936,7 @@
     "c:chests",
     "c:chests/trapped",
     "c:chests/wooden",
+    "icys-better-horses:gear/chest",
     "rabbal:function/block_storage",
     "rabbal:loot/amount/singleton",
     "rabbal:loot/value/common"
