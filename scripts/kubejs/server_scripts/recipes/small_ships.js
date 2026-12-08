@@ -11,6 +11,7 @@ const CAST_IRON_NUGGET = 'primity:cast_iron_nugget'
 
 const SHIPWOODS = ['spruce', 'cherry', 'mangrove', 'oak', 'dark_oak', 'birch', 'jungle', 'acacia', 'bamboo'];
 
+// todo: SS now calls the item cotton_sails
 // Sails require supplementaries (or twilight_forest) rope and immersive aircraft sailcloth
 function sailRecipe(recipeEvent) {
   recipeEvent.remove({ id: 'smallships:sail' });

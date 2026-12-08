@@ -7,7 +7,7 @@
 
 // Remove OP Firestarter
 function removeFirestarter(recipeEvent) {
-  recipeEvent.remove({ id: 'betterbeginnings:firestarter' });
+  recipeEvent.remove({ id: 'betterbeginnings:firetarter' });  // yes, 'firetarter' :-P
 }
 
 // Remove junk tools
@@ -64,7 +64,7 @@ function weakerHatchet(recipeEvent) {
               },
               {
                   blocks: '#minecraft:mineable/axe',
-                  speed: 0.5,
+                  speed: 1.0,
                   correctForDrops: true
               }
           ]

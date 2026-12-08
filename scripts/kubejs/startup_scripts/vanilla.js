@@ -62,6 +62,14 @@ function earthNeedsShovel(blockEvent) {
 
 }
 
+// Add new tier 3 healing and harming potions
+StartupEvents.registry('potion', function (event) {
+  event.create('super_healing')
+    .effect('minecraft:instant_health', 1, 2)
+  event.create('super_harming')
+    .effect('minecraft:instant_damage', 1, 2)
+})
+
 
 // Register recipe event callbacks
 ItemEvents.modification(buffBowlFoods)

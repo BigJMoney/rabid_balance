@@ -15,17 +15,16 @@ LootJS.modifiers(lootModEvent => {
   // Cows guarantee 1 leather, might give an additional (plus the default drop chance)
   const extraLeather = LootEntry.of("minecraft:leather", 1)
     .applyEnchantmentBonus([0, 1]);
-
   lootModEvent.addEntityModifier("minecraft:cow").addLoot(extraLeather);
 
   // Chickens guarantee 1 feather, might give an additional (plus the default drop chance)
   const extraFeather = LootEntry.of("minecraft:feather", 1)
     .applyEnchantmentBonus([0, 1]);
+  lootModEvent.addEntityModifier("minecraft:cow").addLoot(extraFeather);
 
   // Rabbits guarantee 1 hide, might give an additional (plus the default drop chance)
   const extraHide = LootEntry.of("minecraft:rabbit_hide", 1)
     .applyEnchantmentBonus([0, 1]);
-
   lootModEvent.addEntityModifier("minecraft:rabbit").addLoot(extraHide);
 
   // Replace iron ingots in chests with iron / copper probability
@@ -38,6 +37,36 @@ LootJS.modifiers(lootModEvent => {
     ),
     true
   )
+
+  // Replace healing and harming potions with their minor variants
+  lootModEvent.addTableModifier(/.*/)
+    .modifyLoot(
+      ItemFilter.hasComponent('minecraft:potion_contents'),
+      function (stack) {
+        var contents = stack.get('minecraft:potion_contents')
+
+        if (contents == null || !contents.potion().isPresent()) {
+          return stack
+        }
+
+        var key = contents.potion().get().unwrapKey()
+
+        if (!key.isPresent()) {
+          return stack
+        }
+
+        // Convert the Java resource identifier to a native JS string.
+        var potionId = String(key.get().location())
+
+        if (potionId === 'minecraft:healing') {
+          stack.setPotionId('kubejs:minor_healing')
+        } else if (potionId === 'minecraft:harming') {
+          stack.setPotionId('kubejs:minor_harming')
+        }
+
+        return stack
+      }
+    )
 
 
   // ---- Primity

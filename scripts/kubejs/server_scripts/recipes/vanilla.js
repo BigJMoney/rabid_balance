@@ -433,6 +433,69 @@ function groupTools(recipeEvent) {
 
 //Armors are handled above where recipe changes have been made
 
+// Stronger healing and harming potions (brewing recipes)
+MoreJS.registerPotionBrewing(function (event) {
+
+  // Remove the original potions
+  event.removePotionBrewing({ output: 'minecraft:healing' })
+  event.removePotionBrewing({ output: 'minecraft:strong_healing' })
+  event.removePotionBrewing({ output: 'minecraft:harming' })
+  event.removePotionBrewing({ output: 'minecraft:strong_harming' })
+
+  // Awkward + glistering melon -> Healing II.
+  event.addPotionBrewing(
+    'minecraft:glistering_melon_slice',
+    'minecraft:awkward',
+    'minecraft:strong_healing'
+  )
+
+  // Healing II + glowstone -> Healing III.
+  event.addPotionBrewing(
+    'minecraft:glowstone_dust',
+    'minecraft:strong_healing',
+    'kubejs:super_healing'
+  )
+
+  // Healing II or ordinary Poison -> Harming II.
+  event.addPotionBrewing(
+    'minecraft:fermented_spider_eye',
+    'minecraft:strong_healing',
+    'minecraft:strong_harming'
+  )
+
+  event.addPotionBrewing(
+    'minecraft:fermented_spider_eye',
+    'minecraft:poison',
+    'minecraft:strong_harming'
+  )
+
+  event.addPotionBrewing(
+    'minecraft:fermented_spider_eye',
+    'minecraft:long_poison',
+    'minecraft:strong_harming'
+  )
+
+  // Healing III or Poison II -> Harming III.
+  event.addPotionBrewing(
+    'minecraft:fermented_spider_eye',
+    'kubejs:super_healing',
+    'kubejs:super_harming'
+  )
+
+  event.addPotionBrewing(
+    'minecraft:fermented_spider_eye',
+    'minecraft:strong_poison',
+    'kubejs:super_harming'
+  )
+
+  // Harming II + glowstone -> Harming III.
+  event.addPotionBrewing(
+    'minecraft:glowstone_dust',
+    'minecraft:strong_harming',
+    'kubejs:super_harming'
+  )
+})
+
 
 // Register recipe event callbacks
 ServerEvents.recipes(easierCrossbow);
