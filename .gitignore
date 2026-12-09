@@ -5,6 +5,8 @@
 /docs/trade/*.csv.bak
 /docs/trade/summary.txt
 /scripts/__pycache__/
+/scripts/*.log
+/scripts/*.csv
 /%TEMP%/
 
 *~Tableau*
