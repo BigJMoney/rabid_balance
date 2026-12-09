@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mazusfurnaces"
+    }
+  ],
   "type": "mazusfurnaces:kiln",
   "category": "misc",
   "kiln": "clay_kiln",
