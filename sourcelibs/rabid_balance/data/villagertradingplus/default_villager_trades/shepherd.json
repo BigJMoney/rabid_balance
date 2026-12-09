@@ -71,6 +71,20 @@
         "max_uses": 2,
         "villager_experience": 5,
         "price_multiplier": 0.2
+      },
+      {
+        "type": "villagertradingplus:buy_item",
+        "buy": {
+          "item": "minecraft:emerald",
+          "count": 1
+        },
+        "reward": {
+          "item": "minecraft:string",
+          "count": 8
+        },
+        "max_uses": 10,
+        "villager_experience": 1,
+        "price_multiplier": 0.05
       }
     ],
     "apprentice": [
@@ -186,20 +200,6 @@
         },
         "max_uses": 10,
         "villager_experience": 6,
-        "price_multiplier": 0.2
-      },
-      {
-        "type": "villagertradingplus:buy_item",
-        "buy": {
-          "item": "minecraft:emerald",
-          "count": 2
-        },
-        "reward": {
-          "item": "minecraft:shears",
-          "count": 1
-        },
-        "max_uses": 2,
-        "villager_experience": 15,
         "price_multiplier": 0.2
       },
       {
