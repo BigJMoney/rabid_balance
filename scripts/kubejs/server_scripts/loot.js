@@ -20,7 +20,7 @@ LootJS.modifiers(lootModEvent => {
   // Chickens guarantee 1 feather, might give an additional (plus the default drop chance)
   const extraFeather = LootEntry.of("minecraft:feather", 1)
     .applyEnchantmentBonus([0, 1]);
-  lootModEvent.addEntityModifier("minecraft:cow").addLoot(extraFeather);
+  lootModEvent.addEntityModifier("minecraft:chicken").addLoot(extraFeather);
 
   // Rabbits guarantee 1 hide, might give an additional (plus the default drop chance)
   const extraHide = LootEntry.of("minecraft:rabbit_hide", 1)
