@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enchanting_overhauled"
+    }
+  ],
+  "replace": false,
+  "values": [
+    "minecraft:blast_protection",
+    "minecraft:feather_falling",
+    "minecraft:fire_protection",
+    "minecraft:projectile_protection",
+    "minecraft:protection",
+
+    {
+      "id": "twilightforest:fire_react",
+      "required": false
+    },
+    {
+      "id": "twilightforest:chill_aura",
+      "required": false
+    }
+
+
+  ]
+}

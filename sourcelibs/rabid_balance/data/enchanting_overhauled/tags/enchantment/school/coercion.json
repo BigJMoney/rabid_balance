@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enchanting_overhauled"
+    }
+  ],
+  "replace": false,
+  "values": [
+    "minecraft:binding_curse",
+    "minecraft:knockback",
+    "minecraft:loyalty",
+    "minecraft:punch",
+    "minecraft:thorns",
+
+    {
+      "id": "allurement:launch",
+      "required": false
+    },
+    {
+      "id": "allurement:reeling",
+      "required": false
+    },
+    {
+      "id": "allurement:fleeting_curse",
+      "required": false
+    },
+    {
+      "id": "allurement:ascension_curse",
+      "required": false
+    },
+    {
+      "id": "allurement:obedience",
+      "required": false
+    },
+
+    {
+      "id": "alexsmobs:board_return",
+      "required": false
+    }
+
+  ]
+}
