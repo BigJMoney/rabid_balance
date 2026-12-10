@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "flimsytorches"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "primity"
+    }
+  ],
+  "parent": "flimsytorches:recipes/root",
+  "rewards": {
+    "recipes": [
+      "flimsytorches:flimsy_torch"
+    ]
+  },
+  "criteria": {
+    "has_flint_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+		   {
+			"items": [
+				"primity:flint_pickaxe"
+			]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "flimsytorches:flimsy_torch"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_flint_pickaxe",
+      "has_the_recipe"
+    ]
+  ]
+}
