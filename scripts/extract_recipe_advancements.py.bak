@@ -1,0 +1,86 @@
+"""Extract recipe advancement directories from JARs using WinRAR."""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def extract_jar(jar: Path, output_dir: Path, winrar: str) -> int:
+    destination_root = output_dir / jar.stem
+
+    # Automatically delete the temporary directory, even on failure.
+    with tempfile.TemporaryDirectory(prefix="jar_extract_") as temp:
+        temp_dir = Path(temp)
+
+        subprocess.run(
+            [winrar, "x", "-y", "-o+", "-inul", str(jar), temp + os.sep],
+            check=True,
+        )
+
+        matches = 0
+        for folder in temp_dir.rglob("*"):
+            if not folder.is_dir():
+                continue
+            if folder.parent.name != "advancement":
+                continue
+            if folder.name not in {"recipe", "recipes"}:
+                continue
+
+            relative_path = folder.relative_to(temp_dir)
+            destination = destination_root / relative_path
+
+            shutil.copytree(folder, destination, dirs_exist_ok=True)
+            print(f"  Copied: {relative_path}")
+            matches += 1
+
+        return matches
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "target_dir", nargs="?", type=Path, default=Path.cwd(),
+        help="Directory containing JAR files (default: current directory).",
+    )
+    args = parser.parse_args()
+    target_dir = args.target_dir.resolve()
+
+    if not target_dir.is_dir():
+        parser.error(f"Not a directory: {target_dir}")
+
+    winrar = shutil.which("WinRAR.exe") or shutil.which("winrar")
+    if not winrar:
+        parser.error("WinRAR was not found in PATH.")
+
+    # Output roots are siblings of the target directory.
+    output_dir = target_dir.parent
+    jars = sorted(
+        p for p in target_dir.iterdir()
+        if p.is_file() and p.suffix.lower() == ".jar"
+    )
+
+    if not jars:
+        print(f"No JAR files found in {target_dir}")
+        return 0
+
+    failures = 0
+    for jar in jars:
+        print(f"Processing: {jar.name}", flush=True)
+        try:
+            count = extract_jar(jar, output_dir, winrar)
+            if not count:
+                print("  No recipe advancement folders found.")
+        except (OSError, subprocess.CalledProcessError) as exc:
+            print(f"  ERROR: {exc}", file=sys.stderr)
+            failures += 1
+
+    print(f"Finished: {len(jars)} JAR(s) processed, {failures} failed.")
+    return int(failures > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
